@@ -1,0 +1,62 @@
+{
+ "W5": {
+  "N": 1663,
+  "K": 1.69,
+  "z_void": 2.24,
+  "z_border": 2.23,
+  "N_in": 16,
+  "N_out": 0,
+  "B_out": 4.38,
+  "p_perm_void": 0.001,
+  "p_perm_border": 0.004,
+  "p_position_void": 0.0,
+  "p_position_border": 0.0,
+  "n_positions": 65,
+  "position_z_void_q95": 1.64
+ },
+ "W3": {
+  "N": 5250,
+  "K": 1.69,
+  "z_void": 3.89,
+  "z_border": 2.81,
+  "N_in": 16,
+  "N_out": 0,
+  "B_out": 9.89,
+  "p_perm_void": 0.0,
+  "p_perm_border": 0.003,
+  "p_position_void": 0.09230769230769231,
+  "p_position_border": 0.046153846153846156,
+  "n_positions": 65,
+  "position_z_void_q95": 5.8
+ },
+ "HX3": {
+  "N": 5442,
+  "K": 1.69,
+  "z_void": 3.97,
+  "z_border": 2.83,
+  "N_in": 16,
+  "N_out": 0,
+  "B_out": 10.25,
+  "p_perm_void": 0.0,
+  "p_perm_border": 0.003,
+  "p_position_void": 0.09230769230769231,
+  "p_position_border": 0.06153846153846154,
+  "n_positions": 65,
+  "position_z_void_q95": 6.06
+ },
+ "bright_N3": {
+  "N": 5800,
+  "K": 0.828,
+  "z_void": -4.3,
+  "z_border": -3.99,
+  "N_in": 571,
+  "N_out": 394,
+  "B_out": 315.23,
+  "p_perm_void": 1.0,
+  "p_perm_border": 1.0,
+  "p_position_void": 0.9692307692307692,
+  "p_position_border": 1.0,
+  "n_positions": 65,
+  "position_z_void_q95": 1.37
+ }
+}

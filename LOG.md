@@ -151,3 +151,57 @@
   null catalogues per job) → injection grid (20 reps × 32 cells per job). Smoke-tested on a scratch
   copy first.
 - 2026-12-19 12:10: paused by user. Stage B + candidates done (75 candidates); injection grid 13/49 jobs.
+
+## 2026-12-19 (afternoon) — Delbo checks
+- Resumed the chain (injection grid; stage A/B skipped as done).
+- **Delbo test 1: spin sense** (`src/delbo_spin.py`, pre-registered in its docstring). Spin data: VizieR
+  (CDS main site down; Harvard mirror): Ďurech DR3, Lowell and ATLAS; 9,305 consistent-sign poles.
+  - Positive control: inward sides of known families are 68% retrograde (917/1349) against 29%
+    (380/1307) on the outward sides; p ~ 1e-91. The test has power.
+  - H1: non-family dark bodies with a < 2.366 inside Delbo's V are 85% retrograde (23/27). Bright
+    bodies in the same place are 47% (103/217). Fisher p = 1.4e-4; binomial against 0.5 gives
+    p = 1.6e-4. With no |β| cut: 24/28, p = 7e-5.
+  - H1b: u/K ≥ 0.5 is 4/4 retrograde (tiny n).
+- Test 1b, exploratory and done after seeing test 1 (`src/delbo_spin_step.py`): a likelihood step
+  model for the retrograde-to-prograde switch, scanned over a_c.
+  - Dark: best a_c = 2.356 (1σ 2.348–2.372), ΔlnL = 8.1, global p = 0.003 against reassigned spin
+    signs. ΔlnL is 0.0 at Polana's 2.42 and −2.2 at Eulalia's 2.49.
+  - **So the retrograde excess is NOT leftover Polana or Eulalia halo. Spin data alone recover
+    Delbo's vertex.**
+  - Bright: its own step at 2.204 (likely a Flora/Baptistina-region halo; not investigated).
+  - Literature: Athanasopoulos+ 2022 already found 31/46 retrograde (P 1.3%). Ours is an independent
+    re-test with a positive control, a bright control and the vertex location. Samples partly overlap.
+- **Delbo tests 2+3: targeted single-hypothesis test** (`src/delbo_targeted.py`, pre-registered).
+  Fixed V: a_c = 2.366, K = 1.69, inward leg, a_w = 0.056.
+  - W5 (WISE dark, 5–50 km, N = 1663): void 0 bodies against 4.4 expected (z_void 2.2).
+    Size-permutation p = 0.001. **Position null: 0 of 65 other vertices (same K, with 2.366, Polana
+    and Eulalia ±0.03 excluded) reach it**; their 95th percentile is z = 1.6. Positions are
+    correlated, so this means roughly p ≲ 0.02–0.1.
+  - W3 (3–50 km): void 0 against 9.9 expected (z 3.9), but position-null p = 0.09 (95th percentile
+    z = 5.8). Below ~5 km, WISE incompleteness makes deep "voids" at many positions. **Only the D > 5
+    km test is clean.**
+  - HX3 (W3 plus Gaia-only spectral-dark bodies with D from H): adds only 192 bodies, same result.
+    **Test 2 (extending to small bodies) gives no gain**: the Gaia-only dark selection has ~30%
+    completeness, and the new bodies fall where WISE is already incomplete.
+  - N3 bright control at 2.366 (K scaled to 0.83): strong anti-void. Bright inner families fill
+    that region, so the void is not a generic dynamical feature at 2.366. Ferrone's bright family
+    shares this a_c, so this is context only.
+- **Delbo test 4: Gaia spectral coherence** (`src/delbo_spectra.py`, pre-registered).
+  - The LEG (non-family dark, a < 2.366, inside the V; n = 428) is spectrally distinct from
+    Nysa-Polana: slope KS p = 9e-14, band1 p = 5e-11. It also differs from Erigone. This argues
+    against a Polana-halo origin, consistent with test 1b.
+  - It is NOT more coherent than the background: the slope IQR is wider than for the outward-side
+    dark bodies (99.9% of same-n draws are narrower).
+  - The retrograde-spin LEG subset (n = 23) is indistinguishable from the LEG as a whole.
+  - As expected beforehand, this test is weak. The LEG is mostly small bodies, which are likely
+    family members mixed with background.
+- **Overall Delbo verdict (our data):**
+  - Two independent lines support a real ancient dark family with vertex ≈ 2.36:
+    1. spin sense: 85% retrograde; the step location is recovered at 2.356 without assuming it;
+       global p = 0.003;
+    2. the targeted void at D > 5 km beats every other vertex position.
+  - The blind V/void search still cannot find it. That is consistent with the injection efficiency
+    (~10% at 4 Gyr and N = 60).
+  - Spectra are uninformative.
+  - Caveats: only 27 dark bodies have spins; the spin samples overlap with Athanasopoulos+ 2022; we
+    ran no full dynamical simulation of the inner belt.

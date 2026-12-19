@@ -82,3 +82,11 @@ belt-wide search by them may appear soon. Speed and transparent nulls matter.
   wanted, the user can download `EAR-A-I0035-3-SDSSMOC-V3.0` by hand from sbn.psi.edu (~100 MB).
 - Paywalled full texts worth having (not needed to proceed): Delbo 2017 Science; Morbidelli 2009 Icarus;
   Dermott 2018 Nat. Astron.; Tsirvoulis 2018 Icarus — arXiv versions exist for most.
+
+### Spin test of Delbo's family (added 2026-12-19)
+| Ref | Finding | Tag |
+|---|---|---|
+| Athanasopoulos et al. 2022, A&A 666, A116 ("Asteroid spin-states of a 4 Gyr collisional family") | 55 nominal members observed; after 9 interlopers removed, 31 of 46 retrograde, P = 1.29% under a 50/50 null | [confirmed: abstract via search, 2026-12-19] |
+| Ďurech & Hanuš 2023, A&A 675, A24 | ~8600 spin solutions from Gaia DR3 sparse photometry; our main spin source | [confirmed: VizieR] |
+| Ďurech et al. 2019 (A&A 631, A2, Lowell) and 2020 (A&A 643, A59, ATLAS) | additional spin models | [confirmed: VizieR] |
+→ Our spin test (src/delbo_spin.py) is an independent re-test with Gaia DR3, Lowell and ATLAS poles. It is NOT the first spin test; samples partly overlap with Athanasopoulos+ 2022.

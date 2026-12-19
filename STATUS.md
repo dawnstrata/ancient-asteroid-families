@@ -1,6 +1,6 @@
-# STATUS — 2026-12-19 12:10 — PAUSED by user
+# STATUS — 2026-12-19 afternoon — chain RESUMED (injection grid running); Delbo tests 1-4 done
 
-**Paused.** Chain stopped at user request. Stage B and candidates are DONE (75 candidates in results/candidates_B.csv; null counts in candidates_B_nulls.csv). Injection grid partial: 13 job files in results/inject/ (resumable). To resume: `nohup caffeinate -i src/chain_M3_M5.sh > logs/chain.log 2>&1 &` (finished steps are skipped/cheap; candidates step reruns ~10 min).
+Delbo checks done (see LOG 2026-12-19 afternoon; results/delbo/): spin test supports Delbo (23/27 dark retrograde, step at a_c=2.356, p=0.003); targeted D>5 void beats all 65 other vertex positions; small-body extension no gain; spectra uninformative. Chain PID in ledger/chain.pid; resume command unchanged.
 
 ## Running
 - **Chain** `src/chain_M3_M5.sh` under caffeinate; PID in `ledger/chain.pid`; overview log is

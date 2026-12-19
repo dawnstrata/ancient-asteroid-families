@@ -1,0 +1,6 @@
+LEG     n= 428  slope median +0.010 (IQR 0.042)  band1 median -0.039 (IQR 0.074)
+OUTW    n= 768  slope median +0.004 (IQR 0.034)  band1 median -0.032 (IQR 0.071)   KS vs LEG: slope p=0.00167  band1 p=0.0523
+NP      n= 234  slope median -0.005 (IQR 0.022)  band1 median -0.009 (IQR 0.053)   KS vs LEG: slope p=8.65e-14  band1 p=5.13e-11
+ERI     n=  69  slope median +0.011 (IQR 0.026)  band1 median -0.066 (IQR 0.056)   KS vs LEG: slope p=0.0163  band1 p=0.000114
+LEGRET  n=  23  slope median +0.015 (IQR 0.036)  band1 median -0.019 (IQR 0.057)   KS vs LEG: slope p=0.732  band1 p=0.308
+slope IQR LEG 0.042 vs OUTW draws of same n: fraction <= LEG = 0.999
