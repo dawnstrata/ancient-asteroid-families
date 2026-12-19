@@ -205,3 +205,43 @@
   - Spectra are uninformative.
   - Caveats: only 27 dark bodies have spins; the spin samples overlap with Athanasopoulos+ 2022; we
     ran no full dynamical simulation of the inner belt.
+
+## 2026-12-19 (evening) — M4: injections, vetting, limits
+- Chain finished 17:32. Injection grid: 41 stage-B samples × 640 injections = 27,264 (8 samples too
+  small, skipped).
+- **Chance baseline matters** (`src/inject_baseline.py`). Applying the detection rule at the same
+  positions on the real map, with nothing injected, "detects" 0–61% depending on the sample. The
+  useful quantity is the paired excess efficiency ε = P(det | inj) − P(det | none).
+  - ε, belt average, by age and members in the sample:
+
+    | Members | 1 Gyr | 2 Gyr | 3 Gyr | 4 Gyr |
+    |---|---|---|---|---|
+    | 15 | 0.06 | 0.02 | 0.01 | 0.00 |
+    | 30 | 0.16 | 0.08 | 0.04 | 0.01 |
+    | 60 | 0.36 | 0.21 | 0.11 | 0.06 |
+    | 120 | 0.57 | 0.37 | 0.22 | 0.13 |
+
+  - Good sensitivity to old families only in uncrowded samples: S outer (ε at 4 Gyr, N ≥ 60:
+    0.60), D middle/outer (0.30–0.36).
+  - About zero sensitivity at 3–4 Gyr in the inner belt (all classes, including dark: Delbo-like
+    families are undetectable blind; consistent with M2) and in bright/S middle.
+- **Candidates** (`src/vet_candidates.py`): 75 real against 6.4 ± 1.5 in the 20 null catalogues per
+  job. They group into 47 features (the same feature appears in several class samples).
+  - 20 explained by: a resonance (7:2, 10:3, 3:1, 8:3, 5:2, 7:3, 9:4, 2:1 within 0.015 au); a
+    region edge; or an implied age > 4.6 Gyr.
+  - "Near a known family vertex" was dropped as an explanation: it fires at the chance rate (83% for
+    real candidates against 84% at random positions; strict K-matched version 28% against 22%).
+  - **27 unexplained features.** Most are young (0.4–2 Gyr). Ones at ≥ 3 Gyr: outer 3.117 (C/dark,
+    3.4 Gyr, 4 configs); inner 2.275 (X, 3.9 Gyr, 1 config); inner 2.219 (bright, 3.9); middle
+    2.743 (S, 3.1).
+  - Inner 2.41 (C/dark/V) is probably the residual Nysa-Polana halo. Inner bright 2.17–2.24 is
+    probably residual Flora/Baptistina.
+- **Limits** (`src/limits.py`, `results/limits_B.csv`). The 90% upper limit on hidden families is
+  Poisson-UL(unexplained candidates of matching age ± 1 Gyr) / ε, reported where ε ≥ 0.3. All
+  candidates are conservatively treated as possible ghosts.
+  - Constraints at 3–4 Gyr exist in only 16 of 41 samples.
+  - Examples: S outer, fewer than ~3 hidden 4 Gyr families with ≥ 120 members above D_min per slab;
+    D middle/outer, fewer than ~3–8; C middle, fewer than ~5–7.
+  - No constraint in the inner belt or for bright/S middle.
+  - Honest summary: the V-shape method constrains ancient families only where the plane is
+    uncrowded. Belt-wide counts of ≥ 3 Gyr families are not constrained.
