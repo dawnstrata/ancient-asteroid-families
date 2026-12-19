@@ -9,8 +9,9 @@ For each stage-B job (class x region x slab), synthetic families are planted int
 Selection: each synthetic member is kept with probability S(H, region) (WISE completeness in H from
 results/selection.csv, H from D and the class albedo), i.e. the injected family suffers the same
 incompleteness as real asteroids.
-Detection: same four configs x three sides as run_scan; detected if any map exceeds that config's
-stage-B 95% global threshold within |da_c| < 0.02 au and |log K/K_true| < 0.2 of the truth.
+Detection: the pre-registered criteria in src/criteria.py (threshold AND contrast against same-K boxes
+elsewhere in the region), evaluated at the truth on the full region a_c grid; identical to the rule used
+for real stage-B candidates.
 Ledger: results/inject/<job>.csv, one row per injection, appended in blocks; resumable.
 Usage: caffeinate -i .venv/bin/python src/inject_grid.py --reps 20 --workers 6
 """
@@ -21,7 +22,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-import vshape as vs, run_scan as R
+import vshape as vs, run_scan as R, criteria as CR
 
 ROOT = Path(__file__).resolve().parents[1]
 AGES = (1.0, 2.0, 3.0, 4.0); NS = (15, 30, 60, 120); ALPHAS = (2.0, 3.0)
@@ -75,18 +76,17 @@ def run(args):
         ai, Di = make_family(rng, acv, K, n, Dmin, al, pV, job["region"], legs)
         inreg = (ai > a0) & (ai < a1)
         ai, Di = ai[inreg], Di[inreg]
-        ac = np.arange(max(a0 + 0.005, acv - 0.05), min(a1 - 0.005, acv + 0.05) + 1e-9, 0.002)  # local a_c grid around truth
+        ac = np.arange(a0 + 0.005, a1 - 0.0049, 0.002)   # full region grid (needed for the contrast test)
         res = R.scan_set(np.r_[s.a.values, ai], np.r_[s.D.values, Di], ac)
-        box = (np.abs(ac[:, None] - acv) < 0.02) & (np.abs(np.log10(R.K_GRID[None, :] / K)) < 0.2)
-        zbest = {}
-        for cfg in R.CONFIGS:
-            zz = [np.nanmax(np.where(box, res[cfg][sd][R.key_of(cfg)], np.nan)) for sd in R.SIDES
-                  if np.isfinite(np.where(box, res[cfg][sd][R.key_of(cfg)], np.nan)).any()]
-            zbest[cfg] = max(zz) if zz else -np.inf
-        det = {cfg: bool(zbest[cfg] >= thr[cfg]) for cfg in R.CONFIGS}
+        maps = {f"{c}_{sd}": res[c][sd][R.key_of(c)] for c in R.CONFIGS for sd in R.SIDES}
+        det_all, zb, frac = CR.detect(maps, ac, R.K_GRID, R.CONFIGS, R.SIDES, thr, acv, K)
+        det, zbest = {}, {}
+        for c in R.CONFIGS:   # per-config diagnostics (same rule restricted to one config)
+            d1, z1, _ = CR.detect(maps, ac, R.K_GRID, [c], R.SIDES, thr, acv, K)
+            det[c], zbest[c] = d1, z1
         block.append(dict(age=age, n_target=n, alpha=al, rep=rep, ac=round(acv, 4), K=round(K, 4), legs=legs,
                           n_in_region=int(inreg.sum()), **{f"z_{c}": round(float(zbest[c]), 3) for c in R.CONFIGS},
-                          **{f"det_{c}": det[c] for c in R.CONFIGS}, detected=any(det.values())))
+                          **{f"det_{c}": det[c] for c in R.CONFIGS}, contrast=round(frac, 3), detected=det_all))
         if len(block) >= 16:
             _append(out, block); block = []
     if block:

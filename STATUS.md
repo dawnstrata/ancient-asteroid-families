@@ -1,26 +1,29 @@
-# STATUS — 2026-12-19 08:55 (M3 running)
+# STATUS — 2026-12-19 09:55 (stage A done; stage B → candidates → injections running)
 
 ## Running
-- **Stage A belt-wide scan.** Command:
-  `caffeinate -i .venv/bin/python -W ignore src/run_scan.py --stage A --nn 200 --workers 6`
-  - PID is in `ledger/scan_A.pid`; log is `logs/scan_A.log`.
-  - 49 jobs (7 classes × 7 region slabs). Each job does 4 configs × 3 sides plus 200 size-permuted
-    nulls.
-  - Ledger: `results/scan/A/<job>.json` is written last and marks the job done; z-maps are in
-    `<job>.npz`.
-  - Safe to kill. To resume, rerun the same command; finished jobs are skipped.
-  - Started 08:32; the largest jobs take ~22–30 min; expected total ~1.5–2 h.
+- **Chain** `src/chain_M3_M5.sh` under caffeinate; PID in `ledger/chain.pid`; overview log is
+  `logs/chain.log`.
+  1. Stage B scan (known families removed): `logs/scan_B.log`, ledger `results/scan/B/`. Started
+     09:52, ~1.5 h.
+  2. Candidates: `src/candidates.py`, 20 null catalogues per job; `logs/candidates_B.log`; outputs
+     `results/candidates_B.csv` and `results/candidates_B_nulls.csv`. ~0.5 h. This step is NOT
+     resumable per job; if killed it reruns in full (cheap).
+  3. Injection grid: `src/inject_grid.py --reps 20` (640 injections per job); `logs/inject.log`;
+     ledger `results/inject/<job>.csv`, resumable per block of 16. About 4–6 h.
+- After a kill or sleep, just rerun `nohup caffeinate -i src/chain_M3_M5.sh &`. Every step skips
+  finished work.
 
-## Next steps (in order)
-1. When stage A finishes, run `.venv/bin/python -W ignore src/recovery_table.py`, which gives the
-   known-family recovery table (M3 criterion: ≥ 80% for families with n ≥ 50 and K > 0.1).
-2. Stage B: `caffeinate -i .venv/bin/python -W ignore src/run_scan.py --stage B --nn 200 --workers 6`.
-3. Injection grid: `caffeinate -i .venv/bin/python -W ignore src/inject_grid.py --reps 20 --workers 6`.
-   It needs stage B done; ledger is `results/inject/<job>.csv`, resumable.
-4. Candidate vetting: stage-B peaks above the global 95% threshold. For each, check prominence (to
-   reject ridges), presence in both a_w configurations, Gaia class coherence, and the H-only cross-check.
+## Results so far
+- Stage-A recovery table: `results/recovery_table_A.csv`. 30% of the criterion set against 10% chance.
+  Only populous (n > 300) families are recovered reliably. See LOG.
+
+## Next step (when the chain finishes)
+1. Efficiency maps ε(age, N, α, class, region) from `results/inject/`.
+2. Compare candidate counts in real data with the null counts. Vet candidates: n_configs_pass, Gaia
+   lobe class mix, H-only cross-check.
+3. Q2: limits on ancient-family numbers per class and region. Q1: planetesimal fractions.
+4. Create the public repo (pre-approved) with README, method, lessons and caveats.
 
 ## Open questions for the user
 - OK to delete `data/gaia/truncated_50k/` (66 MB) and `data/gaia/chunks/` (~140 MB)? Both are
   superseded copies.
-- Public repo: planned after stage B plus first injection results.

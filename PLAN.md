@@ -270,6 +270,24 @@ sensitivity to the oldest families. They come before the belt-wide runs.
 - **Null scope:** local/jittered nulls test only features narrower than their width. They are not used
   to reject wide voids.
 
+## 9c. Pre-registered stage-B criteria (fixed 2026-12-19 before stage-B results; `src/criteria.py`)
+Stage A showed that the size-shuffle (C1) threshold is exceeded almost everywhere on real belt data.
+So C1 is necessary but not sufficient.
+
+**A V-shape counts as detected at (a_c, K) only if both hold:**
+1. **Threshold.** Some config × side map exceeds that config's C1 95% global-max threshold within
+   |Δa_c| < 0.02 au and |log K′/K| < 0.3.
+2. **Contrast.** The box maximum z exceeds the 90th percentile of the same-K box maxima at every other
+   vertex at least 0.04 au away in the same job.
+
+**Applied identically to:**
+- real stage-B NMS peaks (candidates);
+- size-permuted catalogues, 20 per job (null candidate counts);
+- injected families at their true positions (efficiency).
+
+**Vetting columns, recorded but not used for selection:** the number of configs passing on their own,
+the age, and the Gaia class mix in the interior lobe.
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |
@@ -277,7 +295,7 @@ sensitivity to the oldest families. They come before the belt-wide runs.
 | M0 ✔ | Anchors, literature, plan, feasibility | done 2026-12-19 |
 | M1 ✔ (partial) | Full Gaia DR4 spectra/taxonomy; class definitions; selection function S(H, a, class) | class purity ≥ 85% on census families with known taxonomy. Achieved: C 90%, V 85%, E 84%, S 71%, K 68%; selection function still to do |
 | M2 | Filter v2: structured null C3, ridge rejection, Delbo-style V-envelope family removal, K-scaled windows | Delbo 2017 and Ferrone 2023 families recovered blind in their classes at FAR < 5% (or a documented, understood miss) |
-| M3 | Stage A belt-wide (all classes × regions): known-family recovery table | ≥ 80% of census families with ≥ 50 class members and K > 0.1 recovered |
+| M3 (running) | Stage A belt-wide (all classes × regions): known-family recovery table | ≥ 80% of census families with ≥ 50 class members and K > 0.1 recovered. Partial result (Tier B only): 31%, against 10% chance, with a fair contrast criterion; only dominant families stand out in crowded planes |
 | M4 | Stage B ghost search + C1/C3 nulls | candidate list with global FAR per unit |
 | M5 | Injection grid → efficiencies; age calibration | ε(age, N) maps per unit |
 | M6 | Q1 and Q2 analysis + mock belts | planetesimal fraction vs D per class; ancient-family counts or limits |

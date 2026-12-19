@@ -103,3 +103,50 @@
   - Expectation for the belt-wide search: blind ghost detections will be marginal one by one. The main
     product will be injection-calibrated detection limits, a candidate list, and the
     planetesimal-fraction analysis.
+
+## 2026-12-19 (M3) — belt-wide stage A
+- Selection function (`src/selection.py`): WISE-D completeness in H is ≥ 80% to H ≈ 14 and 50% at
+  H ≈ 15 in every region. Scan D_min = class D at H = 15 (15.25 inner): ~5 km dark, ~2.5–3 km bright.
+  D_max = 50 km, because larger bodies are candidate planetesimals.
+- `src/run_scan.py`:
+  - 49 jobs (dark, bright, C, D, S, X, V × 7 region slabs); 4 configs (frac w = 0.4, a_w 0.03,
+    a_w 0.056, void) × 3 sides.
+  - 200 size-permuted nulls per job, about 2–6 s per realisation.
+  - Stage A launched 08:32 with 6 workers.
+- Recovery-table methodology (`src/recovery_table.py`), three iterations, all kept honest:
+  1. Box exceedance (any cell above the shuffle 95% threshold near the reference V): boxes shifted by
+     ±0.06 au "recover" 43–59%, as often as true positions. Real maps exceed the size-shuffle
+     threshold almost everywhere. → **The C1 size-shuffle threshold is NOT a valid false-alarm rate on
+     real belt data.**
+  2. NMS peaks inside the box: still recovery ≈ shift rate (35% against 30%). Too many peaks over
+     12 maps.
+  3. Contrast (current): the box must clear the shuffle threshold AND beat 90% of same-K boxes at all
+     other vertices ≥ 0.04 au away. Chance rate = 10% by construction.
+  - Reference V = H-envelope vertex from full membership plus census C₀, not member-only fits
+    (Massalia's member-only fit landed on Flora's V).
+- Partial stage-A result (5 of 49 jobs, Tier B dark and bright):
+  - 20% recovered (31% of n ≥ 50, K > 0.1), against 10% chance.
+  - Clear for dominant families: Eos z = 22, Eunomia 10.6, Gefion, Ursula, Aegle.
+  - Not for medium families in crowded planes: Flora, Vesta, Baptistina and Nysa-Polana in the bright
+    inner belt, where overlapping V's fill the plane.
+  - Adeona's "recovery" is Eunomia's peak 0.03 au away: contamination is possible at small separations.
+- **Stage A complete** (49 jobs; 09:52). Known-family recovery, contrast criterion (chance = 10%):
+  - 18% of 98 family × job entries; **30% of the criterion set** (n ≥ 50, K > 0.1). The M3 target
+    of ≥ 80% was **not met**.
+  - Recovery depends strongly on members in the sample:
+    - n 30–100: 4–5%, i.e. chance;
+    - n 100–300: 12%;
+    - n > 300: 50%.
+  - Recovered (z = 3.4–22): Eos (in 5 class samples), Eunomia, Themis, Koronis, Hygiea, Gefion,
+    Ursula, Aegle, Dora. These are mostly old, populous families (by age bin: > 2 Gyr 44%,
+    < 300 Myr 0%).
+  - Adeona's "recovery" is Eunomia contamination.
+  - Spectral (Tier A) samples are no better than albedo-only (Tier B) in stage A. Purer classes also
+    mean fewer members.
+  - Implication: in crowded planes, the V filter detects families with ≳ 300 members above D_min. A
+    Delbo-sized ghost (~60 members above 5 km) is below this sensitivity unless the plane is
+    uncrowded. The stage-B injection grid measures this properly.
+- Pre-registered stage-B criteria written to `src/criteria.py` and PLAN §9c before stage B ran.
+- Chain launched (`src/chain_M3_M5.sh`, PID in `ledger/chain.pid`): stage B → candidates (with 20
+  null catalogues per job) → injection grid (20 reps × 32 cells per job). Smoke-tested on a scratch
+  copy first.
