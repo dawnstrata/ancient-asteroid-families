@@ -1,0 +1,366 @@
+{
+ "name": "PHO_bright",
+ "stage": "A",
+ "N": 688,
+ "Dmin": 2.525303848169608,
+ "thr": {
+  "frac": 3.8058977823073543,
+  "aw03": 3.787177261110497,
+  "aw056": 3.853880948887782,
+  "void": 2.766317013397482
+ },
+ "recovery": [
+  {
+   "fin": 1005,
+   "name": "Nysa-Polana",
+   "n": 38648,
+   "ac": 2.3894,
+   "K": 0.096,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1001,
+   "name": "Vesta",
+   "n": 27121,
+   "ac": 2.3485,
+   "K": 0.326,
+   "detected": false,
+   "shifted": [
+    false,
+    true
+   ]
+  },
+  {
+   "fin": 1002,
+   "name": "Flora",
+   "n": 23002,
+   "ac": 2.2742,
+   "K": 0.424,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1004,
+   "name": "Massalia",
+   "n": 19967,
+   "ac": 2.4036,
+   "K": 0.059,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1003,
+   "name": "Baptistina",
+   "n": 15922,
+   "ac": 2.2701,
+   "K": 0.119,
+   "detected": true,
+   "shifted": [
+    true,
+    false
+   ]
+  },
+  {
+   "fin": 4001,
+   "name": "Phocaea",
+   "n": 8406,
+   "ac": 2.3325,
+   "K": 0.17,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1006,
+   "name": "Erigone",
+   "n": 3601,
+   "ac": 2.3691,
+   "K": 0.049,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1009,
+   "name": "Lucienne",
+   "n": 1525,
+   "ac": 2.4531,
+   "K": 0.037,
+   "detected": false,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1023,
+   "name": "Hertha",
+   "n": 1473,
+   "ac": 2.4426,
+   "K": 0.033,
+   "detected": false,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1008,
+   "name": "Sulamitis",
+   "n": 825,
+   "ac": 2.4434,
+   "K": 0.087,
+   "detected": false,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1007,
+   "name": "Clarissa",
+   "n": 812,
+   "ac": 2.4049,
+   "K": 0.015,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1015,
+   "name": "Chaldaea",
+   "n": 661,
+   "ac": 2.381,
+   "K": 0.01,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1020,
+   "name": "Asia",
+   "n": 569,
+   "ac": 2.4105,
+   "K": 0.055,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1014,
+   "name": "Chimaera",
+   "n": 563,
+   "ac": 2.4351,
+   "K": 0.091,
+   "detected": false,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1010,
+   "name": "Euterpe",
+   "n": 553,
+   "ac": 2.3681,
+   "K": 0.098,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1016,
+   "name": "Svea",
+   "n": 436,
+   "ac": 2.4461,
+   "K": 0.098,
+   "detected": false,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1024,
+   "name": "Tercidina",
+   "n": 429,
+   "ac": 2.3225,
+   "K": 0.081,
+   "detected": false,
+   "shifted": [
+    true,
+    false
+   ]
+  },
+  {
+   "fin": 4018,
+   "name": "Bezovec",
+   "n": 354,
+   "ac": 2.3926,
+   "K": 0.098,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 4019,
+   "name": "Chesneau",
+   "n": 351,
+   "ac": 2.3222,
+   "K": 0.196,
+   "detected": false,
+   "shifted": [
+    false,
+    true
+   ]
+  },
+  {
+   "fin": 1022,
+   "name": "Velleda",
+   "n": 308,
+   "ac": 2.3871,
+   "K": 0.098,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1029,
+   "name": "VandenBos",
+   "n": 285,
+   "ac": 2.2402,
+   "K": 0.013,
+   "detected": false,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1031,
+   "name": "Robeson",
+   "n": 223,
+   "ac": 2.3411,
+   "K": 0.004,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1019,
+   "name": "Harmonia",
+   "n": 160,
+   "ac": 2.2682,
+   "K": 0.013,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1035,
+   "name": "Katsurahama",
+   "n": 142,
+   "ac": 2.274,
+   "K": 0.033,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1034,
+   "name": "vanderLaan",
+   "n": 136,
+   "ac": 2.4408,
+   "K": 0.034,
+   "detected": false,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1033,
+   "name": "Principia",
+   "n": 131,
+   "ac": 2.4336,
+   "K": 0.021,
+   "detected": false,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1028,
+   "name": "Paloque",
+   "n": 117,
+   "ac": 2.335,
+   "K": 0.033,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 1036,
+   "name": "Hawke",
+   "n": 116,
+   "ac": 2.2437,
+   "K": 0.098,
+   "detected": true,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1037,
+   "name": "Tantawi",
+   "n": 114,
+   "ac": 2.4598,
+   "K": 0.003,
+   "detected": false,
+   "shifted": [
+    false
+   ]
+  },
+  {
+   "fin": 1018,
+   "name": "Hebe",
+   "n": 112,
+   "ac": 2.4241,
+   "K": 0.026,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  }
+ ],
+ "status": "done",
+ "seconds": 153.2
+}

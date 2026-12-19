@@ -1,0 +1,12 @@
+region,stage,N,ac,S,p_global,match
+Hungaria,A,288,,,,no peak p<0.05
+Hungaria,B,172,,,,no peak p<0.05
+Phocaea,A,470,2.406,12.22,0.0,Bezovec
+Phocaea,A,470,2.374,5.75,0.022,Bezovec
+Phocaea,B,173,2.406,9.35,0.002,Bezovec
+Phocaea,B,173,2.374,8.8,0.006,Bezovec
+Cybele,A,188,3.418,20.0,0.0,Huberta;Fukui
+Cybele,A,188,3.37,18.75,0.0,Fukui
+Cybele,B,164,3.418,23.46,0.0,Huberta;Fukui
+Cybele,B,164,3.37,19.63,0.0,Fukui
+Cybele,B,164,3.338,6.28,0.042,UNMATCHED

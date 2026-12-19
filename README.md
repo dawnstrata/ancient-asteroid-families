@@ -110,7 +110,8 @@ docstring, all point the same way:
     Ďurech poles alone it was 23/27.
   - Step model: the spin data alone place the retrograde-to-prograde switch at **a = 2.358 au**
     (1σ 2.354–2.372; global p < 0.003). That is Delbo's 2.366 au, not the neighbouring Polana (2.42)
-    or Eulalia (2.49).
+    or Eulalia (2.49). Caveat: with resonance-edge sorting modelled, a step near 2.47 au competes (see
+    "Quiet regions" below).
   - This independently re-tests Athanasopoulos et al. (2022, 31/46 retrograde); the spin samples partly
     overlap.
 - **Targeted void** ([`src/delbo_targeted.py`](src/delbo_targeted.py)), 5–50 km: 0 bodies against 4.4
@@ -146,6 +147,20 @@ docstring, all point the same way:
 - The pooled body-level age term is still positive (z = 2.9), and Delbo's leg has more extreme poles
   than the dark bodies around it (78% against 68%, p = 0.01; exploratory). But without a working
   calibration this gives no age. **The clock is not used as evidence.**
+
+**Quiet regions and a resonance-edge null** ([`src/quiet_regions.py`](src/quiet_regions.py), [`src/edge_sorting.py`](src/edge_sorting.py))
+- The Hungaria, Phocaea and Cybele zones lie outside the main scan. In each, every V-shape candidate is
+  a known-family halo or a resonance-edge artefact.
+- The dark Cybele sample is sensitive: 72–90% efficiency for 4 Gyr families with 60–120 members. It
+  has no candidates.
+- New null: resonances sort spin senses (Hanuš et al. 2011), so a zone bounded by resonances can show
+  a fake mid-zone spin flip. Fitting this explicitly:
+  - Delbo's step near 2.36 au still beats edge sorting alone, but a step near 2.47 au fits comparably
+    well, so **Delbo's location is not uniquely pinned down once edge sorting is modelled**.
+  - **Open anomaly:** non-family Cybele bodies are ~75% retrograde inward of 3.40 au and ~85% prograde
+    outward of 3.43 au. This holds in independent spin catalogues and at all sizes, is not explained by
+    edge sorting (p < 0.005), and is too wide for Yarkovsky spreading of ≥ 15 km bodies from one
+    source in 4.5 Gyr. Not claimed as a family.
 
 **Q1: born big or born small?** ([`src/q1_primordial.py`](src/q1_primordial.py))
 

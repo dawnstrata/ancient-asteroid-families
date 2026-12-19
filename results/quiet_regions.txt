@@ -1,0 +1,99 @@
+HUN_H A  N= 4272  Hungaria     n= 3914 ac=1.940 K=0.05  detected=True  shifted=[False, False]
+HUN_H A  N= 4272  George       n=  261 ac=1.892 K=0.03  detected=False  shifted=[False, True]
+HUN_H B  N= 2456  candidates 3 vs null 0.40 (Poisson p = 0.00793); 4-Gyr excess efficiency N=60: 0.00, N=120: 0.00
+      cand ac=1.949 K=0.06 z=11.2 frac/left contrast=1.00 age=0.18 Gyr
+      cand ac=1.911 K=0.03 z=5.9 frac/left contrast=0.90 age=0.08 Gyr
+      cand ac=1.973 K=0.13 z=4.9 aw056/left contrast=1.00 age=0.37 Gyr
+PHO_dark A  N=   76  Nysa-Polana  n=38648 ac=2.389 K=0.18  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Vesta        n=27121 ac=2.349 K=0.62  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Flora        n=23002 ac=2.274 K=0.81  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Massalia     n=19967 ac=2.404 K=0.11  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Baptistina   n=15922 ac=2.270 K=0.23  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Phocaea      n= 8406 ac=2.333 K=0.33  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Erigone      n= 3601 ac=2.369 K=0.09  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Lucienne     n= 1525 ac=2.453 K=0.07  detected=False  shifted=[False]
+PHO_dark A  N=   76  Hertha       n= 1473 ac=2.443 K=0.06  detected=False  shifted=[False]
+PHO_dark A  N=   76  Sulamitis    n=  825 ac=2.443 K=0.17  detected=False  shifted=[False]
+PHO_dark A  N=   76  Clarissa     n=  812 ac=2.405 K=0.03  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Chaldaea     n=  661 ac=2.381 K=0.02  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Asia         n=  569 ac=2.410 K=0.11  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Chimaera     n=  563 ac=2.435 K=0.17  detected=False  shifted=[False]
+PHO_dark A  N=   76  Euterpe      n=  553 ac=2.368 K=0.19  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Svea         n=  436 ac=2.446 K=0.19  detected=False  shifted=[False]
+PHO_dark A  N=   76  Tercidina    n=  429 ac=2.322 K=0.16  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Bezovec      n=  354 ac=2.393 K=0.19  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Chesneau     n=  351 ac=2.322 K=0.37  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Velleda      n=  308 ac=2.387 K=0.19  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  VandenBos    n=  285 ac=2.240 K=0.03  detected=False  shifted=[False]
+PHO_dark A  N=   76  Robeson      n=  223 ac=2.341 K=0.01  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Harmonia     n=  160 ac=2.268 K=0.03  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Katsurahama  n=  142 ac=2.274 K=0.06  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  vanderLaan   n=  136 ac=2.441 K=0.06  detected=False  shifted=[False]
+PHO_dark A  N=   76  Principia    n=  131 ac=2.434 K=0.04  detected=False  shifted=[False]
+PHO_dark A  N=   76  Paloque      n=  117 ac=2.335 K=0.06  detected=False  shifted=[False, False]
+PHO_dark A  N=   76  Hawke        n=  116 ac=2.244 K=0.19  detected=False  shifted=[False]
+PHO_dark A  N=   76  Tantawi      n=  114 ac=2.460 K=0.01  detected=False  shifted=[False]
+PHO_dark A  N=   76  Hebe         n=  112 ac=2.424 K=0.05  detected=False  shifted=[False, False]
+PHO_dark B: N=42 too few
+PHO_bright A  N=  688  Nysa-Polana  n=38648 ac=2.389 K=0.10  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Vesta        n=27121 ac=2.349 K=0.33  detected=False  shifted=[False, True]
+PHO_bright A  N=  688  Flora        n=23002 ac=2.274 K=0.42  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Massalia     n=19967 ac=2.404 K=0.06  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Baptistina   n=15922 ac=2.270 K=0.12  detected=True  shifted=[True, False]
+PHO_bright A  N=  688  Phocaea      n= 8406 ac=2.333 K=0.17  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Erigone      n= 3601 ac=2.369 K=0.05  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Lucienne     n= 1525 ac=2.453 K=0.04  detected=False  shifted=[False]
+PHO_bright A  N=  688  Hertha       n= 1473 ac=2.443 K=0.03  detected=False  shifted=[False]
+PHO_bright A  N=  688  Sulamitis    n=  825 ac=2.443 K=0.09  detected=False  shifted=[False]
+PHO_bright A  N=  688  Clarissa     n=  812 ac=2.405 K=0.01  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Chaldaea     n=  661 ac=2.381 K=0.01  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Asia         n=  569 ac=2.410 K=0.06  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Chimaera     n=  563 ac=2.435 K=0.09  detected=False  shifted=[False]
+PHO_bright A  N=  688  Euterpe      n=  553 ac=2.368 K=0.10  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Svea         n=  436 ac=2.446 K=0.10  detected=False  shifted=[False]
+PHO_bright A  N=  688  Tercidina    n=  429 ac=2.322 K=0.08  detected=False  shifted=[True, False]
+PHO_bright A  N=  688  Bezovec      n=  354 ac=2.393 K=0.10  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Chesneau     n=  351 ac=2.322 K=0.20  detected=False  shifted=[False, True]
+PHO_bright A  N=  688  Velleda      n=  308 ac=2.387 K=0.10  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  VandenBos    n=  285 ac=2.240 K=0.01  detected=False  shifted=[False]
+PHO_bright A  N=  688  Robeson      n=  223 ac=2.341 K=0.00  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Harmonia     n=  160 ac=2.268 K=0.01  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Katsurahama  n=  142 ac=2.274 K=0.03  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  vanderLaan   n=  136 ac=2.441 K=0.03  detected=False  shifted=[False]
+PHO_bright A  N=  688  Principia    n=  131 ac=2.434 K=0.02  detected=False  shifted=[False]
+PHO_bright A  N=  688  Paloque      n=  117 ac=2.335 K=0.03  detected=False  shifted=[False, False]
+PHO_bright A  N=  688  Hawke        n=  116 ac=2.244 K=0.10  detected=True  shifted=[False]
+PHO_bright A  N=  688  Tantawi      n=  114 ac=2.460 K=0.00  detected=False  shifted=[False]
+PHO_bright A  N=  688  Hebe         n=  112 ac=2.424 K=0.03  detected=False  shifted=[False, False]
+PHO_bright B  N=  289  candidates 4 vs null 0.20 (Poisson p = 5.68e-05); 4-Gyr excess efficiency N=60: -0.10, N=120: -0.10
+      cand ac=2.301 K=0.16 z=5.1 aw03/both contrast=1.00 age=0.48 Gyr
+      cand ac=2.405 K=0.68 z=4.4 frac/left contrast=0.90 age=2.21 Gyr
+      cand ac=2.349 K=0.58 z=3.7 aw056/right contrast=1.00 age=1.8 Gyr
+      cand ac=2.421 K=1.63 z=3.0 void/left contrast=1.00 age=5.4 Gyr
+CYB_dark A  N=  260  Sylvia       n= 1649 ac=3.473 K=0.62  detected=False  shifted=[False, False]
+CYB_dark A  N=  260  Huberta      n=  190 ac=3.435 K=0.16  detected=False  shifted=[False, False]
+CYB_dark A  N=  260  Fukui        n=  146 ac=3.395 K=0.12  detected=False  shifted=[False, False]
+CYB_dark A  N=  260  Ulla         n=  103 ac=3.551 K=0.22  detected=False  shifted=[False, False]
+CYB_dark B  N=  219  candidates 0 vs null 0.25 (Poisson p = 1); 4-Gyr excess efficiency N=60: 0.72, N=120: 0.90
+CYB_H A  N= 1514  Sylvia       n= 1649 ac=3.473 K=0.62  detected=False  shifted=[False, True]
+CYB_H A  N= 1514  Huberta      n=  190 ac=3.435 K=0.16  detected=False  shifted=[False, True]
+CYB_H A  N= 1514  Fukui        n=  146 ac=3.395 K=0.12  detected=False  shifted=[False, False]
+CYB_H A  N= 1514  Ulla         n=  103 ac=3.551 K=0.22  detected=False  shifted=[True, False]
+CYB_H B  N=  981  candidates 3 vs null 0.05 (Poisson p = 2.01e-05); 4-Gyr excess efficiency N=60: 0.03, N=120: 0.03
+      cand ac=3.311 K=1.01 z=5.0 frac/right contrast=1.00 age=3.26 Gyr
+      cand ac=3.383 K=0.49 z=4.9 aw056/right contrast=1.00 age=1.66 Gyr
+      cand ac=3.475 K=0.17 z=4.0 aw03/left contrast=1.00 age=0.62 Gyr
+
+SPIN STEPS (combined spins, |beta| >= 15, peaks with global p < 0.05):
+  region stage   N    ac     S  p_global          match
+Hungaria     A 288   NaN   NaN       NaN no peak p<0.05
+Hungaria     B 172   NaN   NaN       NaN no peak p<0.05
+ Phocaea     A 470 2.406 12.22     0.000        Bezovec
+ Phocaea     A 470 2.374  5.75     0.022        Bezovec
+ Phocaea     B 173 2.406  9.35     0.002        Bezovec
+ Phocaea     B 173 2.374  8.80     0.006        Bezovec
+  Cybele     A 188 3.418 20.00     0.000  Huberta;Fukui
+  Cybele     A 188 3.370 18.75     0.000          Fukui
+  Cybele     B 164 3.418 23.46     0.000  Huberta;Fukui
+  Cybele     B 164 3.370 19.63     0.000          Fukui
+  Cybele     B 164 3.338  6.28     0.042      UNMATCHED

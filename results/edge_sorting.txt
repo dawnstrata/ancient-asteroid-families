@@ -1,0 +1,6 @@
+CYBELE: N=161  best E: retro fractions lo layer 0.63 (n=112), hi layer 0.12 (n=42), middle 0.86 (n=7)
+   EF best family a_c = 3.418, K_f = 0.73; dlnL(EF - E) = 12.58; parametric-bootstrap p = 0.000 (null 95% 6.92); a_c bootstrap 68% 3.370-3.430
+INNER_DARK: N=607  best E: retro fractions lo layer 0.72 (n=162), hi layer 0.45 (n=371), middle 0.70 (n=74)
+   EF best family a_c = 2.474, K_f = 0.43; dlnL(EF - E) = 10.10; parametric-bootstrap p = 0.010 (null 95% 8.04); a_c bootstrap 68% 2.366-2.474
+INNER_BRIGHT: N=1861  best E: retro fractions lo layer 0.64 (n=325), hi layer 0.20 (n=162), middle 0.46 (n=1374)
+   EF best family a_c = 2.456, K_f = 0.25; dlnL(EF - E) = 30.54; parametric-bootstrap p = 0.000 (null 95% 6.20); a_c bootstrap 68% 2.210-2.456

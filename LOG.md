@@ -437,3 +437,43 @@
   - Exploratory: PL D ≥ 100 km is 38/59 = 0.64 prograde (binomial one-sided p ≈ 0.02, post-hoc). This is
     the size range where the literature reports a prograde preference. Worth a pre-registered test only
     if an independent sample appears.
+
+## 2026-12-19 (night) — idea 3: quiet regions (`src/quiet_regions.py`) + resonance-edge sorting test (`src/edge_sorting.py`)
+- **Coverage:** WISE sizes are sparse outside the main scan (Hungaria 475, Phocaea dark 76).
+  Hungaria and Cybele therefore also run with D from H (single-albedo regions).
+- **V-scan:**
+  - Stage A recovers the Hungaria family (shifted controls fail). Sylvia, Huberta, Fukui and Ulla are
+    not recovered.
+  - Stage B has more candidates than nulls in HUN_H (3 vs 0.4), PHO_bright (4 vs 0.2) and CYB_H
+    (3 vs 0.05). But the 4 Gyr injection excess efficiency there is ≈ 0 (the real maps already "detect"
+    at random truths), so these are not informative.
+  - Every candidate sits at a known vertex: Hungaria halo; Phocaea/Bezovec; Sylvia at 3.475; Fukui at
+    3.383. One (CYB_H 3.311, right-side only) is at the 2:1 edge and is likely a resonance-edge
+    artefact.
+  - **CYB_dark (WISE):** efficiency 0.72 (N = 60) and 0.90 (N = 120) with 0 candidates (null 0.25).
+    This is the first strong local limit: no hidden 4 Gyr dark family of ≥ 60 members of D ≥ 7 km
+    with a V-shape in Cybele (sin i < 0.3).
+- **Spin steps** (matching fixed before interpretation to require the family's sin i centre in the
+  slab): none in Hungaria. Phocaea 2.406 matches the Bezovec halo. **Cybele: a strong step in
+  non-family bodies at 3.418 (S = 23, p < 0.002).**
+- **Resonance-edge sorting** (Hanuš et al. 2011: the inner side of a resonance is prograde-rich, the
+  outer side retrograde-rich) can fake a mid-zone step in a resonance-bounded zone. Pre-registered
+  test: does an edge-sorting model plus a family step beat edge sorting alone? Parametric bootstrap,
+  200 replicas:
+  - CYBELE: dlnL = 12.6 (null 95% 6.9), p < 0.005; a_c 3.418 (68% 3.370–3.430), K_f 0.73.
+  - INNER_DARK: dlnL = 10.1, p = 0.01. The best a_c is **2.474**, not 2.366. The profile has two maxima:
+    2.366 (dlnL 8.1, Delbo) and 2.474 (10.1). The 3:1 edge layer may be under-modelled.
+  - INNER_BRIGHT (control): dlnL 30.5, p < 0.005 (Flora/Vesta/Nysa halos among "non-family" bodies).
+    So "step beyond edge sorting" is common and is not by itself a family.
+- **Delbo after the edge test:** a step at Delbo's 2.366 still beats edge sorting alone, but the
+  location is no longer unique (2.474 is comparable). Downgraded from "pinned at 2.358" to "a step near
+  2.36 survives edge sorting; a second step near 2.47 competes".
+- **Cybele anomaly** (exploratory splits): non-family bodies are retrograde 72–76% at a < 3.40 and
+  prograde (retrograde 10–20%) at a > 3.43.
+  - Holds in Ďurech-only and DR4-only poles, at low and high i, at small and large D.
+  - Strongest for D ≥ 15 km (22/24 vs 2/12). For those sizes a single Yarkovsky source at 3.42 cannot
+    spread bodies 0.07–0.12 au in 4.5 Gyr (K ≲ 1.3 au km for ρ = 2.5).
+  - Ďurech & Hanuš 2023 note a prograde/retrograde asymmetry "to a lesser extent" in Cybeles and
+    discuss secular spin-orbit resonances.
+  - **Status: an unexplained, robust spin-sense dichotomy, not a family claim.** Candidates: a very
+    old, low-density dispersed family; spin-orbit resonance capture; something else.

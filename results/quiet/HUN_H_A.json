@@ -1,0 +1,40 @@
+{
+ "name": "HUN_H",
+ "stage": "A",
+ "N": 4272,
+ "Dmin": 0.6645,
+ "thr": {
+  "frac": 3.7939983379944544,
+  "aw03": 3.6981675643597454,
+  "aw056": 3.368829434418928,
+  "void": 2.96206629526641
+ },
+ "recovery": [
+  {
+   "fin": 4002,
+   "name": "Hungaria",
+   "n": 3914,
+   "ac": 1.9398,
+   "K": 0.048,
+   "detected": true,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 4005,
+   "name": "George",
+   "n": 261,
+   "ac": 1.8923,
+   "K": 0.029,
+   "detected": false,
+   "shifted": [
+    false,
+    true
+   ]
+  }
+ ],
+ "status": "done",
+ "seconds": 337.2
+}

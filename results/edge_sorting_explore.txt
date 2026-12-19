@@ -1,0 +1,17 @@
+EXPLORATORY
+   INNER_DARK profile a_c = 2.300: dlnL(EF - E) =   0.35 (K_f 0.43)
+   INNER_DARK profile a_c = 2.330: dlnL(EF - E) =   2.39 (K_f 0.73)
+   INNER_DARK profile a_c = 2.358: dlnL(EF - E) =   7.44 (K_f 0.73)
+   INNER_DARK profile a_c = 2.366: dlnL(EF - E) =   8.10 (K_f 0.73)
+   INNER_DARK profile a_c = 2.380: dlnL(EF - E) =   7.11 (K_f 0.43)
+   INNER_DARK profile a_c = 2.400: dlnL(EF - E) =   5.79 (K_f 0.25)
+   INNER_DARK profile a_c = 2.430: dlnL(EF - E) =  -4.00 (K_f 0.73)
+   INNER_DARK profile a_c = 2.450: dlnL(EF - E) =   3.22 (K_f 0.43)
+   INNER_DARK profile a_c = 2.474: dlnL(EF - E) =  10.10 (K_f 0.43)
+   INNER_DARK profile a_c = 2.490: dlnL(EF - E) =   -inf
+   CYBELE Durech-only poles  N= 54: retro a<3.40 0.76 (22/29); a>3.43 0.20 (2/10)
+   CYBELE DR4-only poles     N=107: retro a<3.40 0.72 (38/53); a>3.43 0.10 (3/30)
+   CYBELE D < 15 km          N=106: retro a<3.40 0.66 (38/58); a>3.43 0.11 (3/28)
+   CYBELE D >= 15 km         N= 55: retro a<3.40 0.92 (22/24); a>3.43 0.17 (2/12)
+   CYBELE sin i < 0.15       N= 64: retro a<3.40 0.78 (25/32); a>3.43 0.06 (1/17)
+   CYBELE sin i >= 0.15      N= 97: retro a<3.40 0.70 (35/50); a>3.43 0.17 (4/23)

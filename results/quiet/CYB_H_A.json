@@ -1,0 +1,64 @@
+{
+ "name": "CYB_H",
+ "stage": "A",
+ "N": 1514,
+ "Dmin": 3.423334648715048,
+ "thr": {
+  "frac": 3.9089144810054597,
+  "aw03": 4.04773581321004,
+  "aw056": 3.580904959301492,
+  "void": 2.9694482173356858
+ },
+ "recovery": [
+  {
+   "fin": 3003,
+   "name": "Sylvia",
+   "n": 1649,
+   "ac": 3.4726,
+   "K": 0.624,
+   "detected": false,
+   "shifted": [
+    false,
+    true
+   ]
+  },
+  {
+   "fin": 3059,
+   "name": "Huberta",
+   "n": 190,
+   "ac": 3.4351,
+   "K": 0.156,
+   "detected": false,
+   "shifted": [
+    false,
+    true
+   ]
+  },
+  {
+   "fin": 3079,
+   "name": "Fukui",
+   "n": 146,
+   "ac": 3.3948,
+   "K": 0.125,
+   "detected": false,
+   "shifted": [
+    false,
+    false
+   ]
+  },
+  {
+   "fin": 6003,
+   "name": "Ulla",
+   "n": 103,
+   "ac": 3.5507,
+   "K": 0.218,
+   "detected": false,
+   "shifted": [
+    true,
+    false
+   ]
+  }
+ ],
+ "status": "done",
+ "seconds": 312.3
+}

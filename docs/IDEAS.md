@@ -30,9 +30,21 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
 - Result: a coarse young/old discriminator only (leave-one-out coverage 57%). The Delbo and Themis-halo
   legs both read ≥ ~2 Gyr. More spins (idea 4) would sharpen the calibration a lot.
 
-### 3. Quiet regions: Cybele (3.3–3.7 au), Hungaria (1.8–2.0 au, high i), Phocaea  — TODO
+### 3. Quiet regions: Cybele (3.3–3.7 au), Hungaria (1.8–2.0 au, high i), Phocaea  — DONE 2026-12-19: no new V-family; Cybele limit; CYBELE SPIN ANOMALY at ~3.41 au (open); edge-sorting caveat for Delbo
 - V-shape sensitivity is good only where uncrowded. Re-run the pipeline with new REGIONS (check
   proper-element coverage first). Phocaea had a spin vertex but was not recovered blind.
+- Scripts: `src/quiet_regions.py`, `src/edge_sorting.py`.
+- Result: V-candidates are all halos or edge artefacts. Cybele dark is the only sensitive sample (72–90%)
+  and has 0 candidates. A resonance-edge sorting model was added as a new null.
+
+## New follow-ups from idea 3 (2026-12-19)
+- **Cybele spin anomaly:** retrograde 72–76% inward of 3.40, 10–20% outward of 3.43, across both
+  catalogues, sizes and inclinations, strongest at D ≥ 15 km. Next steps: secular spin-orbit
+  resonance check (s6 / Cassini states); a drift-plus-YORP forward simulation with resonances;
+  Gaia/WISE density or albedo by side; literature (Ďurech & Hanuš 2023 note an asymmetry). — TODO
+- **Edge sorting for the main-belt spin scan:** rerun the blind spin-step attribution with an
+  edge-sorting null per resonance-bounded zone. The Delbo location competes with 2.474 after edge
+  modelling. — TODO
 
 ## Big swings
 
