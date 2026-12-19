@@ -302,3 +302,35 @@
     pinned: there are too few bodies at 15–50 km.
   - Elsewhere in the belt, Q1 stays open: ghost-family sensitivity at 3–4 Gyr is too low to absorb
     the non-family small bodies.
+
+## 2026-12-19 (late) — blind spin-step search (`src/spin_scan.py`, `src/spin_attrib.py`)
+- Detector: a Bernoulli step in retrograde fraction at a_c within a V of width K (retrograde inward,
+  prograde outward), on dark/bright × region × slab samples. Global p comes from 500 permutations of
+  the spin signs. Stage A uses all bodies; stage B uses non-family bodies.
+  - Uses ~9k spin poles; D ≤ 100 km. Runs in seconds.
+- Stage A: 50 peaks with p < 0.05. Under the permutation null, ≤ ~0.7 would be expected over 14
+  samples. **The belt is full of spin-sense steps.**
+  - **Recovery:** 89% of the 19 families with ≥ 20 spin members (86% with ≥ 50), against 63% at
+    positions shifted ±0.05 au. Weak discrimination, because peaks are dense.
+  - Family spin-step vertices vs census envelope vertices: median |Δ| = 0.018 au.
+- Attribution (post-hoc, defined before reading the unattributed list):
+  - Labels: family spin-vertex halo (class-matched, within max(0.015, 2σ_bootstrap)), resonance
+    (±0.02) or edge, with chance rates from random positions.
+  - Class matching was added after a dark-sample step was labelled "Vesta".
+  - Stage B: 53 peaks: 20 halo (13.8 expected by chance, p = 0.07); 3 resonance (15.0 expected —
+    strongly AVOIDED, p = 2e-4, so the resonance-sculpting mimic is not an issue); **30 unattributed
+    against 23.8 expected (p = 0.12): no significant excess of unexplained steps.**
+  - Only 19 families have enough spins for a spin vertex. "Unattributed" therefore also includes
+    halos of spin-poor families.
+  - **Verdict: the spin-step search finds no new ancient family beyond what chance attribution
+    explains.**
+- Delbo:
+  - The blind search finds the dark inner-belt step at 2.372 (p < 0.002; strongest in its sample)
+    without being told where to look. This is a blind spin recovery of Delbo's vertex.
+  - It is labelled "halo:Nysa-Polana" because the census lumps Nysa (bright) and Polana/Eulalia
+    (dark) into one complex with unknown pV. That complex's members flip at 2.356 (bootstrap 68%
+    2.356–2.42), but the flip is driven by the BRIGHT (Nysa) members (63 spins; flip 2.356–2.406).
+  - The DARK complex members (25 spins) flip at 2.428 (68% 2.426–2.436; weak, S = 1.7).
+  - So for dark bodies the Delbo step (2.356–2.372) still does not match dark Polana, but Polana's
+    own spin vertex rests on only 25 spins. Recorded as a caveat to the earlier "rules out Polana"
+    claim.

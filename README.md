@@ -113,6 +113,21 @@ docstring, all point the same way:
 - **Gaia spectra** ([`src/delbo_spectra.py`](src/delbo_spectra.py)) are uninformative about coherence. They
   do show that the leg differs from the Nysa-Polana family.
 
+**Blind spin-step search** ([`src/spin_scan.py`](src/spin_scan.py), [`src/spin_attrib.py`](src/spin_attrib.py))
+- A second, independent family detector. Inside a family's V, members inward of the vertex spin
+  retrograde and members outward spin prograde. The detector uses ~9k spin poles, with significance from
+  permuted spin signs.
+- **Stage A:** it recovers 89% of the 19 families with ≥ 20 spin poles. The belt is full of spin-sense
+  steps: 50 significant ones, against < 1 expected without spin structure.
+- **Stage B (non-family bodies):** without being told where to look, it finds the dark inner-belt step at
+  2.372 au, which is **Delbo's family recovered blind**.
+- Beyond that, unattributed steps are not significantly more common than chance attribution predicts
+  (30 against 23.8, p = 0.12). Most steps sit at known-family halos.
+- **No new ancient family is found.** Steps at mean-motion resonances are *rarer* than chance
+  (3 against 15).
+- Caveat: Nysa-Polana's bright (Nysa) members also flip near 2.36 au. Its dark members (Polana/Eulalia)
+  flip at ~2.43 au, but from only 25 spins.
+
 **Q1: born big or born small?** ([`src/q1_primordial.py`](src/q1_primordial.py))
 
 ![Q1](results/fig_q1_primordial.png)
@@ -142,7 +157,9 @@ docstring, all point the same way:
   detection.
 - **Spin sense is the most powerful independent test of an ancient family**, much stronger than the
   V-shape statistic itself. Fitting where the spin sense flips also attributes a feature to its parent: it
-  located Delbo's vertex and tied the 3.117 au feature to Themis.
+  located Delbo's vertex and tied the 3.117 au feature to Themis. Run blind over the whole belt, it
+  recovers 89% of spin-rich families, but in crowded regions vertex matching is only weakly
+  discriminating.
 - **Removing known families by their V envelope leaves the extended halos of old, large families.**
   These halos then show up as "new" V-shapes.
 
