@@ -380,3 +380,24 @@
     extreme (u/C ≥ 0.66: 0.69, against 0.73–0.74 nearer the vertex).
   - **So the Delbo leg's extreme poles are an independent sign of old age.** Together with the spin
     sense and the void, three of our tests now support an old dark family at a_c ≈ 2.36.
+
+## 2026-12-19 (late) — idea 4 scoped: Gaia DR4 publishes spin solutions
+- `gaiadr4.sso_source` has pole_lat/long (+ a second mirror solution), spin_period, errors and
+  phot_inversion_flags. There is no separate spin table and no lightcurve inversion is needed.
+  **55,539 pole solutions** (20,061 with a second solution), against 9,305 Ďurech poles.
+- Fetched only the pole columns (55,539 rows, 10 MB) into `data/gaia/dr4_poles/`. Loader:
+  `src/dr4_spins.py`.
+- **Convention trap:** pole_lat is ALWAYS ≥ 0. The rotation sense is the SIGN of spin_period
+  (51% negative). Signed β = pole_lat × sign(period). Read naively, sign agreement with Ďurech is
+  0.53–0.56 (chance); with the sign convention it is high. pole_lat_error is a 10° floor/placeholder.
+- Validation (signed β, flag 0 = 30,667 solutions; |β| ≥ 15 on both sides):
+  - against Ďurech DR3 (shares Gaia photometry, not independent): 97.9% sign agreement;
+  - **against the independent Lowell (95%) and ATLAS (96%) models**; median |Δβ| ≈ 9°;
+  - by flag: 0 → 96%, 16 → 93%, 64 → 96% (usable); 8 → 83%, 24/32/72 → 61–70% (excluded for now).
+- Gains with combined Ďurech + DR4 (flags 0/16/64, |β| ≥ 15, consistent sign):
+  - 34,854 asteroids with spins; 33,345 main belt with proper elements; 23,202 with WISE D.
+  - **Delbo-leg dark bodies: 26 → 190 (still 73% retrograde).**
+  - Families with ≥ 20 spins: 22 → 52.
+  - Non-family D ≥ 100 km: 36 → 61.
+- Next: rerun every spin analysis (Delbo spin + step, blind spin-step scan and attribution, obliquity
+  clock, prograde planetesimals) on the combined catalogue, with Ďurech-only as a cross-check.

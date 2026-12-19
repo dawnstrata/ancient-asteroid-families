@@ -36,9 +36,13 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
 
 ## Big swings
 
-### 4. Spin senses from Gaia DR4 epoch photometry  — TODO (scope first; ask before any download > 2 GB)
+### 4. Spin senses from Gaia DR4  — SCOPED 2026-12-19: DR4 publishes 55.5k poles (10 MB fetched); validated 95–98% sign agreement; NEXT = rerun all spin analyses
 - ~5.5 yr sparse photometry for ~150k+ asteroids, against 9k DR3 spin solutions.
 - First check whether DR4 already publishes spin/pole solutions, and the size of the epoch tables.
+- Scope result: YES. gaiadr4.sso_source has pole_lat/long, spin_period and inversion flags, with no
+  epoch download needed. Sign convention: β = pole_lat × sign(spin_period). Combined with Ďurech:
+  ~35k spins (3.8×); Delbo leg 26 → 190 bodies; families with ≥ 20 spins 22 → 52. Loader
+  `src/dr4_spins.py`.
 - Would make the spin-step detector far more powerful than V-shapes, settle Delbo vs Polana, and
   strengthen idea 1.
 
