@@ -11,8 +11,7 @@ Null results are reported as results.
    from small bodies? This is tested through the size distribution of bodies that belong to no family.
 2. **How many ancient families survive, and how old are they?** This bears on early depletion of the belt.
 
-**Status as of 2026-12-19:** the full scan, injections, vetting and limits are done. Q1 and the figures
-are in progress. The running log is [`LOG.md`](LOG.md) and the plan is [`PLAN.md`](PLAN.md).
+**Status as of 2026-12-19:** the full scan, injections, vetting and limits are done. Q1 is in progress. The running log is [`LOG.md`](LOG.md) and the plan is [`PLAN.md`](PLAN.md).
 
 ## Data
 All data are public. They are streamed or cached locally and **not** redistributed here.
@@ -44,10 +43,14 @@ All data are public. They are streamed or cached locally and **not** redistribut
   P(detected | real map alone, same position).
 
 ## Results
+![recovery](results/fig_recovery_A.png)
+
 **Known families (stage A).** Under the contrast rule, 30% of families with ≥ 50 members and *K* > 0.1 are
 recovered, against a 10% chance rate. Recovery depends strongly on how many members a family has in the
 sample: about 5% for 30–100 members, 50% above 300. Eos, Eunomia, Themis, Koronis, Hygiea, Gefion, Ursula,
 Aegle and Dora are recovered.
+
+![sensitivity](results/fig_sensitivity.png)
 
 **Sensitivity (paired excess efficiency, belt average):**
 
@@ -62,13 +65,15 @@ Ancient families can be detected only in uncrowded samples: S-type in the outer 
 D-type in the middle and outer belt (≈ 0.3). **In the inner belt, and for bright and S-type bodies in the
 middle belt, the method has essentially no sensitivity at 3–4 Gyr.**
 
+![candidates](results/fig_candidates.png)
+
 **Candidates (stage B).**
 - 75 candidates against 6.4 ± 1.5 in null catalogues. They group into 47 distinct features.
-- 20 features have mundane explanations: a mean-motion resonance, a region edge, or an implied age above
+- 24 features have mundane explanations: a mean-motion resonance, a region edge, or an implied age above
   4.6 Gyr.
 - Proximity to a known family vertex fires at the *chance* rate, so it is not used to explain candidates
   away.
-- **27 features are unexplained**, mostly at implied ages of 0.4–2 Gyr. Four are at ≥ 3 Gyr. The strongest
+- **23 features are unexplained**, mostly at implied ages of 0.4–2 Gyr. Four are at ≥ 3 Gyr. The strongest
   is a dark/C feature in the outer belt at *a*<sub>c</sub> ≈ 3.117 au, detected by all four configurations;
   follow-up is in progress.
 - [`results/features_B.csv`](results/features_B.csv) lists them. **They are candidates, not discoveries.**
@@ -84,6 +89,9 @@ families. Every unexplained candidate is conservatively treated as a possible gh
 **The Delbo et al. (2017) ancient dark inner-belt family.** It is not found blind, which is consistent with
 its measured sensitivity of ~10% at 4 Gyr and 60 members. Targeted tests, pre-registered in each script's
 docstring, all point the same way:
+
+![Delbo spin test](results/fig_delbo_spin.png)
+
 - **Spin sense** ([`src/delbo_spin.py`](src/delbo_spin.py)).
   - Positive control: inward legs of known families are 68% retrograde against 29% on outward legs
     (p ~ 10⁻⁹¹).

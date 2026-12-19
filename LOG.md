@@ -245,3 +245,12 @@
   - No constraint in the inner belt or for bright/S middle.
   - Honest summary: the V-shape method constrains ancient families only where the plane is
     uncrowded. Belt-wide counts of ≥ 3 Gyr families are not constrained.
+- 2026-12-19 night:
+  - Deleted the superseded data/gaia/truncated_50k (64 MB) and data/gaia/chunks (130 MB), with the
+    user's OK.
+  - Repo published: github.com/dawnstrata/ancient-asteroid-families.
+  - Figures (`src/figures.py`): recovery, sensitivity, candidates, Delbo spin.
+  - Vetting fix: a feature is now "explained" if ANY of its member candidates is, because the
+    duplicates in different class samples have slightly different vertices. Result: 24 explained,
+    23 unexplained; 4 of the unexplained at ≥ 3 Gyr. The limits use candidate-level flags and are
+    unchanged.

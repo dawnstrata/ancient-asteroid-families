@@ -43,7 +43,7 @@ for i, c in V.iterrows():
 V.to_csv(ROOT / "results" / "candidates_B_vetted.csv", index=False)
 F = V.groupby("feature").agg(region=("region", "first"), ac=("ac", "first"), K=("K", "first"), z=("z", "max"),
                              age_gyr=("age_gyr", "first"), samples=("job", lambda j: ",".join(x.split("_", 1)[1] for x in j)),
-                             n_samples=("job", "size"), explained=("explained", "all"),
+                             n_samples=("job", "size"), explained=("explained", "any"),
                              why=("known", lambda s: ";".join(sorted(set(x for x in s if x)))),
                              res=("res", "first"), edge=("edge", "any"), unphys=("unphys", "any"),
                              max_cfg_pass=("n_configs_pass", "max"))
