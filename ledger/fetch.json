@@ -1,0 +1,1721 @@
+{
+ "Readme.txt": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Readme.txt",
+  "bytes": 1566,
+  "t": 1797665553.063141
+ },
+ "list_of_families.txt": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/list_of_families.txt",
+  "bytes": 33312,
+  "t": 1797665553.6013818
+ },
+ "proper_catalog24.dat": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/proper_catalog24.dat",
+  "bytes": 132550981,
+  "t": 1797665559.530964
+ },
+ "sbdb_numbered_diam.csv": {
+  "count": 135476,
+  "t": 1797665592.579391
+ },
+ "dr4_sso_source.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0",
+  "bytes": 38882181,
+  "t": 1797665616.827009
+ },
+ "dr4_spectra.csv": {
+  "query": "SELECT s.number_mp, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0",
+  "bytes": 27721172,
+  "t": 1797665646.67985
+ },
+ "membership_index.html": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/",
+  "bytes": 77640,
+  "t": 1797665648.585836
+ },
+ "highi_101567_1999AW22.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_101567_1999AW22.fam3",
+  "bytes": 23439,
+  "t": 1797665649.083458
+ },
+ "highi_1222_Tina.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_1222_Tina.fam3",
+  "bytes": 82471,
+  "t": 1797665649.699384
+ },
+ "highi_126948_2002FX3.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_126948_2002FX3.fam3",
+  "bytes": 1110,
+  "t": 1797665650.101061
+ },
+ "highi_1303_Luthera.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_1303_Luthera.fam3",
+  "bytes": 88730,
+  "t": 1797665650.82625
+ },
+ "highi_1312_Vassar.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_1312_Vassar.fam3",
+  "bytes": 1661,
+  "t": 1797665651.2187572
+ },
+ "highi_1323_Tugela.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_1323_Tugela.fam3",
+  "bytes": 32970,
+  "t": 1797665651.7246678
+ },
+ "highi_1390_Abastumani.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_1390_Abastumani.fam3",
+  "bytes": 5199,
+  "t": 1797665652.123965
+ },
+ "highi_148_Gallia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_148_Gallia.fam3",
+  "bytes": 106790,
+  "t": 1797665652.8231711
+ },
+ "highi_183_Istria.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_183_Istria.fam3",
+  "bytes": 24079,
+  "t": 1797665653.316836
+ },
+ "highi_1963_Bezovec.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_1963_Bezovec.fam3",
+  "bytes": 28107,
+  "t": 1797665653.8037078
+ },
+ "highi_236657_2006KU114.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_236657_2006KU114.fam3",
+  "bytes": 24122,
+  "t": 1797665654.310943
+ },
+ "highi_25_Phocaea.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_25_Phocaea.fam3",
+  "bytes": 664712,
+  "t": 1797665655.300616
+ },
+ "highi_2_Pallas.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_2_Pallas.fam3",
+  "bytes": 40598,
+  "t": 1797665655.890753
+ },
+ "highi_3001_Michelangelo.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_3001_Michelangelo.fam3",
+  "bytes": 3327,
+  "t": 1797665656.27311
+ },
+ "highi_316974_2001FP147.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_316974_2001FP147.fam3",
+  "bytes": 4226,
+  "t": 1797665656.716494
+ },
+ "highi_31_Euphrosyne.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_31_Euphrosyne.fam3",
+  "bytes": 1231609,
+  "t": 1797665657.774886
+ },
+ "highi_350_Ornamenta.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_350_Ornamenta.fam3",
+  "bytes": 56888,
+  "t": 1797665658.41055
+ },
+ "highi_37981_1998HD130.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_37981_1998HD130.fam3",
+  "bytes": 33358,
+  "t": 1797665658.904444
+ },
+ "highi_3854_George.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_3854_George.fam3",
+  "bytes": 20652,
+  "t": 1797665659.405539
+ },
+ "highi_386_Siegena.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_386_Siegena.fam3",
+  "bytes": 13436,
+  "t": 1797665659.891304
+ },
+ "highi_41331_1999XB232.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_41331_1999XB232.fam3",
+  "bytes": 1840,
+  "t": 1797665660.289631
+ },
+ "highi_4203_Brucato.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_4203_Brucato.fam3",
+  "bytes": 15908,
+  "t": 1797665660.7936268
+ },
+ "highi_434_Hungaria.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_434_Hungaria.fam3",
+  "bytes": 309921,
+  "t": 1797665661.628161
+ },
+ "highi_4765_Wasserburg.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_4765_Wasserburg.fam3",
+  "bytes": 636,
+  "t": 1797665662.019244
+ },
+ "highi_480_Hansa.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_480_Hansa.fam3",
+  "bytes": 413417,
+  "t": 1797665662.964097
+ },
+ "highi_5438_Lorre.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_5438_Lorre.fam3",
+  "bytes": 12005,
+  "t": 1797665663.472805
+ },
+ "highi_6065_Chesneau.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_6065_Chesneau.fam3",
+  "bytes": 27785,
+  "t": 1797665663.960798
+ },
+ "highi_6084_Bascom.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_6084_Bascom.fam3",
+  "bytes": 795,
+  "t": 1797665664.350591
+ },
+ "highi_63440_2001MD30.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_63440_2001MD30.fam3",
+  "bytes": 557,
+  "t": 1797665664.741237
+ },
+ "highi_686_Gersuind.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_686_Gersuind.fam3",
+  "bytes": 44918,
+  "t": 1797665665.364713
+ },
+ "highi_70208_1999RX33.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_70208_1999RX33.fam3",
+  "bytes": 1277,
+  "t": 1797665665.768723
+ },
+ "highi_702_Alauda.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_702_Alauda.fam3",
+  "bytes": 280829,
+  "t": 1797665666.660019
+ },
+ "highi_704_Interamnia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_704_Interamnia.fam3",
+  "bytes": 33010,
+  "t": 1797665667.176704
+ },
+ "highi_754_Malabar.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_754_Malabar.fam3",
+  "bytes": 6320,
+  "t": 1797665667.5715358
+ },
+ "highi_7605_Cindygraber.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_7605_Cindygraber.fam3",
+  "bytes": 6754,
+  "t": 1797665667.949298
+ },
+ "highi_77899_2001TS117.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_77899_2001TS117.fam3",
+  "bytes": 20389,
+  "t": 1797665668.459334
+ },
+ "highi_780_Armenia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_780_Armenia.fam3",
+  "bytes": 31242,
+  "t": 1797665668.975405
+ },
+ "highi_78705_2002TE180.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_78705_2002TE180.fam3",
+  "bytes": 1927,
+  "t": 1797665669.370513
+ },
+ "highi_909_Ulla.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_909_Ulla.fam3",
+  "bytes": 8162,
+  "t": 1797665669.7721028
+ },
+ "highi_945_Barcelona.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/highi_945_Barcelona.fam3",
+  "bytes": 431324,
+  "t": 1797665670.752789
+ },
+ "inner_0_2012PM61.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_0_2012PM61.fam3",
+  "bytes": 2807,
+  "t": 1797665671.1640792
+ },
+ "inner_10321_Rampo.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_10321_Rampo.fam3",
+  "bytes": 3760,
+  "t": 1797665671.539907
+ },
+ "inner_10484_Hecht.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_10484_Hecht.fam3",
+  "bytes": 390,
+  "t": 1797665671.969435
+ },
+ "inner_108138_2001GB11.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_108138_2001GB11.fam3",
+  "bytes": 3741,
+  "t": 1797665672.358649
+ },
+ "inner_1156_Kira.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_1156_Kira.fam3",
+  "bytes": 2613,
+  "t": 1797665672.763304
+ },
+ "inner_115_Thyra.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_115_Thyra.fam3",
+  "bytes": 4484,
+  "t": 1797665673.187169
+ },
+ "inner_11842_Kapbos.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_11842_Kapbos.fam3",
+  "bytes": 550,
+  "t": 1797665673.588944
+ },
+ "inner_118564_2000FO47.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_118564_2000FO47.fam3",
+  "bytes": 6625,
+  "t": 1797665673.995724
+ },
+ "inner_1217_Maximiliana.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_1217_Maximiliana.fam3",
+  "bytes": 2222,
+  "t": 1797665674.392946
+ },
+ "inner_126_Velleda.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_126_Velleda.fam3",
+  "bytes": 24258,
+  "t": 1797665674.893901
+ },
+ "inner_1270_Datura.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_1270_Datura.fam3",
+  "bytes": 6170,
+  "t": 1797665675.321284
+ },
+ "inner_135_Hertha.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_135_Hertha.fam3",
+  "bytes": 116091,
+  "t": 1797665676.053896
+ },
+ "inner_1394_Algoa.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_1394_Algoa.fam3",
+  "bytes": 2129,
+  "t": 1797665676.481528
+ },
+ "inner_157123_2004NW5.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_157123_2004NW5.fam3",
+  "bytes": 1340,
+  "t": 1797665676.8982568
+ },
+ "inner_1598_Paloque.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_1598_Paloque.fam3",
+  "bytes": 9215,
+  "t": 1797665677.386482
+ },
+ "inner_163_Erigone.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_163_Erigone.fam3",
+  "bytes": 284641,
+  "t": 1797665678.230473
+ },
+ "inner_1663_VandenBos.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_1663_VandenBos.fam3",
+  "bytes": 22648,
+  "t": 1797665678.741624
+ },
+ "inner_18429_1994AO1.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_18429_1994AO1.fam3",
+  "bytes": 3020,
+  "t": 1797665679.13749
+ },
+ "inner_1892_Lucienne.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_1892_Lucienne.fam3",
+  "bytes": 121487,
+  "t": 1797665679.868782
+ },
+ "inner_20_Massalia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_20_Massalia.fam3",
+  "bytes": 1581182,
+  "t": 1797665680.977103
+ },
+ "inner_2110_Moore-Sitterly.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_2110_Moore-Sitterly.fam3",
+  "bytes": 1352,
+  "t": 1797665681.369787
+ },
+ "inner_21509_Lucascavin.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_21509_Lucascavin.fam3",
+  "bytes": 233,
+  "t": 1797665681.7577128
+ },
+ "inner_2328_Robeson.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_2328_Robeson.fam3",
+  "bytes": 17820,
+  "t": 1797665682.267945
+ },
+ "inner_2653_Principia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_2653_Principia.fam3",
+  "bytes": 10438,
+  "t": 1797665682.776112
+ },
+ "inner_2728_Yatskiv.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_2728_Yatskiv.fam3",
+  "bytes": 3837,
+  "t": 1797665683.1668851
+ },
+ "inner_27_Euterpe.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_27_Euterpe.fam3",
+  "bytes": 43475,
+  "t": 1797665683.759264
+ },
+ "inner_2823_vanderLaan.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_2823_vanderLaan.fam3",
+  "bytes": 10757,
+  "t": 1797665684.265126
+ },
+ "inner_2961_Katsurahama.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_2961_Katsurahama.fam3",
+  "bytes": 11238,
+  "t": 1797665684.74593
+ },
+ "inner_298_Baptistina.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_298_Baptistina.fam3",
+  "bytes": 1255554,
+  "t": 1797665685.775216
+ },
+ "inner_302_Clarissa.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_302_Clarissa.fam3",
+  "bytes": 64517,
+  "t": 1797665686.381258
+ },
+ "inner_313_Chaldaea.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_313_Chaldaea.fam3",
+  "bytes": 52826,
+  "t": 1797665686.968888
+ },
+ "inner_329_Svea.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_329_Svea.fam3",
+  "bytes": 34573,
+  "t": 1797665687.499119
+ },
+ "inner_3452_Hawke.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_3452_Hawke.fam3",
+  "bytes": 9082,
+  "t": 1797665687.894518
+ },
+ "inner_345_Tercidina.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_345_Tercidina.fam3",
+  "bytes": 33899,
+  "t": 1797665688.381206
+ },
+ "inner_39991_Iochroma.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_39991_Iochroma.fam3",
+  "bytes": 549,
+  "t": 1797665688.759796
+ },
+ "inner_40_Harmonia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_40_Harmonia.fam3",
+  "bytes": 12759,
+  "t": 1797665689.263216
+ },
+ "inner_44_Nysa-Polana.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_44_Nysa-Polana.fam3",
+  "bytes": 3047535,
+  "t": 1797665690.419738
+ },
+ "inner_484743_2008YL101.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_484743_2008YL101.fam3",
+  "bytes": 1282,
+  "t": 1797665690.817614
+ },
+ "inner_4_Vesta.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_4_Vesta.fam3",
+  "bytes": 2131512,
+  "t": 1797665692.0053499
+ },
+ "inner_5026_Martes.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_5026_Martes.fam3",
+  "bytes": 478,
+  "t": 1797665692.3909252
+ },
+ "inner_525_Adelaide.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_525_Adelaide.fam3",
+  "bytes": 6865,
+  "t": 1797665692.798901
+ },
+ "inner_61203_Chleborad.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_61203_Chleborad.fam3",
+  "bytes": 4999,
+  "t": 1797665693.2199218
+ },
+ "inner_6142_Tantawi.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_6142_Tantawi.fam3",
+  "bytes": 9085,
+  "t": 1797665693.63856
+ },
+ "inner_623_Chimaera.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_623_Chimaera.fam3",
+  "bytes": 44646,
+  "t": 1797665694.265358
+ },
+ "inner_67_Asia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_67_Asia.fam3",
+  "bytes": 45129,
+  "t": 1797665694.881827
+ },
+ "inner_6825_Irvine.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_6825_Irvine.fam3",
+  "bytes": 790,
+  "t": 1797665695.2677288
+ },
+ "inner_6_Hebe.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_6_Hebe.fam3",
+  "bytes": 8946,
+  "t": 1797665695.7836192
+ },
+ "inner_752_Sulamitis.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_752_Sulamitis.fam3",
+  "bytes": 64957,
+  "t": 1797665696.380157
+ },
+ "inner_8272_Iitatemura.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_8272_Iitatemura.fam3",
+  "bytes": 3277,
+  "t": 1797665696.7674031
+ },
+ "inner_84_Klio.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_84_Klio.fam3",
+  "bytes": 6620,
+  "t": 1797665697.1627781
+ },
+ "inner_8_Flora.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/inner_8_Flora.fam3",
+  "bytes": 1814149,
+  "t": 1797665698.279625
+ },
+ "middle_0_2006QX49.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_0_2006QX49.fam3",
+  "bytes": 883,
+  "t": 1797665698.662111
+ },
+ "middle_10164_Akusekijima.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_10164_Akusekijima.fam3",
+  "bytes": 1433,
+  "t": 1797665699.0587678
+ },
+ "middle_1048_Feodosia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1048_Feodosia.fam3",
+  "bytes": 9965,
+  "t": 1797665699.56266
+ },
+ "middle_11014_Svatopluk.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_11014_Svatopluk.fam3",
+  "bytes": 12471,
+  "t": 1797665700.0680919
+ },
+ "middle_1127_Mimi.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1127_Mimi.fam3",
+  "bytes": 6498,
+  "t": 1797665700.46716
+ },
+ "middle_1128_Astrid.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1128_Astrid.fam3",
+  "bytes": 125365,
+  "t": 1797665701.2100859
+ },
+ "middle_1160_Illyria.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1160_Illyria.fam3",
+  "bytes": 54792,
+  "t": 1797665701.8230321
+ },
+ "middle_12586_Shukla.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_12586_Shukla.fam3",
+  "bytes": 1993,
+  "t": 1797665702.2405078
+ },
+ "middle_1272_Gefion.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1272_Gefion.fam3",
+  "bytes": 378440,
+  "t": 1797665703.067939
+ },
+ "middle_128_Nemesis.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_128_Nemesis.fam3",
+  "bytes": 232497,
+  "t": 1797665703.903263
+ },
+ "middle_1347_Patria.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1347_Patria.fam3",
+  "bytes": 10450,
+  "t": 1797665704.4259799
+ },
+ "middle_144_Vibilia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_144_Vibilia.fam3",
+  "bytes": 13233,
+  "t": 1797665704.915591
+ },
+ "middle_145_Adeona.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_145_Adeona.fam3",
+  "bytes": 584002,
+  "t": 1797665705.855038
+ },
+ "middle_14627_Emilkowalski.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_14627_Emilkowalski.fam3",
+  "bytes": 1352,
+  "t": 1797665706.2528079
+ },
+ "middle_1484_Postrema.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1484_Postrema.fam3",
+  "bytes": 22018,
+  "t": 1797665706.7626472
+ },
+ "middle_15104_2000BV3.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_15104_2000BV3.fam3",
+  "bytes": 6222,
+  "t": 1797665707.148672
+ },
+ "middle_15_Eunomia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_15_Eunomia.fam3",
+  "bytes": 1034173,
+  "t": 1797665708.186219
+ },
+ "middle_1644_Rafita.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1644_Rafita.fam3",
+  "bytes": 167537,
+  "t": 1797665708.899005
+ },
+ "middle_16472_1990OE5.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_16472_1990OE5.fam3",
+  "bytes": 4640,
+  "t": 1797665709.298267
+ },
+ "middle_16598_Brugmansia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_16598_Brugmansia.fam3",
+  "bytes": 314,
+  "t": 1797665709.68326
+ },
+ "middle_1668_Hanna.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1668_Hanna.fam3",
+  "bytes": 80951,
+  "t": 1797665710.311258
+ },
+ "middle_16940_1998GC3.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_16940_1998GC3.fam3",
+  "bytes": 3193,
+  "t": 1797665710.719154
+ },
+ "middle_170_Maria.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_170_Maria.fam3",
+  "bytes": 133458,
+  "t": 1797665711.427692
+ },
+ "middle_1726_Hoffmeister.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_1726_Hoffmeister.fam3",
+  "bytes": 442336,
+  "t": 1797665712.366636
+ },
+ "middle_173_Ino.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_173_Ino.fam3",
+  "bytes": 191103,
+  "t": 1797665713.120754
+ },
+ "middle_177_Irma.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_177_Irma.fam3",
+  "bytes": 32424,
+  "t": 1797665713.629699
+ },
+ "middle_18777_Hobson.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_18777_Hobson.fam3",
+  "bytes": 5277,
+  "t": 1797665714.0237288
+ },
+ "middle_190237_2007DM10.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_190237_2007DM10.fam3",
+  "bytes": 3290,
+  "t": 1797665714.4101682
+ },
+ "middle_194_Prokne.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_194_Prokne.fam3",
+  "bytes": 14061,
+  "t": 1797665714.9325418
+ },
+ "middle_2079_Jacchia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_2079_Jacchia.fam3",
+  "bytes": 9913,
+  "t": 1797665715.42108
+ },
+ "middle_21591_1998TA6.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_21591_1998TA6.fam3",
+  "bytes": 3741,
+  "t": 1797665715.824127
+ },
+ "middle_2258_Viipuri.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_2258_Viipuri.fam3",
+  "bytes": 628,
+  "t": 1797665716.216367
+ },
+ "middle_22766_1999AE7.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_22766_1999AE7.fam3",
+  "bytes": 395,
+  "t": 1797665716.618994
+ },
+ "middle_2344_Xizang.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_2344_Xizang.fam3",
+  "bytes": 468,
+  "t": 1797665717.028502
+ },
+ "middle_237_Coelestina.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_237_Coelestina.fam3",
+  "bytes": 8283,
+  "t": 1797665717.4283772
+ },
+ "middle_2384_Schulhof.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_2384_Schulhof.fam3",
+  "bytes": 3574,
+  "t": 1797665717.837693
+ },
+ "middle_240_Vanadis.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_240_Vanadis.fam3",
+  "bytes": 1339,
+  "t": 1797665718.227463
+ },
+ "middle_249576_1995FH2.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_249576_1995FH2.fam3",
+  "bytes": 6239,
+  "t": 1797665718.628862
+ },
+ "middle_26170_Kazuhiko.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_26170_Kazuhiko.fam3",
+  "bytes": 715,
+  "t": 1797665719.046665
+ },
+ "middle_2732_Witt.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_2732_Witt.fam3",
+  "bytes": 341410,
+  "t": 1797665719.855847
+ },
+ "middle_28_Bellona.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_28_Bellona.fam3",
+  "bytes": 76390,
+  "t": 1797665720.485557
+ },
+ "middle_2927_Alamosa.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_2927_Alamosa.fam3",
+  "bytes": 1117,
+  "t": 1797665720.8867881
+ },
+ "middle_30718_Records.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_30718_Records.fam3",
+  "bytes": 7521,
+  "t": 1797665721.3025439
+ },
+ "middle_3152_Jones.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_3152_Jones.fam3",
+  "bytes": 27254,
+  "t": 1797665721.801731
+ },
+ "middle_322_Phaeo.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_322_Phaeo.fam3",
+  "bytes": 53689,
+  "t": 1797665722.438663
+ },
+ "middle_325224_2008GK38.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_325224_2008GK38.fam3",
+  "bytes": 7214,
+  "t": 1797665722.838475
+ },
+ "middle_32983_1996WU2.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_32983_1996WU2.fam3",
+  "bytes": 3990,
+  "t": 1797665723.2403672
+ },
+ "middle_3324_Avsyuk.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_3324_Avsyuk.fam3",
+  "bytes": 17527,
+  "t": 1797665723.769082
+ },
+ "middle_342_Endymion.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_342_Endymion.fam3",
+  "bytes": 2636,
+  "t": 1797665724.15503
+ },
+ "middle_3497_Innanen.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_3497_Innanen.fam3",
+  "bytes": 20770,
+  "t": 1797665724.6469278
+ },
+ "middle_351_Yrsa.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_351_Yrsa.fam3",
+  "bytes": 19329,
+  "t": 1797665725.159692
+ },
+ "middle_3567_Alvema.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_3567_Alvema.fam3",
+  "bytes": 20543,
+  "t": 1797665725.668833
+ },
+ "middle_363_Padua.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_363_Padua.fam3",
+  "bytes": 132472,
+  "t": 1797665726.382257
+ },
+ "middle_369_Aeria.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_369_Aeria.fam3",
+  "bytes": 9223,
+  "t": 1797665726.775977
+ },
+ "middle_3811_Karma.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_3811_Karma.fam3",
+  "bytes": 47954,
+  "t": 1797665727.381402
+ },
+ "middle_3815_Konig.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_3815_Konig.fam3",
+  "bytes": 207995,
+  "t": 1797665728.224283
+ },
+ "middle_389_Industria.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_389_Industria.fam3",
+  "bytes": 36556,
+  "t": 1797665728.8585238
+ },
+ "middle_396_Aeolia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_396_Aeolia.fam3",
+  "bytes": 142390,
+  "t": 1797665729.598985
+ },
+ "middle_3_Juno.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_3_Juno.fam3",
+  "bytes": 1303412,
+  "t": 1797665730.692249
+ },
+ "middle_410_Chloris.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_410_Chloris.fam3",
+  "bytes": 84672,
+  "t": 1797665731.315666
+ },
+ "middle_42357_2002CS52.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_42357_2002CS52.fam3",
+  "bytes": 17159,
+  "t": 1797665731.826826
+ },
+ "middle_446_Aeternitas.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_446_Aeternitas.fam3",
+  "bytes": 35570,
+  "t": 1797665732.334852
+ },
+ "middle_45_Eugenia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_45_Eugenia.fam3",
+  "bytes": 19599,
+  "t": 1797665732.829783
+ },
+ "middle_4652_Iannini.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_4652_Iannini.fam3",
+  "bytes": 248767,
+  "t": 1797665733.6343539
+ },
+ "middle_49362_1998WW16.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_49362_1998WW16.fam3",
+  "bytes": 5443,
+  "t": 1797665734.031682
+ },
+ "middle_53209_1999CQ75.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_53209_1999CQ75.fam3",
+  "bytes": 15033,
+  "t": 1797665734.515529
+ },
+ "middle_53546_2000BY6.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_53546_2000BY6.fam3",
+  "bytes": 21996,
+  "t": 1797665735.004081
+ },
+ "middle_539_Pamina.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_539_Pamina.fam3",
+  "bytes": 6398,
+  "t": 1797665735.40751
+ },
+ "middle_54934_2001OH105.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_54934_2001OH105.fam3",
+  "bytes": 2944,
+  "t": 1797665735.8201659
+ },
+ "middle_569_Misa.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_569_Misa.fam3",
+  "bytes": 223022,
+  "t": 1797665736.6575701
+ },
+ "middle_5798_Burnett.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_5798_Burnett.fam3",
+  "bytes": 6378,
+  "t": 1797665737.039673
+ },
+ "middle_593_Titania.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_593_Titania.fam3",
+  "bytes": 23740,
+  "t": 1797665737.5290902
+ },
+ "middle_606_Brangane.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_606_Brangane.fam3",
+  "bytes": 123169,
+  "t": 1797665738.230777
+ },
+ "middle_6468_Welzenbach.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_6468_Welzenbach.fam3",
+  "bytes": 180131,
+  "t": 1797665738.934686
+ },
+ "middle_660_Crescentia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_660_Crescentia.fam3",
+  "bytes": 63641,
+  "t": 1797665739.56025
+ },
+ "middle_66583_Nicandra.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_66583_Nicandra.fam3",
+  "bytes": 1042,
+  "t": 1797665739.9770508
+ },
+ "middle_668_Dora.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_668_Dora.fam3",
+  "bytes": 388988,
+  "t": 1797665740.813445
+ },
+ "middle_7233_Majella.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_7233_Majella.fam3",
+  "bytes": 1362,
+  "t": 1797665741.2143402
+ },
+ "middle_727_Nipponia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_727_Nipponia.fam3",
+  "bytes": 40666,
+  "t": 1797665741.847233
+ },
+ "middle_729_Watsonia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_729_Watsonia.fam3",
+  "bytes": 17799,
+  "t": 1797665742.342397
+ },
+ "middle_7353_Kazuya.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_7353_Kazuya.fam3",
+  "bytes": 30078,
+  "t": 1797665742.844321
+ },
+ "middle_7403_Choustnik.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_7403_Choustnik.fam3",
+  "bytes": 4503,
+  "t": 1797665743.246646
+ },
+ "middle_801_Helwerthia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_801_Helwerthia.fam3",
+  "bytes": 13890,
+  "t": 1797665743.880883
+ },
+ "middle_808_Merxia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_808_Merxia.fam3",
+  "bytes": 334496,
+  "t": 1797665744.701517
+ },
+ "middle_8223_Bradshaw.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_8223_Bradshaw.fam3",
+  "bytes": 3846,
+  "t": 1797665745.099007
+ },
+ "middle_847_Agnia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_847_Agnia.fam3",
+  "bytes": 662367,
+  "t": 1797665746.019598
+ },
+ "middle_89_Julia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_89_Julia.fam3",
+  "bytes": 140668,
+  "t": 1797665746.74417
+ },
+ "middle_9332_1990SB1.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/middle_9332_1990SB1.fam3",
+  "bytes": 640,
+  "t": 1797665747.140546
+ },
+ "outer_106_Dione.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_106_Dione.fam3",
+  "bytes": 20591,
+  "t": 1797665747.624351
+ },
+ "outer_10_Hygiea.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_10_Hygiea.fam3",
+  "bytes": 1004691,
+  "t": 1797665748.662477
+ },
+ "outer_12911_Goodhue.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_12911_Goodhue.fam3",
+  "bytes": 10547,
+  "t": 1797665749.168975
+ },
+ "outer_1332_Marconia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_1332_Marconia.fam3",
+  "bytes": 21940,
+  "t": 1797665749.682312
+ },
+ "outer_1357_Khama.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_1357_Khama.fam3",
+  "bytes": 4942,
+  "t": 1797665750.0793228
+ },
+ "outer_1400_Tirela.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_1400_Tirela.fam3",
+  "bytes": 1122753,
+  "t": 1797665751.09349
+ },
+ "outer_1461_Jean-Jacques.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_1461_Jean-Jacques.fam3",
+  "bytes": 13907,
+  "t": 1797665751.599592
+ },
+ "outer_15156_2000FK38.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_15156_2000FK38.fam3",
+  "bytes": 864,
+  "t": 1797665751.996696
+ },
+ "outer_1524_Joensuu.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_1524_Joensuu.fam3",
+  "bytes": 15978,
+  "t": 1797665752.484771
+ },
+ "outer_15537_2000AM199.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_15537_2000AM199.fam3",
+  "bytes": 20080,
+  "t": 1797665753.003221
+ },
+ "outer_157940_1999XU240.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_157940_1999XU240.fam3",
+  "bytes": 1506,
+  "t": 1797665753.3904262
+ },
+ "outer_1599_Giomus.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_1599_Giomus.fam3",
+  "bytes": 25418,
+  "t": 1797665753.883462
+ },
+ "outer_20672_Gibbs.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_20672_Gibbs.fam3",
+  "bytes": 2781,
+  "t": 1797665754.267541
+ },
+ "outer_20674_1999VT1.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_20674_1999VT1.fam3",
+  "bytes": 2781,
+  "t": 1797665754.651128
+ },
+ "outer_221_Eos.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_221_Eos.fam3",
+  "bytes": 2610407,
+  "t": 1797665755.793322
+ },
+ "outer_22280_Mandragora.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_22280_Mandragora.fam3",
+  "bytes": 5341,
+  "t": 1797665756.193231
+ },
+ "outer_2458_Veniakaverin.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_2458_Veniakaverin.fam3",
+  "bytes": 14081,
+  "t": 1797665756.704824
+ },
+ "outer_24_Themis.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_24_Themis.fam3",
+  "bytes": 1076186,
+  "t": 1797665757.7655292
+ },
+ "outer_2562_Chaliapin.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_2562_Chaliapin.fam3",
+  "bytes": 21491,
+  "t": 1797665758.262133
+ },
+ "outer_260_Huberta.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_260_Huberta.fam3",
+  "bytes": 15134,
+  "t": 1797665758.7562711
+ },
+ "outer_283_Emma.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_283_Emma.fam3",
+  "bytes": 96700,
+  "t": 1797665759.4580889
+ },
+ "outer_286_Iclea.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_286_Iclea.fam3",
+  "bytes": 11426,
+  "t": 1797665759.960403
+ },
+ "outer_29880_Andytran.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_29880_Andytran.fam3",
+  "bytes": 3486,
+  "t": 1797665760.352772
+ },
+ "outer_3310_Patsy.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_3310_Patsy.fam3",
+  "bytes": 65874,
+  "t": 1797665760.9462888
+ },
+ "outer_34216_2000QK75.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_34216_2000QK75.fam3",
+  "bytes": 1760,
+  "t": 1797665761.342058
+ },
+ "outer_3438_Inarradas.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_3438_Inarradas.fam3",
+  "bytes": 6135,
+  "t": 1797665761.732527
+ },
+ "outer_352479_2008BO31.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_352479_2008BO31.fam3",
+  "bytes": 4007,
+  "t": 1797665762.130723
+ },
+ "outer_3556_Lixiaohua.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_3556_Lixiaohua.fam3",
+  "bytes": 514625,
+  "t": 1797665763.062691
+ },
+ "outer_365736_2010WK8.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_365736_2010WK8.fam3",
+  "bytes": 3194,
+  "t": 1797665763.450937
+ },
+ "outer_37455_4727P-L.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_37455_4727P-L.fam3",
+  "bytes": 22663,
+  "t": 1797665763.938664
+ },
+ "outer_375_Ursula.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_375_Ursula.fam3",
+  "bytes": 414598,
+  "t": 1797665764.852167
+ },
+ "outer_3803_Tuchkova.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_3803_Tuchkova.fam3",
+  "bytes": 558,
+  "t": 1797665765.2662249
+ },
+ "outer_414_Liriope.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_414_Liriope.fam3",
+  "bytes": 1121,
+  "t": 1797665765.664719
+ },
+ "outer_4291_Kodaihasu.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_4291_Kodaihasu.fam3",
+  "bytes": 1281,
+  "t": 1797665766.075469
+ },
+ "outer_48412_1986QN1.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_48412_1986QN1.fam3",
+  "bytes": 7960,
+  "t": 1797665766.486868
+ },
+ "outer_48506_1993FO10.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_48506_1993FO10.fam3",
+  "bytes": 7194,
+  "t": 1797665766.886535
+ },
+ "outer_490_Veritas.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_490_Veritas.fam3",
+  "bytes": 505793,
+  "t": 1797665767.834563
+ },
+ "outer_511_Davida.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_511_Davida.fam3",
+  "bytes": 2457,
+  "t": 1797665768.222333
+ },
+ "outer_5228_Maca.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_5228_Maca.fam3",
+  "bytes": 3693,
+  "t": 1797665768.6167061
+ },
+ "outer_522_Helga.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_522_Helga.fam3",
+  "bytes": 2692,
+  "t": 1797665769.023749
+ },
+ "outer_52_Europa.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_52_Europa.fam3",
+  "bytes": 19696,
+  "t": 1797665769.5425432
+ },
+ "outer_589_Croatia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_589_Croatia.fam3",
+  "bytes": 13119,
+  "t": 1797665770.030893
+ },
+ "outer_618_Elfriede.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_618_Elfriede.fam3",
+  "bytes": 86185,
+  "t": 1797665770.634687
+ },
+ "outer_63235_2001BV20.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_63235_2001BV20.fam3",
+  "bytes": 2779,
+  "t": 1797665771.033928
+ },
+ "outer_633_Zelima.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_633_Zelima.fam3",
+  "bytes": 6977,
+  "t": 1797665771.43069
+ },
+ "outer_656_Beagle.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_656_Beagle.fam3",
+  "bytes": 50491,
+  "t": 1797665772.047128
+ },
+ "outer_690_Wratislavia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_690_Wratislavia.fam3",
+  "bytes": 65708,
+  "t": 1797665772.639325
+ },
+ "outer_6924_Fukui.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_6924_Fukui.fam3",
+  "bytes": 11662,
+  "t": 1797665773.1307352
+ },
+ "outer_7468_Anfimov.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_7468_Anfimov.fam3",
+  "bytes": 8099,
+  "t": 1797665773.531216
+ },
+ "outer_7504_Kawakita.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_7504_Kawakita.fam3",
+  "bytes": 1518,
+  "t": 1797665773.928141
+ },
+ "outer_77882_2001SV124.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_77882_2001SV124.fam3",
+  "bytes": 25071,
+  "t": 1797665774.419907
+ },
+ "outer_778_Theobalda.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_778_Theobalda.fam3",
+  "bytes": 387426,
+  "t": 1797665775.286148
+ },
+ "outer_816_Juliana.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_816_Juliana.fam3",
+  "bytes": 24879,
+  "t": 1797665775.81202
+ },
+ "outer_850_Altona.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_850_Altona.fam3",
+  "bytes": 5788,
+  "t": 1797665776.210541
+ },
+ "outer_86_Semele.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_86_Semele.fam3",
+  "bytes": 51213,
+  "t": 1797665776.843935
+ },
+ "outer_8737_Takehiro.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_8737_Takehiro.fam3",
+  "bytes": 45173,
+  "t": 1797665777.448948
+ },
+ "outer_87_Sylvia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_87_Sylvia.fam3",
+  "bytes": 131098,
+  "t": 1797665778.190432
+ },
+ "outer_885_Ulrike.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_885_Ulrike.fam3",
+  "bytes": 3551,
+  "t": 1797665778.5827808
+ },
+ "outer_926_Imhilde.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_926_Imhilde.fam3",
+  "bytes": 35944,
+  "t": 1797665779.2000058
+ },
+ "outer_9506_Telramund.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_9506_Telramund.fam3",
+  "bytes": 27451,
+  "t": 1797665779.696161
+ },
+ "outer_9522_Schlichting.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_9522_Schlichting.fam3",
+  "bytes": 698,
+  "t": 1797665780.0870988
+ },
+ "outer_96_Aegle.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_96_Aegle.fam3",
+  "bytes": 15965,
+  "t": 1797665780.598675
+ },
+ "outer_991_McDonalda.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/outer_991_McDonalda.fam3",
+  "bytes": 20580,
+  "t": 1797665781.114045
+ },
+ "prist_10811_Lau.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_10811_Lau.fam3",
+  "bytes": 66365,
+  "t": 1797665781.750541
+ },
+ "prist_11048_1990QZ5.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_11048_1990QZ5.fam3",
+  "bytes": 2786,
+  "t": 1797665782.154882
+ },
+ "prist_1189_Terentia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_1189_Terentia.fam3",
+  "bytes": 43068,
+  "t": 1797665782.79686
+ },
+ "prist_1194_Aletta.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_1194_Aletta.fam3",
+  "bytes": 23404,
+  "t": 1797665783.3172941
+ },
+ "prist_1289_Kutaissi.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_1289_Kutaissi.fam3",
+  "bytes": 29158,
+  "t": 1797665783.83273
+ },
+ "prist_15454_1998YB3.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_15454_1998YB3.fam3",
+  "bytes": 29749,
+  "t": 1797665784.33394
+ },
+ "prist_15477_1999CG1.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_15477_1999CG1.fam3",
+  "bytes": 49887,
+  "t": 1797665784.958723
+ },
+ "prist_158_Koronis.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_158_Koronis.fam3",
+  "bytes": 961789,
+  "t": 1797665785.984385
+ },
+ "prist_158_Koronis2.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_158_Koronis2.fam3",
+  "bytes": 306283,
+  "t": 1797665786.8336031
+ },
+ "prist_174_Phaedra.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_174_Phaedra.fam3",
+  "bytes": 13522,
+  "t": 1797665787.323045
+ },
+ "prist_18405_1993FY12.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_18405_1993FY12.fam3",
+  "bytes": 41586,
+  "t": 1797665787.946817
+ },
+ "prist_19093_1979MM3.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_19093_1979MM3.fam3",
+  "bytes": 5560,
+  "t": 1797665788.3280032
+ },
+ "prist_217472_2005WV105.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_217472_2005WV105.fam3",
+  "bytes": 2964,
+  "t": 1797665788.7310898
+ },
+ "prist_26369_1999CG62.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_26369_1999CG62.fam3",
+  "bytes": 3445,
+  "t": 1797665789.120841
+ },
+ "prist_293_Brasilia.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_293_Brasilia.fam3",
+  "bytes": 275230,
+  "t": 1797665789.9577558
+ },
+ "prist_31810_1999NR38.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_31810_1999NR38.fam3",
+  "bytes": 8162,
+  "t": 1797665790.357832
+ },
+ "prist_321_Florentina.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_321_Florentina.fam3",
+  "bytes": 16547,
+  "t": 1797665790.874221
+ },
+ "prist_36256_1999XT17.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_36256_1999XT17.fam3",
+  "bytes": 52312,
+  "t": 1797665791.483646
+ },
+ "prist_3787_Aivazovskij.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_3787_Aivazovskij.fam3",
+  "bytes": 949,
+  "t": 1797665791.908828
+ },
+ "prist_392_Wilhelmina.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_392_Wilhelmina.fam3",
+  "bytes": 3605,
+  "t": 1797665792.332125
+ },
+ "prist_4471_Graculus.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_4471_Graculus.fam3",
+  "bytes": 10842,
+  "t": 1797665792.827272
+ },
+ "prist_5567_Durisen.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_5567_Durisen.fam3",
+  "bytes": 12413,
+  "t": 1797665793.3506858
+ },
+ "prist_5614_Yakovlev.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_5614_Yakovlev.fam3",
+  "bytes": 26070,
+  "t": 1797665793.8508859
+ },
+ "prist_627_Charis.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_627_Charis.fam3",
+  "bytes": 272594,
+  "t": 1797665794.6583328
+ },
+ "prist_63530_2001PG20.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_63530_2001PG20.fam3",
+  "bytes": 33358,
+  "t": 1797665795.147579
+ },
+ "prist_709_Fringilla.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_709_Fringilla.fam3",
+  "bytes": 39614,
+  "t": 1797665795.766447
+ },
+ "prist_7481_SanMarcello.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_7481_SanMarcello.fam3",
+  "bytes": 19663,
+  "t": 1797665796.2725918
+ },
+ "prist_77873_2001SQ46.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_77873_2001SQ46.fam3",
+  "bytes": 1673,
+  "t": 1797665796.6698492
+ },
+ "prist_78225_2002OS10.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_78225_2002OS10.fam3",
+  "bytes": 7001,
+  "t": 1797665797.0704582
+ },
+ "prist_81_Terpsichore.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_81_Terpsichore.fam3",
+  "bytes": 19629,
+  "t": 1797665797.5694761
+ },
+ "prist_832_Karin.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_832_Karin.fam3",
+  "bytes": 306283,
+  "t": 1797665798.4179552
+ },
+ "prist_845_Naema.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_845_Naema.fam3",
+  "bytes": 104042,
+  "t": 1797665799.1520379
+ },
+ "prist_918_Itha.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_918_Itha.fam3",
+  "bytes": 12219,
+  "t": 1797665799.6618009
+ },
+ "prist_924_Toni.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/prist_924_Toni.fam3",
+  "bytes": 4238,
+  "t": 1797665800.063597
+ },
+ "table2_0_2006SO248.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_0_2006SO248.fam3",
+  "bytes": 481,
+  "t": 1797665800.471661
+ },
+ "table2_0_2021PE78.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_0_2021PE78.fam3",
+  "bytes": 2807,
+  "t": 1797665800.857173
+ },
+ "table2_100416_Syang.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_100416_Syang.fam3",
+  "bytes": 239,
+  "t": 1797665801.2403069
+ },
+ "table2_100440_1996PJ6.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_100440_1996PJ6.fam3",
+  "bytes": 237,
+  "t": 1797665801.644525
+ },
+ "table2_103022_1999XU109.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_103022_1999XU109.fam3",
+  "bytes": 556,
+  "t": 1797665802.027497
+ },
+ "table2_107286_2001BU76.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_107286_2001BU76.fam3",
+  "bytes": 235,
+  "t": 1797665802.407757
+ },
+ "table2_111298_2001XZ55.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_111298_2001XZ55.fam3",
+  "bytes": 236,
+  "t": 1797665802.8086941
+ },
+ "table2_114555_2003BN44.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_114555_2003BN44.fam3",
+  "bytes": 4640,
+  "t": 1797665803.194638
+ },
+ "table2_128637_2004RK22.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_128637_2004RK22.fam3",
+  "bytes": 317,
+  "t": 1797665803.581586
+ },
+ "table2_133302_2003SM45.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_133302_2003SM45.fam3",
+  "bytes": 236,
+  "t": 1797665803.976599
+ },
+ "table2_1346_Gotha.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_1346_Gotha.fam3",
+  "bytes": 556,
+  "t": 1797665804.406073
+ },
+ "table2_14155_Cibronen.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_14155_Cibronen.fam3",
+  "bytes": 233,
+  "t": 1797665804.813322
+ },
+ "table2_14161_1998SO145.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_14161_1998SO145.fam3",
+  "bytes": 235,
+  "t": 1797665805.211925
+ },
+ "table2_141906_2002PJ73.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_141906_2002PJ73.fam3",
+  "bytes": 237,
+  "t": 1797665805.608968
+ },
+ "table2_14798_1978UW4.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_14798_1978UW4.fam3",
+  "bytes": 317,
+  "t": 1797665805.9924521
+ },
+ "table2_15180_9094P-L.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_15180_9094P-L.fam3",
+  "bytes": 238,
+  "t": 1797665806.391705
+ },
+ "table2_156163_2001TF112.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_156163_2001TF112.fam3",
+  "bytes": 237,
+  "t": 1797665806.8036969
+ },
+ "table2_16126_1999XQ86.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_16126_1999XQ86.fam3",
+  "bytes": 477,
+  "t": 1797665807.1901262
+ },
+ "table2_180023_2003AU16.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_180023_2003AU16.fam3",
+  "bytes": 239,
+  "t": 1797665807.626904
+ },
+ "table2_1821_Aconcagua.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_1821_Aconcagua.fam3",
+  "bytes": 394,
+  "t": 1797665808.032095
+ },
+ "table2_209165_2003UC86.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_209165_2003UC86.fam3",
+  "bytes": 318,
+  "t": 1797665808.4288452
+ },
+ "table2_213065_1999RT127.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_213065_1999RT127.fam3",
+  "bytes": 237,
+  "t": 1797665808.8512168
+ },
+ "table2_22216_1242T-2.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_22216_1242T-2.fam3",
+  "bytes": 395,
+  "t": 1797665809.236911
+ },
+ "table2_23637_1997AM6.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_23637_1997AM6.fam3",
+  "bytes": 236,
+  "t": 1797665809.633503
+ },
+ "table2_237295_2008YN7.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_237295_2008YN7.fam3",
+  "bytes": 475,
+  "t": 1797665810.051049
+ },
+ "table2_237517_2000SP31.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_237517_2000SP31.fam3",
+  "bytes": 236,
+  "t": 1797665810.44115
+ },
+ "table2_238659_2005EG114.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_238659_2005EG114.fam3",
+  "bytes": 234,
+  "t": 1797665810.822787
+ },
+ "table2_26046_2104T-2.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_26046_2104T-2.fam3",
+  "bytes": 238,
+  "t": 1797665811.226787
+ },
+ "table2_267333_2001UZ193.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_267333_2001UZ193.fam3",
+  "bytes": 236,
+  "t": 1797665811.623681
+ },
+ "table2_267721_2003CL11.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_267721_2003CL11.fam3",
+  "bytes": 239,
+  "t": 1797665812.023157
+ },
+ "table2_28805_Fohring.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_28805_Fohring.fam3",
+  "bytes": 959,
+  "t": 1797665812.408063
+ },
+ "table2_28965_2001FF162.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_28965_2001FF162.fam3",
+  "bytes": 475,
+  "t": 1797665812.7930949
+ },
+ "table2_30301_Kuditipudi.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_30301_Kuditipudi.fam3",
+  "bytes": 236,
+  "t": 1797665813.254524
+ },
+ "table2_346662_2008YG14.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_346662_2008YG14.fam3",
+  "bytes": 321,
+  "t": 1797665813.646602
+ },
+ "table2_349030_2006VA32.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_349030_2006VA32.fam3",
+  "bytes": 236,
+  "t": 1797665814.02819
+ },
+ "table2_353790_2012PE32.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_353790_2012PE32.fam3",
+  "bytes": 236,
+  "t": 1797665814.418319
+ },
+ "table2_368103_2013EN.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_368103_2013EN.fam3",
+  "bytes": 239,
+  "t": 1797665814.892396
+ },
+ "table2_381362_2008EP15.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_381362_2008EP15.fam3",
+  "bytes": 559,
+  "t": 1797665815.276153
+ },
+ "table2_38184_1999KF.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_38184_1999KF.fam3",
+  "bytes": 317,
+  "t": 1797665815.6728761
+ },
+ "table2_384028_2008UE119.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_384028_2008UE119.fam3",
+  "bytes": 239,
+  "t": 1797665816.096662
+ },
+ "table2_44938_1999VV50.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_44938_1999VV50.fam3",
+  "bytes": 238,
+  "t": 1797665816.511541
+ },
+ "table2_45765_2000LJ3.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_45765_2000LJ3.fam3",
+  "bytes": 237,
+  "t": 1797665816.91026
+ },
+ "table2_46162_2001FM78.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_46162_2001FM78.fam3",
+  "bytes": 315,
+  "t": 1797665817.292008
+ },
+ "table2_481085_2005SX233.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_481085_2005SX233.fam3",
+  "bytes": 482,
+  "t": 1797665817.674766
+ },
+ "table2_48939_1998QO8.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_48939_1998QO8.fam3",
+  "bytes": 393,
+  "t": 1797665818.072643
+ },
+ "table2_503256_2015KL76.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_503256_2015KL76.fam3",
+  "bytes": 1121,
+  "t": 1797665818.458478
+ },
+ "table2_50423_2000DE13.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_50423_2000DE13.fam3",
+  "bytes": 317,
+  "t": 1797665818.844501
+ },
+ "table2_51866_2001PH3.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_51866_2001PH3.fam3",
+  "bytes": 476,
+  "t": 1797665819.226296
+ },
+ "table2_5478_Wartburg.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_5478_Wartburg.fam3",
+  "bytes": 396,
+  "t": 1797665819.6102028
+ },
+ "table2_572119_2008CF225.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_572119_2008CF225.fam3",
+  "bytes": 319,
+  "t": 1797665820.000192
+ },
+ "table2_5722_Johnscherrer.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_5722_Johnscherrer.fam3",
+  "bytes": 310,
+  "t": 1797665820.3948128
+ },
+ "table2_5950_Leukippos.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_5950_Leukippos.fam3",
+  "bytes": 1277,
+  "t": 1797665820.7832
+ },
+ "table2_5971_Tickell.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_5971_Tickell.fam3",
+  "bytes": 1037,
+  "t": 1797665821.1886249
+ },
+ "table2_70512_1999TM103.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_70512_1999TM103.fam3",
+  "bytes": 236,
+  "t": 1797665821.590462
+ },
+ "table2_7629_Foros.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_7629_Foros.fam3",
+  "bytes": 235,
+  "t": 1797665821.975352
+ },
+ "table2_80245_1999WM4.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_80245_1999WM4.fam3",
+  "bytes": 235,
+  "t": 1797665822.372598
+ },
+ "table2_81291_2000FA70.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_81291_2000FA70.fam3",
+  "bytes": 479,
+  "t": 1797665822.764554
+ },
+ "table2_8306_Shoko.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_8306_Shoko.fam3",
+  "bytes": 314,
+  "t": 1797665823.158897
+ },
+ "table2_86419_2000AL245.fam3": {
+  "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/table2_86419_2000AL245.fam3",
+  "bytes": 398,
+  "t": 1797665823.5536902
+ },
+ "dr4_sso_source_0_1.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 0 AND number_mp < 1",
+  "bytes": 99458,
+  "t": 1797666291.498821
+ },
+ "dr4_sso_source_1_15000.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 1 AND number_mp < 15000",
+  "bytes": 11610019,
+  "t": 1797666342.0725188
+ }
+}

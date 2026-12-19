@@ -1,0 +1,294 @@
+# PLAN — belt-wide, composition-split search for ancient ("ghost") asteroid families
+
+Status: **draft for discussion with the user (2026-12-19). Multi-week runs are not launched yet.**
+Literature and gap analysis: `docs/LITERATURE.md`. Feasibility result: §9 and `results/feasibility/`.
+
+## 1. Questions and what would answer them
+
+**Q1. Born big or born small?** The test uses the size-frequency distribution (SFD) of bodies that sit
+outside every family V, the candidate surviving planetesimals. Delbo 2017 and Ferrone 2023 did this for
+the inner belt only; we extend it to every region and composition class.
+- *Born big* (streaming instability; Morbidelli 2009; Klahr & Schreiber 2020) predicts:
+  - very few non-family bodies below D ~ 30–50 km once ghost families are removed;
+  - a steep surviving SFD above ~100 km and a shallow one below;
+  - the same characteristic size in every region and class.
+- *Born small* (accretion from km-sized bodies) predicts:
+  - a substantial non-family population down to D ~ 10 km that no V-shape can absorb;
+  - an SFD continuous across 10–100 km with no characteristic size;
+  - the same picture in every class.
+- The discriminating number is the **"planetesimal fraction"**: the fraction of D = 10–35 km bodies of
+  each class that lie outside every V after the search, as a function of D. We compare it with the same
+  number for injected born-big and born-small synthetic belts that have gone through the same pipeline
+  (§6).
+
+**Q2. How many ancient families survive, and how old are they?** Measured by:
+- the number of families with V age > 2, > 3 and > 4 Gyr, per class and region, corrected for
+  completeness with the injection grid;
+- the age distribution of those families.
+- Interpretation:
+  - *Many* ≥ 4 Gyr families everywhere → the belt kept most of its early mass long enough to suffer
+    frequent large breakups. This argues against fast, strong early depletion (or for depletion that
+    happened after the breakups).
+  - *Few or none* outside the inner belt, with tight upper limits → consistent with strong early
+    depletion and dynamical erasure (e.g. during the giant-planet instability, which spreads e and i but
+    preserves a–D V's only partly).
+- A clean, completeness-calibrated **upper limit** on the number of ancient families per class and
+  region is a publishable result in itself (§10).
+
+## 2. Data (all public, streamed, lean; total < 1 GB)
+
+| Dataset | Content | Size / access | Status |
+|---|---|---|---|
+| **Nesvorný et al. 2024 proper elements** (Proper25 distribution) | a, e, sin i, g, s, H for **1,249,051** asteroids | 133 MB; `www2.boulder.swri.edu/~davidn/Proper25/` (needs system curl: incomplete TLS chain) | downloaded |
+| **Nesvorný 2026 census** | 335 families: membership, taxonomy, albedo, **C₀**, age | 335 files (~30 MB) + list | downloaded |
+| AstDyS synthetic proper elements + family table (`all.famrec`) | ~1.4 M objects; independent proper elements and family IDs | 104 MB; `newton.spacedys.com/~astdys2/propsynth/` | downloaded (cross-check) |
+| **JPL SBDB diameters/albedos** (NEOWISE-dominated: Mainzer/Masiero/Nugent) | D, pV, σD for 135,476 numbered asteroids | 8 MB; `ssd-api.jpl.nasa.gov/sbdb_query.api` | downloaded |
+| **Gaia DR4 SSO** (Dec 2026) | mean reflectance spectra (16 bands, 360–1010 nm) for **100,648** objects; 33-class probabilistic taxonomy | ~60 + ~80 MB; ESA Gaia TAP, chunked (50k row cap) | fetching |
+| Gaia DR3 SSO spectra | 60,518 objects; consistency check of DR4 colours | ~70 MB; same TAP | optional |
+| SDSS MOC4 colours | ~100k objects (a*, i−z) | ~100 MB; **PDS SBN is behind a Cloudflare browser check → user hand-download** (optional) | not fetched |
+| MOVIS (VISTA NIR colours) | ~40k objects, Y−J, J−Ks (helps the S/V/A split, olivine) | CDS VizieR J/A+A/617/A12 | VizieR TAP timed out today; retry later (optional) |
+
+The raw NEOWISE PDS release (Mainzer et al. 2019) is also behind the Cloudflare check. SBDB carries
+these values with provenance, so it is the working substitute. Joined with the proper elements:
+**125,713** objects have D and pV.
+
+## 3. Composition classes
+
+The aim is a small number of robust classes, not detailed taxonomy. Each object gets a class
+probability vector and a hard label used in the scan.
+
+| Class | Criteria (first pass; tuned on members of known families with catalogued taxonomy) |
+|---|---|
+| **C-complex / dark** (C, B, Cb, Ch) | pV < 0.10 and Gaia spectral slope low/neutral; B = negative slope |
+| **P/D/T (dark-red)** | pV < 0.10 and steep red Gaia slope (Bhat et al. 2025) |
+| **X (moderate albedo, M/E)** | 0.10 < pV < 0.30, flat-to-red slope, no 1-µm band |
+| **S-complex** | pV > 0.12 and 1-µm band (Gaia 750/900–1010 nm ratio) plus a red visible slope |
+| **V-type** | deep 1-µm band (z−i-like Gaia index) and pV > 0.25 |
+| **L/K** | moderate albedo, L-type Gaia slope/curvature (Balossi et al. 2024) |
+
+- **Tier A:** WISE albedo plus Gaia DR4 spectrum (about 50–70k objects, D ≳ 3–5 km).
+- **Tier B:** WISE albedo only (about 125k objects). Three albedo classes: dark < 0.10, intermediate
+  0.10–0.20, bright > 0.20, with a log-pV double-Gaussian split per region as in Ferrone 2023.
+- **Tier C:** all 1.25M objects from H only, without composition. This is the classic search, used as
+  a context and completeness baseline. D comes from H plus the regional mean albedo.
+- Misclassification enters the injections: injected members get class labels drawn from the measured
+  confusion matrix of known-family members.
+
+## 4. The V-shape matched filter (implemented: `src/vshape.py`)
+
+**Geometry.** A family with vertex a_c and envelope K (in au km) fills |a − a_c| ≤ K/D. Define
+u = |a − a_c|·D; members then have u ≤ K. In Nesvorný's convention, K = C·1329/√pV.
+
+**Statistic.** For each trial (a_c, K, w, side) count objects in the inner band K(1−w) < u ≤ K and the
+outer band K < u ≤ K(1+w), within a window |a − a_c| ≤ Δa_max (one side or both).
+- Under the null, N_in given N_in + N_out is binomial.
+- The null probability p₀ comes from the **exact size-permutation expectation**. It is computed
+  analytically from the empirical D distribution and the |Δa| histogram of the window, with no Monte
+  Carlo.
+- z is the Gaussian equivalent of the exact binomial tail probability. An anti-V z (the lower tail) is
+  also returned as a control.
+
+**Grid**
+- a_c: 2.10–3.30 au in steps of 0.002 au.
+- K: 0.02–3 au km, 70 log steps. K is the age clock: age ≈ K / (da/dt at 1 km). The calibration is
+  *our own*, against the census families with known ages, per class and region (feasibility shows our
+  K is about 1.3–2.4× Nesvorný's C₀-derived value, so a convention offset must be calibrated, not
+  assumed).
+- w ∈ {0.25, 0.40}. w = 0.25 missed Erigone; w = 0.40 recovered it.
+- side ∈ {left, right, both}. Resonances truncate many families on one side.
+- Δa_max is scaled with K so the border stays inside the window down to D_min.
+
+**Scan units.** Run separately for each class × region:
+- regions are inner (2.15–2.50), middle (2.50–2.82), pristine (2.82–2.96) and outer (2.96–3.30);
+- each region is split into low and high inclination, at sin i = 0.30 in the inner belt (Hungaria and
+  Phocaea are excluded) and at sin i ≈ 0.20 elsewhere;
+- Cybele and Hilda are an optional extension.
+
+**Peak finding**
+- Non-maximum suppression in (a_c, log K).
+- **Ridge rejection.** Feasibility showed long diagonal ridges in (a_c, K) produced by large-scale
+  size gradients. A detection must be localised: its z must drop by a set amount within ±0.03 au in
+  a_c at fixed K/a_c ratio.
+- **Two-leg or vertex-density check.** A real family should also show interior over-density near the
+  vertex, or two legs where no resonance cuts one off.
+
+**Known-family removal (stage B).** Following Delbo/Ferrone, remove every object inside the V envelope
+of each census family. Using catalogue HCM membership alone is not enough: feasibility left the
+Nysa-Polana halo in place and re-detected it. Each family is first refitted with our filter on its own
+members.
+
+## 5. Observational completeness in D
+
+- **WISE selection.** Detection depends on D, pV and heliocentric distance, so the D-completeness limit
+  rises outward. The limit is about 2 km for dark inner-belt objects and about 5–8 km for bright
+  outer-belt ones.
+- **Measuring it.** The selection function is estimated empirically as
+  S(H, a, class) = N(with WISE D) / N(proper-element catalogue) in bins, where H is complete to about
+  17–18 across the belt. The Gaia DR4 spectrum selection (G ≲ 20.5, so in practice D ≳ 3–5 km) is
+  handled the same way.
+- **How it is used**
+  1. Per region and class, set a D_min where S > 0.8, and scan only above it.
+  2. The permutation null preserves the D distribution, so smooth incompleteness in D alone cannot make
+     a border. What could bias the statistic is incompleteness that depends on *a* at fixed D. That
+     part is tested by injecting families with the selection function applied (members dropped with
+     probability 1 − S).
+  3. Tier C (H-only, complete) serves as a cross-check, because any Tier A/B detection must also be
+     visible there, diluted.
+
+## 6. Controls and injections
+
+**C1. Size shuffle within class and region.** This is implemented. Scanning catalogues with D permuted
+gives the distribution of the global maximum z (look-elsewhere effect included). Feasibility: the 95%
+quantile of the maximum is about 4.0–4.1 for 8k dark inner-belt objects.
+
+**C2. a-axis mirror.**
+- Reflecting a about the region centre (a → a_lo + a_hi − a) maps every V onto a V. A pure mirror is
+  therefore *not* a null. Feasibility confirmed that its peaks map back exactly. We keep it only as a
+  transposition and bookkeeping check.
+- The useful mirror-type control is the **anti-V statistic**: a density that *rises* across the border.
+  Families cannot make this; resonance and edge depletion can. Its excess over the shuffle null
+  measures how much structured, non-family a–D signal a region has.
+- Feasibility: the anti-V maximum is z = 7.9–10.7 against a shuffle 95% of 4.2–4.4. Such structure
+  clearly exists.
+
+**C3. Structured null (new; needed because of C2).**
+- Shuffle D only among objects within a sliding Δa = 0.03–0.05 au. This keeps large-scale a–D gradients
+  (resonance depletion, edge effects, the ridges) but destroys borders sharper than the bin.
+- A second version is a smooth parametric model of n(a, D) fitted per region.
+- Detections must beat the **structured-null** global-maximum distribution, not just C1.
+- The real anti-V rate under C3 is the test that C3 is adequate.
+
+**C4. Injection grid.**
+- Synthetic families are added to the real catalogue, after known-family removal, with:
+  - age, i.e. K, from 0.5 to 4.5 Gyr;
+  - N(D > D_min) from 15 to 300;
+  - SFD slope α from 1.5 to 3.5;
+  - one or two legs;
+  - border sharpness: concentration parameter, plus D-dependent scatter in K from YORP and
+    initial-velocity spread;
+  - class confusion and the selection function applied.
+- About 50 random vertices per cell.
+- Outputs: detection efficiency ε(age, N, α, class, region) and bias and scatter of the recovered age.
+- These efficiencies convert observed counts into the intrinsic numbers and limits for Q2.
+
+**C5. Synthetic whole belts for Q1.**
+- Mock belts populated by (i) a born-big set (100 km planetesimals plus their families) and (ii) a
+  born-small set (a continuous SFD to 1 km).
+- Both are evolved kinematically with the same K-age law and passed through the full pipeline.
+- The planetesimal-fraction curve in each mock is compared with the real one.
+
+## 7. Validation (blind)
+
+- **V1. Known families.** For every census family with at least 30 members in a class, does the
+  stage-A blind scan return a peak within 0.02 au and ×1.6 in K of the member-only fit? Report the
+  recovery rate against family size and age. The *same* scan code and thresholds as the ghost search are
+  used.
+  - Feasibility: Nysa-Polana was recovered at z = 13 (top peak) and Erigone at z = 6.3 (threshold 3.9).
+  - Feasibility misses: Sulamitis (175 dark members, z = 1.4), Baptistina, Svea and Clarissa (small or
+    young families, K below about 0.06).
+- **V2. Published ancient families as blind targets.** They are *not* fed to the search; the scan is
+  run first and the targets are looked up afterwards:
+  - Delbo 2017 dark primordial (a_c ≈ 2.366, K ≈ 1.7 au km);
+  - Ferrone 2023 S-type (a_c ≈ 2.369, K ≈ 1.4);
+  - Delbo 2019 Athor and Zita (X-type);
+  - Walsh 2013 new Polana;
+  - Scania L-type (Avdellidou et al. 2025).
+  - **Feasibility: the Delbo 2017 family was *not* recovered** (best z = 2.9–3.3 near the expected
+    point, below threshold). Known-family removal still has to be done Delbo-style (V-envelope cuts)
+    before this counts as a real miss. See §9.
+- **V3. Age calibration.** Fit K against catalogued age for census families per class and region. This
+  is checked against Yarkovsky theory: da/dt ∝ 1/(ρ D) and a function of obliquity and thermal inertia.
+
+## 8. Compute, disk and parallel jobs
+
+**Machine:** 10 cores and 16 GB RAM; about 21 GB of disk free.
+
+**Cost per scan unit**
+- About 1 s per 8k-object scan (166 a_c × 70 K × 3 sides).
+- The cost grows with N in the window; belt-wide Tier B (125k objects) is about 1–3 min per class pass.
+
+| Job | Units | Estimate |
+|---|---|---|
+| Stage A/B scans, Tiers A+B | ~6 classes × 8 region slabs × 2 w | < 1 h |
+| C1 + C3 nulls (500 realisations each per unit) | ~100k scans | 1–3 days on 6 cores |
+| C4 injection grid (~5 ages × 5 N × 3 α × 2 legs × 50 vertices × units) | ~200k scans | 1–2 weeks on 6 cores |
+| C5 mock belts (2 scenarios × 50 realisations, full pipeline) | ~20k scans | 2–4 days |
+| Tier C (1.25 M, H-only) baseline + 200 nulls | ~10 min/scan | ~2 days |
+
+- **Disk:** data < 1 GB. Results are stored as compact per-unit `.npz` and `.parquet` files, under
+  2 GB in total; z-maps for nulls are not kept, only their maxima and peak lists.
+- **Jobs**
+  - `src/run_scan.py` (to be written) takes a job list.
+  - Each unit's output file is its ledger entry.
+  - Writes are atomic.
+  - Runs under `caffeinate -i` with a pool of 6 workers, leaving headroom for the sibling project.
+  - Logs go to `logs/`.
+  - Every job can be killed and restarted without loss.
+
+## 9. Feasibility result (2026-12-19; `src/feasibility.py`, `results/feasibility/`)
+
+**Sample:** dark (pV < 0.10) inner belt, 2.15–2.50 au, sin i < 0.30, WISE D of 2–100 km; N = 8,069
+(2,359 of them catalogued family members).
+
+**Stage A, all objects**
+- Size-shuffle null: global maximum z has median 3.5 and 95% quantile 3.9.
+- **Nysa-Polana** is recovered blind as the top peak: a_c = 2.486, K = 0.53, z = 13.3. Its
+  member-only fit is a_c = 2.488, K = 0.57.
+- **Erigone** is recovered at a_c = 2.370, K = 0.13, z = 6.3. Its member-only fit is 2.370 / 0.11 and
+  its census age is 270 Myr.
+- Not recovered: Sulamitis (z = 1.4) and the small young families.
+
+**Stage B, catalogued members removed**
+- The strongest signal is a *ridge*, not a localised peak: K ≈ 0.9–1.3 across a_c = 2.39–2.49,
+  z ≈ 8–10. It is accompanied by significant anti-V signal: maximum z = 7.9 against a shuffle 95% of
+  4.2.
+- This is large-scale a–D structure in the dark background, either the Nysa-Polana halo or edge
+  depletion. → C3 and ridge rejection are needed before any claim.
+
+**Delbo 2017 dark primordial family:** not recovered (z ≈ 3). Possible reasons:
+1. our known-family removal used HCM membership, not V envelopes;
+2. a convention or conversion difference in K, to be checked against the paper;
+3. genuinely low significance for our statistic.
+
+**Injections:** 60-member, K = 1.7 dark families gave 1 of 12 recovered, because only about 30
+members of D ≥ 5 km fall inside 2.15–2.50 au. Single-class, single-region sensitivity to ~4 Gyr dark
+families is low with the current filter. Concentrating the statistic on the D ≳ 5 km border
+(Delbo-like) is the first method task.
+
+**Verdict.** The pipeline runs end to end on real data, is calibrated against shuffles, and recovers
+known families blind. The main method risks are now concrete: structured background, ridges, and
+sensitivity to the oldest families. They come before the belt-wide runs.
+
+## 10. Milestones and success criteria
+
+| M | Deliverable | Success criterion |
+|---|---|---|
+| M0 ✔ | Anchors, literature, plan, feasibility | done 2026-12-19 |
+| M1 | Full Gaia DR4 spectra/taxonomy; class definitions; selection function S(H, a, class) | class purity ≥ 85% on census families with known taxonomy |
+| M2 | Filter v2: structured null C3, ridge rejection, Delbo-style V-envelope family removal, K-scaled windows | Delbo 2017 and Ferrone 2023 families recovered blind in their classes at FAR < 5% (or a documented, understood miss) |
+| M3 | Stage A belt-wide (all classes × regions): known-family recovery table | ≥ 80% of census families with ≥ 50 class members and K > 0.1 recovered |
+| M4 | Stage B ghost search + C1/C3 nulls | candidate list with global FAR per unit |
+| M5 | Injection grid → efficiencies; age calibration | ε(age, N) maps per unit |
+| M6 | Q1 and Q2 analysis + mock belts | planetesimal fraction vs D per class; ancient-family counts or limits |
+| M7 | Public repo (`dawnstrata/ancient-asteroid-families`), README, CITATION.cff; arXiv/RNAAS-style note | — |
+
+**What counts as a result**
+- **Positive:** a new ancient-family candidate that beats the structured-null FAR at < 1% per unit,
+  is localised (not a ridge), survives both w values and the Tier C cross-check, and is
+  spectrally coherent (Gaia DR4 class fraction inside the V higher than outside).
+- **Publishable null:**
+  - "Beyond the inner belt, no ancient (> 3 Gyr) family with N(D > D_min) > N₉₀ exists in class X,
+    region Y", with N₉₀ from the injection grid;
+  - plus the planetesimal-fraction curves.
+  - Even the null constrains Q2 (the early-depletion fraction) and Q1, since a born-small belt
+    predicts many non-family 10–35 km bodies.
+
+## 11. Open questions / needs from the user
+
+1. **Scope of the H-only Tier C.** It is cheap, but is it wanted given the composition focus?
+2. **Hand downloads (optional).**
+   - SDSS MOC4 (PDS SBN, ~100 MB) and the raw NEOWISE PDS table: only if exact provenance or
+     SDSS colours are wanted. SBDB covers diameters.
+   - Delbo 2017 Science full text, to pin down their slope convention for V2.
+3. **The DR4 reddening caveat** (arXiv 2612.11155) may matter for the S-versus-X slope boundaries.
+   Classes are tuned on known families, which absorbs most of this.
