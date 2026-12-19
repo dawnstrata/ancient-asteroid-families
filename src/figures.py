@@ -126,6 +126,29 @@ def fig_recovery():
     fig.savefig(OUT / "fig_recovery_A.png"); plt.close(fig)
 
 
+def fig_q1():
+    T = pd.read_csv(OUT / "q1_primordial.csv"); T = T[(T.ei_source == "bigEI") & (T.cls == "dark")]
+    fig, ax = plt.subplots(figsize=(7, 3.9))
+    xc = lambda d: np.sqrt(d.D0 * np.minimum(d.D1, 200))
+    for rn, col in zip(["middle", "pristine", "outer"], [S2, S3, S4]):
+        d = T[T.region == rn]
+        ax.plot(xc(d), d.f_prim_UL90.clip(upper=1.05), color=col, lw=2, marker="o", ms=5, mec="white", mew=1,
+                label=f"{rn} belt, known families")
+    d = T[T.region == "inner"]
+    ax.plot(xc(d), d.f_prim_UL90.clip(upper=1.05), color=GRAY, lw=1.5, ls="--", marker="o", ms=4, mec="white",
+            label="inner belt, known families")
+    ax.plot(xc(d), d.f_prim_UL90_withDelbo.clip(upper=1.05), color=S1, lw=2.4, marker="o", ms=6, mec="white", mew=1,
+            label="inner belt, + Delbo 2017 family")
+    ax.legend(frameon=False, fontsize=8, loc="center right", bbox_to_anchor=(1.0, 0.42))
+    ax.text(5, 1.065, "points at the top: unconstrained", fontsize=7, color=INK2, va="bottom")
+    ax.axhline(1.0, color=GRAY, lw=0.8); ax.text(330, 1.0, "born small: all primordial", ha="right", va="bottom", fontsize=7.5, color=INK2)
+    ax.set_xscale("log"); ax.set(xlim=(4, 350), ylim=(0, 1.12), xlabel="diameter D (km)",
+                                 ylabel="90% upper limit on primordial fraction")
+    ax.set_xticks([5, 10, 20, 50, 100, 200], ["5", "10", "20", "50", "100", "200"])
+    ax.set_title("Dark asteroids: how many can be non-family (primordial)?", color=INK, fontsize=10, loc="left")
+    fig.savefig(OUT / "fig_q1_primordial.png"); plt.close(fig)
+
+
 if __name__ == "__main__":
-    for f in (fig_recovery, fig_sensitivity, fig_candidates, fig_delbo_spin):
+    for f in (fig_recovery, fig_sensitivity, fig_candidates, fig_delbo_spin, fig_q1):
         f(); print("ok", f.__name__)

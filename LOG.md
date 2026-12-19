@@ -279,3 +279,26 @@
     other unexplained features are probably halos too (inner 2.41 near Polana; bright inner
     2.17–2.24 near Flora/Baptistina).
   - The spin-step vertex test is the right tool to attribute such features.
+- **Q1: born big or born small** (`src/q1_primordial.py`, pre-registered in its docstring).
+  - The plan's raw "planetesimal fraction" was replaced by an acceptance-corrected **90% upper limit
+    on the primordial fraction**, f_prim ≤ UL90(N_out) / (A · N_tot). A is the Monte Carlo fraction
+    of a uniform-in-a background (e, sin i and pV resampled from D > 50 km bodies) that falls outside
+    every family envelope.
+  - Reason: a wide V absorbs nearly all small bodies near it, so a raw fraction is partly geometry.
+  - This limit is conservative: every non-family body is counted as primordial.
+  - Robust to the e/i source (D > 50 km bodies against non-family 20–50 km bodies) to within
+    ~0.05, except the 5–10 km bins: inner-with-Delbo 0.08 against 0.23, and pristine bright.
+  - **Known families only:** the primordial fraction is unconstrained (limit ≥ 1) above ~15–35 km in
+    every class and region. At 5–15 km the limit is 0.45–0.9, so ≥ 10–55% of small bodies are
+    known-family fragments. **Born-small is not excluded anywhere by known families alone.**
+  - **Counting the Delbo 2017 family as real** (supported by the spin test): inner dark bodies
+    are ≤ 8–23% primordial at 5–10 km and ≤ 10–12% at 10–15 km (90%). At 15–20 km ≤ 0.83, at
+    20–35 km ≤ 0.98 (only 32–40 bodies), and unconstrained above.
+    - So nearly all small dark inner-belt asteroids are family fragments: a born-big signature at
+      5–15 km. It rests on Delbo's V, and the V's border was fitted to the same data. Its
+      significance is the targeted void test (permutation p = 0.001; 0 of 65 positions) plus the spin
+      test.
+  - The transition size (where primordial bodies take over, ~35–100 km in born-big models) cannot be
+    pinned: there are too few bodies at 15–50 km.
+  - Elsewhere in the belt, Q1 stays open: ghost-family sensitivity at 3–4 Gyr is too low to absorb
+    the non-family small bodies.

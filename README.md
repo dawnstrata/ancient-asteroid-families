@@ -11,7 +11,8 @@ Null results are reported as results.
    from small bodies? This is tested through the size distribution of bodies that belong to no family.
 2. **How many ancient families survive, and how old are they?** This bears on early depletion of the belt.
 
-**Status as of 2026-12-19:** the full scan, injections, vetting and limits are done. Q1 is in progress. The running log is [`LOG.md`](LOG.md) and the plan is [`PLAN.md`](PLAN.md).
+**Status as of 2026-12-19:** the full scan, injections, vetting, limits, the Delbo tests, the 3.117 au
+follow-up and a first Q1 analysis are done. The running log is [`LOG.md`](LOG.md) and the plan is [`PLAN.md`](PLAN.md).
 
 ## Data
 All data are public. They are streamed or cached locally and **not** redistributed here.
@@ -111,6 +112,26 @@ docstring, all point the same way:
   data does as well. Below 5 km, WISE incompleteness makes voids everywhere.
 - **Gaia spectra** ([`src/delbo_spectra.py`](src/delbo_spectra.py)) are uninformative about coherence. They
   do show that the leg differs from the Nysa-Polana family.
+
+**Q1: born big or born small?** ([`src/q1_primordial.py`](src/q1_primordial.py))
+
+![Q1](results/fig_q1_primordial.png)
+
+- A wide V absorbs almost every small body near it, so the raw share of bodies outside all V's is partly
+  geometry. Instead we give a 90% **upper limit on the primordial fraction**: the bodies outside every
+  family envelope, divided by what a uniform-in-*a* background would leave there (Monte Carlo
+  acceptance). Every non-family body is conservatively counted as primordial.
+- **Known families only:**
+  - Above ~15–35 km the primordial fraction is unconstrained in every class and region.
+  - At 5–15 km, at least 10–55% of bodies are family fragments.
+  - Born-small is not excluded anywhere.
+- **Counting the Delbo et al. (2017) family as real** (supported here by spins):
+  - Dark inner-belt bodies are **≤ 8–23% primordial at 5–10 km and ≤ 10–12% at 10–15 km** (90%).
+  - Unconstrained above ~15 km, where there are only tens of bodies.
+  - So nearly all small dark inner-belt asteroids are family fragments, as born-big predicts. The result
+    rests on Delbo's V.
+- The transition size, and the rest of the belt, stay open. Current sensitivity to 3–4 Gyr families is
+  too low.
 
 ## Lessons
 - **A size-permutation null is necessary but not sufficient.** Real belt structure (resonances, family

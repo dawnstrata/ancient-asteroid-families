@@ -1,18 +1,19 @@
-# STATUS — 2026-12-19 21:30 — M3/M4 computations DONE; nothing running
+# STATUS — 2026-12-19 late — all planned analyses done; nothing running
+
+Public repo: https://github.com/dawnstrata/ancient-asteroid-families (pushed).
 
 ## Done
-- Stage A, stage B, candidates, injection grid (27,264 injections), chance baseline, vetting, limits,
-  Delbo tests 1–4. See LOG 2026-12-19 (afternoon, evening).
-- Key outputs: results/recovery_table_A.csv, results/candidates_B_vetted.csv, results/features_B.csv,
-  results/inject_with_baseline.csv, results/limits_B.csv, results/delbo/.
+M1–M4, Delbo tests 1–4, figures (`src/figures.py` → `results/fig_*.png`), follow-up of the 3.117 au
+feature (Themis halo), Q1 primordial-fraction limits (`src/q1_primordial.py`). See LOG.md.
 
-## Next step
-1. Figures: efficiency maps, the candidate map, the Delbo spin step.
-2. Follow up the 4 unexplained ≥ 3 Gyr features, especially outer 3.117 (C/dark): spins and Gaia
-   coherence, as for Delbo.
-3. Q1 (born big): the size distribution of non-family bodies after stage-B removal. Not started.
-4. Public repo dawnstrata/ancient-asteroid-families (pre-approved): README, LICENSE, CITATION.cff.
+## Possible next steps (not started)
+1. Spin-step attribution of the other unexplained features (inner 2.41, bright inner 2.17–2.24,
+   middle 2.743 S): parent-family halos, or new?
+2. C5 synthetic whole belts for Q1 (born-big against born-small mocks through the pipeline).
+3. A spin-sense search as a new detector: scan every class and region for retrograde→prograde steps
+   that match no known family vertex. This is potentially more sensitive than V-shapes for ancient
+   families.
+4. Write-up (RNAAS-length note or a paper).
 
 ## Open questions for the user
-- OK to delete data/gaia/truncated_50k/ (66 MB) and data/gaia/chunks/ (~140 MB)? Superseded copies.
-- Publish the repo now, or after the figures?
+- None.
