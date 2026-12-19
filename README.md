@@ -1,0 +1,136 @@
+# Ancient asteroid families: a composition-split, belt-wide Yarkovsky V-shape search
+
+This is a blind search of the whole main belt for old, dispersed ("ghost") collisional families. The search
+looks for the Yarkovsky V-shape that a family traces in proper semimajor axis *a* against 1/*D*. It is split
+by **composition** (Gaia DR4 reflectance spectra plus WISE albedo) and by inclination. Every detection
+threshold is calibrated against controls, and sensitivity is measured with injected synthetic families.
+Null results are reported as results.
+
+**The science questions**
+1. **Born big or born small?** Did asteroids form directly at ~100 km (streaming instability) or grow
+   from small bodies? This is tested through the size distribution of bodies that belong to no family.
+2. **How many ancient families survive, and how old are they?** This bears on early depletion of the belt.
+
+**Status as of 2026-12-19:** the full scan, injections, vetting and limits are done. Q1 and the figures
+are in progress. The running log is [`LOG.md`](LOG.md) and the plan is [`PLAN.md`](PLAN.md).
+
+## Data
+All data are public. They are streamed or cached locally and **not** redistributed here.
+
+| Data | Use |
+|---|---|
+| Nesvorný et al. synthetic proper elements, 1.25 M asteroids (Proper25) | *a*, *e*, sin *i*, *H* |
+| Nesvorný et al. family census (335 families, with C₀ and ages) and AstDyS family list | known families |
+| NEOWISE diameters and albedos via JPL SBDB (135k) | *D*, *p*<sub>V</sub> |
+| Gaia DR4 asteroid reflectance spectra (100k) | composition classes C, D, S, X, V; "Sd" interlopers |
+| Spin poles: Ďurech & Hanuš 2023 (Gaia DR3), Ďurech et al. 2019 (Lowell), 2020 (ATLAS) | spin-sense test |
+
+## Method (summary)
+- **Statistic.** A family with vertex *a*<sub>c</sub> and width *K* occupies |*a* − *a*<sub>c</sub>| ≤ *K*/*D*. The scan tests the drop in
+  object density across the V border with an exact binomial test (inner vs outer lobe). Four configurations
+  are used: fractional bands, *a*<sub>w</sub> = 0.03 and 0.056 au lobes (as in Bolin et al. and Delbo et al.),
+  and a "void" statistic for empty regions beyond the border. Each is run on the left leg, the right leg and
+  both legs.
+- **Samples.** 7 classes (dark, bright, C, D, S, X, V) × 4 regions × inclination slabs make 49 jobs. Size cuts
+  are set by the measured WISE completeness (50% at *H* ≈ 15).
+- **Stage A** scans everything. **Stage B** first removes every known family by its own *H*-based V envelope.
+- **Controls.**
+  - Size-permuted catalogues (200 per job) give each configuration's 95% global-max threshold.
+  - **Lesson:** on real belt data that threshold is exceeded almost everywhere. A detection therefore also
+    has to pass a **contrast** test: it must beat 90% of same-*K* boxes at all other vertices.
+  - The rule was fixed in [`src/criteria.py`](src/criteria.py) *before* stage B was run.
+- **Injections.** 27,264 synthetic families: ages 1–4 Gyr, 15–120 members, two size-distribution slopes,
+  measured selection function. Efficiency is reported as the **paired excess**: P(detected | injected) −
+  P(detected | real map alone, same position).
+
+## Results
+**Known families (stage A).** Under the contrast rule, 30% of families with ≥ 50 members and *K* > 0.1 are
+recovered, against a 10% chance rate. Recovery depends strongly on how many members a family has in the
+sample: about 5% for 30–100 members, 50% above 300. Eos, Eunomia, Themis, Koronis, Hygiea, Gefion, Ursula,
+Aegle and Dora are recovered.
+
+**Sensitivity (paired excess efficiency, belt average):**
+
+| members in sample | 1 Gyr | 2 Gyr | 3 Gyr | 4 Gyr |
+|---|---|---|---|---|
+| 15 | 0.06 | 0.02 | 0.01 | 0.00 |
+| 30 | 0.16 | 0.08 | 0.04 | 0.01 |
+| 60 | 0.36 | 0.21 | 0.11 | 0.06 |
+| 120 | 0.57 | 0.37 | 0.22 | 0.13 |
+
+Ancient families can be detected only in uncrowded samples: S-type in the outer belt (≈ 0.6 at 4 Gyr) and
+D-type in the middle and outer belt (≈ 0.3). **In the inner belt, and for bright and S-type bodies in the
+middle belt, the method has essentially no sensitivity at 3–4 Gyr.**
+
+**Candidates (stage B).**
+- 75 candidates against 6.4 ± 1.5 in null catalogues. They group into 47 distinct features.
+- 20 features have mundane explanations: a mean-motion resonance, a region edge, or an implied age above
+  4.6 Gyr.
+- Proximity to a known family vertex fires at the *chance* rate, so it is not used to explain candidates
+  away.
+- **27 features are unexplained**, mostly at implied ages of 0.4–2 Gyr. Four are at ≥ 3 Gyr. The strongest
+  is a dark/C feature in the outer belt at *a*<sub>c</sub> ≈ 3.117 au, detected by all four configurations;
+  follow-up is in progress.
+- [`results/features_B.csv`](results/features_B.csv) lists them. **They are candidates, not discoveries.**
+
+**Limits.** [`results/limits_B.csv`](results/limits_B.csv) gives 90% upper limits on hidden 3–4 Gyr
+families. Every unexplained candidate is conservatively treated as a possible ghost family.
+- Limits exist in only 16 of 41 samples. Examples:
+  - S-type, outer belt: fewer than ~3 hidden families with ≥ 120 members per slab.
+  - D-type, middle and outer belt: fewer than ~3–8.
+- The inner belt is unconstrained.
+- **The V-shape method cannot give a belt-wide count of ancient families with current surveys.**
+
+**The Delbo et al. (2017) ancient dark inner-belt family.** It is not found blind, which is consistent with
+its measured sensitivity of ~10% at 4 Gyr and 60 members. Targeted tests, pre-registered in each script's
+docstring, all point the same way:
+- **Spin sense** ([`src/delbo_spin.py`](src/delbo_spin.py)).
+  - Positive control: inward legs of known families are 68% retrograde against 29% on outward legs
+    (p ~ 10⁻⁹¹).
+  - Non-family dark bodies inside Delbo's inward leg are **85% retrograde (23/27)**, against 47% for bright
+    bodies in the same place (Fisher p = 1.4 × 10⁻⁴).
+  - Exploratory step model: the spin data alone place the retrograde-to-prograde switch at
+    **a = 2.356 au** (1σ 2.348–2.372; global p = 0.003). That is Delbo's 2.366 au, not the neighbouring
+    Polana (2.42) or Eulalia (2.49).
+  - This independently re-tests Athanasopoulos et al. (2022, 31/46 retrograde); the spin samples partly
+    overlap.
+- **Targeted void** ([`src/delbo_targeted.py`](src/delbo_targeted.py)), 5–50 km: 0 bodies against 4.4
+  expected beyond the border. Size-permutation p = 0.001, and none of 65 other vertex positions in the same
+  data does as well. Below 5 km, WISE incompleteness makes voids everywhere.
+- **Gaia spectra** ([`src/delbo_spectra.py`](src/delbo_spectra.py)) are uninformative about coherence. They
+  do show that the leg differs from the Nysa-Polana family.
+
+## Lessons
+- **A size-permutation null is necessary but not sufficient.** Real belt structure (resonances, family
+  halos, survey edges) exceeds its threshold almost everywhere. A position-contrast test is needed.
+- **Raw injection efficiency overstates sensitivity.** The detection rule fires at 0–61% of injection
+  positions even with nothing injected. Report the paired excess.
+- **Purer composition classes do not help the V search.** Purity costs members, and membership drives
+  detection.
+- **Spin sense is the most powerful independent test of an ancient family**, much stronger than the
+  V-shape statistic itself.
+
+## Caveats
+- Proper elements, diameters and classes carry their own errors. WISE completeness is modelled only
+  in *H*, per region.
+- The injected families are simple: Gaussian-concentrated V with a power-law size distribution. No
+  YORP-cycle or resonance-removal dynamics are modelled.
+- No dynamical simulation of a synthetic belt was run. The position null stands in for it.
+- Ages use the Nesvorný/Ferrone calibration (ρ = 2.5 g cm⁻³).
+
+## Reproduce
+```bash
+python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python src/fetch_data.py            # resumable; ~1 GB cache in data/
+.venv/bin/python src/catalog.py && .venv/bin/python src/families.py && .venv/bin/python src/classes.py && .venv/bin/python src/classes.py --build
+.venv/bin/python src/selection.py
+src/chain_M3_M5.sh                            # stage A, B, candidates, injection grid (~8 h, resumable)
+.venv/bin/python src/recovery_table.py; .venv/bin/python src/inject_baseline.py
+.venv/bin/python src/vet_candidates.py; .venv/bin/python src/limits.py
+.venv/bin/python src/delbo_spin.py; .venv/bin/python src/delbo_targeted.py; .venv/bin/python src/delbo_spectra.py
+```
+
+## Credit
+Craig Walton ([ORCID 0000-0003-2659-644X](https://orcid.org/0000-0003-2659-644X)), with Claude (Anthropic) as
+coding assistant. Code: MIT ([`LICENSE`](LICENSE)). Results: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)).
+Prior work is reviewed in [`docs/LITERATURE.md`](docs/LITERATURE.md).

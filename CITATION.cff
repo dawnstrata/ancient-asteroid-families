@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use these search results or this code, please cite it as below."
+title: "A composition-split, belt-wide search for ancient asteroid families with Yarkovsky V-shapes: sensitivity, candidates, limits and a spin test of the Delbo et al. (2017) family"
+type: dataset
+authors:
+  - family-names: Walton
+    given-names: Craig
+    orcid: "https://orcid.org/0000-0003-2659-644X"
+version: "0.1.0"
+date-released: "2026-12-19"
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/dawnstrata/ancient-asteroid-families"
+abstract: >-
+  A blind search of the whole main asteroid belt for old, dispersed collisional families through their
+  Yarkovsky V-shape in (proper semimajor axis, 1/diameter), split by composition (Gaia DR4 spectra +
+  WISE albedo) and inclination. The detection rule was fixed before the ghost-family scan and is
+  calibrated with size-permuted catalogues, a position-contrast criterion, blind recovery of known
+  families and 27,264 injected synthetic families with the measured survey selection function.
+  Ancient (3-4 Gyr) families are detectable only in uncrowded samples; per-sample upper limits are given.
+  An independent spin-sense test supports the ancient dark inner-belt family of Delbo et al. (2017).
+keywords:
+  - asteroid families
+  - Yarkovsky effect
+  - main belt
+  - Gaia DR4
+  - NEOWISE
+  - planetesimals
+  - injection-recovery
+  - null results
