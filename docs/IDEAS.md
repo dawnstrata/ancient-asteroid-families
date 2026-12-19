@@ -21,11 +21,14 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   slightly more prograde than fragments (p = 0.03, post-hoc).
 - Would be revived by idea 4 (more spins, especially for D ≥ 100 km).
 
-### 2. Obliquity as an age clock  — TODO
+### 2. Obliquity as an age clock  — DONE 2026-12-19: weak clock (z = 2.0); Delbo leg ≥ 1.9 Gyr and more extreme than its surroundings (p = 0.006); see LOG
 - YORP drives spin axes to extreme obliquities over Gyr, so the |β| distribution of a family's members
   sharpens with age.
 - Calibrate on census families with known ages; then date the Delbo family and the halos (Themis
   etc.) independently of the V-shape.
+- Script: `src/obliquity_clock.py`.
+- Result: a coarse young/old discriminator only (leave-one-out coverage 57%). The Delbo and Themis-halo
+  legs both read ≥ ~2 Gyr. More spins (idea 4) would sharpen the calibration a lot.
 
 ### 3. Quiet regions: Cybele (3.3–3.7 au), Hungaria (1.8–2.0 au, high i), Phocaea  — TODO
 - V-shape sensitivity is good only where uncrowded. Re-run the pipeline with new REGIONS (check

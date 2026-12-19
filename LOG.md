@@ -356,3 +356,27 @@
       against 0.51; Fisher two-sided p = 0.034). A possible Yarkovsky/selection effect (outward
       drifters leave envelopes differently?); not interpreted.
     - Family parents: 28/47 = 0.60 prograde (p = 0.24).
+
+## 2026-12-19 (late) — idea 2: obliquity clock (`src/obliquity_clock.py`, pre-registered)
+- Extreme pole = |β| ≥ 50°; calibration on census-family members with census ages (2,339 bodies, 117
+  families).
+- C1: across 21 families with ≥ 15 spins, Spearman ρ(f_ext, log age) = +0.46 (one-sided
+  p = 0.018). The youngest family (Agnia, 100 Myr) has f = 0.48; the oldest (Themis, Alauda) 0.79–0.81.
+- C2 (pooled logistic, controlled for log D and log a): age coefficient +0.23 ± 0.11 (z = 2.0,
+  p = 0.022). **The clock exists but is weak.** f_ext also falls with D (−0.85 ± 0.21) and rises with
+  a (+3.5 ± 1.3).
+- Leave-one-out dating of census families is poor: Spearman(true, clock) = +0.41 (p = 0.07); only
+  57% of true ages fall inside the 68% ranges; many estimates hit the 10 Myr or 4.5 Gyr bounds.
+  **Useful only as a coarse young/old discriminator.**
+- Applied:
+  - Delbo leg (27 spins): f_ext = 0.89, clock age ≥ 1.9 Gyr (68%; best fit at the 4.5 Gyr bound).
+  - Themis-halo leg (115): f_ext = 0.79, ≥ 2.0 Gyr. Consistent with Themis's 3.5 Gyr.
+  - The non-family "background" gives meaningless mixed ages that depend on region (inner 0.1 Gyr,
+    outer 3.7 Gyr).
+- Exploratory:
+  - Delbo leg f_ext 24/27 against 58/93 for the other inner dark non-family bodies: Fisher
+    one-sided p = 0.006.
+  - No drift-selection bias: within known families, members far out on the legs are not more
+    extreme (u/C ≥ 0.66: 0.69, against 0.73–0.74 nearer the vertex).
+  - **So the Delbo leg's extreme poles are an independent sign of old age.** Together with the spin
+    sense and the void, three of our tests now support an old dark family at a_c ≈ 2.36.

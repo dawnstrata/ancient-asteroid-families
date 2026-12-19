@@ -128,6 +128,17 @@ docstring, all point the same way:
 - Caveat: Nysa-Polana's bright (Nysa) members also flip near 2.36 au. Its dark members (Polana/Eulalia)
   flip at ~2.43 au, but from only 25 spins.
 
+**Spin-axis "clock"** ([`src/obliquity_clock.py`](src/obliquity_clock.py))
+- Sunlight (YORP) pushes spin axes to extreme tilts over billions of years. Across 21 known families,
+  the share of extreme poles rises with family age (ρ = +0.46, p = 0.02), so the clock works, but only
+  coarsely.
+- Delbo's leg reads **≥ 1.9 Gyr** and has more extreme poles than the dark bodies around it
+  (89% against 62%, p = 0.006).
+- This is not a drift-selection artefact: within families, members far out on a leg are not more
+  extreme.
+- Delbo's family is now supported by three independent signs: the void, the spin sense and the
+  spin-axis clock.
+
 **Q1: born big or born small?** ([`src/q1_primordial.py`](src/q1_primordial.py))
 
 ![Q1](results/fig_q1_primordial.png)

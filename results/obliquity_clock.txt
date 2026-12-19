@@ -1,0 +1,65 @@
+calibration bodies: 2339 in 117 families; overall f_ext = 0.72
+C1: 21 families with >=15 spins; Spearman rho(f_ext, log age) = +0.46, one-sided p = 0.0182
+               name    n     age      D     f
+fin                                          
+2014.0        Agnia   25   100.0   5.94  0.48
+1003.0   Baptistina   75   230.0   4.70  0.67
+2019.0  Hoffmeister   16   280.0  12.51  0.62
+2012.0         Dora   50   400.0  10.60  0.66
+3007.0         Emma   19   450.0  10.94  0.74
+3013.0    Lixiaohua   19   480.0  12.99  0.58
+5003.0        Hansa   30   500.0   4.12  0.50
+2016.0       Gefion   83   500.0   5.45  0.86
+2007.0        Padua   19   720.0   8.08  0.84
+2005.0       Adeona   73   860.0   9.26  0.62
+1001.0        Vesta   88  1300.0   4.12  0.66
+1002.0        Flora   35  1300.0   5.10  0.66
+6001.0   Euphrosyne   64  1700.0   8.92  0.66
+3012.0       Tirela   42  1700.0   7.46  0.76
+5001.0       Pallas   15  1800.0   9.05  0.60
+3006.0          Eos  533  2000.0   9.21  0.70
+3001.0       Hygiea  114  2400.0   9.05  0.79
+2002.0      Eunomia  224  2500.0   6.14  0.70
+3005.0      Koronis  168  3000.0   6.76  0.74
+3002.0       Themis  216  3500.0  12.84  0.79
+6002.0       Alauda   99  3500.0  12.31  0.81
+C2 pooled logistic: coef log10(age) = +0.225 ± 0.112 (z = 2.01, one-sided p = 0.0221); log10(D) -0.851 ± 0.212; log10(a) +3.495 ± 1.305
+C2 PASSES -> apply the clock
+
+leave-one-out check on census families (true age vs clock age, Myr):
+   Vesta          true   1300  clock     99 (12-825)
+   Flora          true   1300  clock    456 (13-4500)
+   Baptistina     true    230  clock   1348 (123-4500)
+   Eunomia        true   2500  clock    633 (175-2293)
+   Adeona         true    860  clock     55 (10-646)
+   Padua          true    720  clock   4500 (620-4500)
+   Dora           true    400  clock    322 (16-4500)
+   Agnia          true    100  clock     10 (10-46)
+   Gefion         true    500  clock   4500 (2813-4500)
+   Hoffmeister    true    280  clock     84 (10-4500)
+   Hygiea         true   2400  clock   4500 (1555-4500)
+   Themis         true   3500  clock   4500 (3052-4500)
+   Koronis        true   3000  clock   2645 (447-4500)
+   Eos            true   2000  clock    131 (48-372)
+   Emma           true    450  clock   2990 (20-4500)
+   Tirela         true   1700  clock   2540 (70-4500)
+   Lixiaohua      true    480  clock     10 (10-316)
+   Pallas         true   1800  clock     13 (10-2813)
+   Hansa          true    500  clock     10 (10-31)
+   Euphrosyne     true   1700  clock     15 (10-247)
+   Alauda         true   3500  clock   4500 (2389-4500)
+   LOO Spearman(true, clock) = +0.41 (p = 0.0671); fraction of true ages inside the 68% range: 0.57
+
+clock ages (Myr; 68% profile range):
+   DELBO leg            N=  27 f_ext=0.89  age   4500 (1908-4500)
+   THEMIS halo leg      N= 115 f_ext=0.79  age   4500 (1987-4500)
+   background inner     N= 553 f_ext=0.62  age    111 (46-274)
+   background middle    N=1208 f_ext=0.67  age    252 (137-466)
+   background pristine  N= 177 f_ext=0.73  age   3900 (701-4500)
+   background outer     N=1182 f_ext=0.74  age   3744 (1908-4500)
+
+EXPLORATORY
+Delbo leg f_ext 24/27 vs other inner dark non-family 58/93: Fisher one-sided p = 0.0063
+   family members at u/C in [0,0.33): f_ext 0.74 (556/747)
+   family members at u/C in [0.33,0.66): f_ext 0.73 (488/672)
+   family members at u/C in [0.66,10): f_ext 0.69 (629/914)
