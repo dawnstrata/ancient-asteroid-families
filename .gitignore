@@ -4,3 +4,6 @@ logs/
 __pycache__/
 *.pyc
 .DS_Store
+ledger/*.pid
+ledger/*.job
+data/gaia/chunks/
