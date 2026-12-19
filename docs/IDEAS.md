@@ -1,0 +1,59 @@
+# Ideas roadmap ("push the boat out"), agreed 2026-12-19
+
+**Revisit this file at every session start and every phase change.** Update each item's status line;
+never delete items (mark them DONE, DROPPED with the reason, or PARKED).
+
+Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, and we have only
+~9k spin poles. Most ideas below either get more spins or use spins in new ways.
+
+## Quick wins (data already on disk)
+
+### 1. Do surviving planetesimals spin prograde?  — DONE 2026-12-19: NULL at 50–100 km (0.52, 90% CI 0.45–0.59); see LOG
+- Pebble-accretion / streaming-instability models predict a prograde spin preference for bodies formed
+  big (e.g. Johansen & Lacerda 2010 [recalled]). YORP has reset small bodies; ≳ 50 km bodies are
+  barely affected.
+- Test: compare the prograde fraction (and |pole latitude|) of large NON-family bodies (candidate
+  surviving planetesimals) with large family members (collisional fragments) and small bodies, as a
+  function of D.
+- Script: `src/prograde_planetesimals.py`.
+- Result: no prograde excess in family-cleaned D ≥ 50 km bodies, none relative to fragments, and no
+  trend with D. D ≥ 100 km: 21/36 prograde (too few). Exploratory: non-family 10–35 km bodies are
+  slightly more prograde than fragments (p = 0.03, post-hoc).
+- Would be revived by idea 4 (more spins, especially for D ≥ 100 km).
+
+### 2. Obliquity as an age clock  — TODO
+- YORP drives spin axes to extreme obliquities over Gyr, so the |β| distribution of a family's members
+  sharpens with age.
+- Calibrate on census families with known ages; then date the Delbo family and the halos (Themis
+  etc.) independently of the V-shape.
+
+### 3. Quiet regions: Cybele (3.3–3.7 au), Hungaria (1.8–2.0 au, high i), Phocaea  — TODO
+- V-shape sensitivity is good only where uncrowded. Re-run the pipeline with new REGIONS (check
+  proper-element coverage first). Phocaea had a spin vertex but was not recovered blind.
+
+## Big swings
+
+### 4. Spin senses from Gaia DR4 epoch photometry  — TODO (scope first; ask before any download > 2 GB)
+- ~5.5 yr sparse photometry for ~150k+ asteroids, against 9k DR3 spin solutions.
+- First check whether DR4 already publishes spin/pole solutions, and the size of the epoch tables.
+- Would make the spin-step detector far more powerful than V-shapes, settle Delbo vs Polana, and
+  strengthen idea 1.
+
+### 5. Joint detector: V-shape + spin step + Gaia spectrum  — TODO
+- One likelihood per candidate family; injection-calibrated with simulated spins. May reach 4 Gyr
+  families in the inner belt.
+
+### 6. Whole-belt forward model (hierarchical Bayesian "ghost-family deconvolution")  — TODO
+- Mixture of families (age, size distribution, Yarkovsky/YORP) plus primordial background, through
+  the measured selection function → posteriors on the number of ancient families and the primordial
+  fraction (real answers to Q1/Q2, not limits). The efficiency maps and selection function exist.
+
+### 7. Hydrated vs anhydrous ghost families with SPHEREx 3-µm spectra  — TODO
+- Splits dark families by hydration; links to meteorite groups and to Bennu/Ryugu source families
+  (Delbo vs Polana/Eulalia). Asteroid extraction from SPHEREx is a project in itself.
+
+## Smaller follow-ups noted along the way
+- Spin-step attribution of the remaining unexplained V-features (inner 2.41, bright inner 2.17–2.24,
+  middle 2.743 S).  — TODO
+- C5 synthetic born-big / born-small mock belts through the pipeline (Q1).  — TODO
+- Write-up (RNAAS-length note or paper).  — TODO

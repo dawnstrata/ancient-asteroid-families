@@ -6,7 +6,8 @@ Public repo: https://github.com/dawnstrata/ancient-asteroid-families (pushed).
 M1–M4, Delbo tests 1–4, figures (`src/figures.py` → `results/fig_*.png`), follow-up of the 3.117 au
 feature (Themis halo), Q1 primordial-fraction limits (`src/q1_primordial.py`). See LOG.md.
 
-## Possible next steps (not started)
+## Next: see docs/IDEAS.md (ideas roadmap). Idea 1 done (null). Next candidates: idea 2 (obliquity clock), 4 (DR4 spins, scope first), 3 (quiet regions).
+## Older next-step list
 1. Spin-step attribution of the other unexplained features (inner 2.41, bright inner 2.17–2.24,
    middle 2.743 S): parent-family halos, or new?
 2. C5 synthetic whole belts for Q1 (born-big against born-small mocks through the pipeline).

@@ -1,6 +1,6 @@
 # Ancient ("ghost") asteroid families — composition-split belt-wide V-shape search
 
-**After any pause, sleep or context compaction: re-read this file and `STATUS.md` before doing anything else.**
+**After any pause, sleep or context compaction: re-read this file, `STATUS.md` and `docs/IDEAS.md` (the ideas roadmap; update its status lines) before doing anything else.**
 
 ## Goal
 Search the whole main belt for old, dispersed asteroid families via their Yarkovsky V shape
@@ -39,6 +39,7 @@ Phases: 0 anchors · 1 literature + plan + feasibility · 2 data assembly + comp
 - `PLAN.md` — full plan (data, classes, filter, completeness, controls, injections, milestones).
 - `STATUS.md` — what's running (PIDs, logs), ledger position, next step, open questions. Overwrite at milestones.
 - `LOG.md` — append-only dated decisions/results.
+- `docs/IDEAS.md` — ideas roadmap (7 ideas + follow-ups) with status; revisit regularly.
 - `docs/LITERATURE.md` — prior work, tagged [confirmed]/[recalled].
 - `src/` — code (`fetch_*.py` data, `vshape.py` matched filter, `feasibility.py`).
 - `data/` (git-ignored raw), `results/`, `logs/` (git-ignored), `ledger/`.

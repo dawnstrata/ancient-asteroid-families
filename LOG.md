@@ -334,3 +334,25 @@
   - So for dark bodies the Delbo step (2.356–2.372) still does not match dark Polana, but Polana's
     own spin vertex rests on only 25 spins. Recorded as a caveat to the earlier "rules out Polana"
     claim.
+
+## 2026-12-19 (late) — ideas roadmap + idea 1 (prograde planetesimals)
+- `docs/IDEAS.md` created (7 ideas plus follow-ups, with status). CLAUDE.md now requires re-reading
+  it at session start.
+- **Idea 1** (`src/prograde_planetesimals.py`, pre-registered): do family-cleaned large bodies
+  (candidate surviving planetesimals: not census members and outside all V envelopes) spin prograde?
+  - **NULL:**
+    - H1: D ≥ 50 km are 77/149 = 0.52 prograde (90% interval 0.45–0.59; p = 0.37).
+    - H2: not more prograde than fragments with D ≥ 35 km (16/38 = 0.42; Fisher p = 0.19).
+    - H3: no rise with D (logit slope −0.07 ± 0.20 per dex).
+    - The same in every sensitivity cut (|β| ≥ 25, sin i < 0.15) and in each spin catalogue alone.
+  - D ≥ 100 km: planetesimal candidates 21/36 = 0.58; parents 4/6. Consistent with the literature,
+    where the prograde preference appears only for the largest bodies (r > 150 km; Ceres, Vesta;
+    D > 100 km survey null p ~ 0.7%), but too few to test here.
+  - **Reading:** family-cleaning does not reveal a hidden primordial prograde excess at 50–100 km.
+    If pebble accretion imprinted one, collisions or YORP have erased it below ~100 km, or it was
+    never there at those sizes.
+  - Exploratory, post-hoc:
+    - Non-family bodies of 10–35 km are more prograde than family fragments of the same size (0.56
+      against 0.51; Fisher two-sided p = 0.034). A possible Yarkovsky/selection effect (outward
+      drifters leave envelopes differently?); not interpreted.
+    - Family parents: 28/47 = 0.60 prograde (p = 0.24).
