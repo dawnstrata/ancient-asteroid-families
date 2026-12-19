@@ -23,7 +23,7 @@ All data are public. They are streamed or cached locally and **not** redistribut
 | Nesvorný et al. family census (335 families, with C₀ and ages) and AstDyS family list | known families |
 | NEOWISE diameters and albedos via JPL SBDB (135k) | *D*, *p*<sub>V</sub> |
 | Gaia DR4 asteroid reflectance spectra (100k) | composition classes C, D, S, X, V; "Sd" interlopers |
-| Spin poles: Ďurech & Hanuš 2023 (Gaia DR3), Ďurech et al. 2019 (Lowell), 2020 (ATLAS) | spin-sense test |
+| Spin poles: Ďurech & Hanuš 2023 (Gaia DR3), Ďurech et al. 2019 (Lowell), 2020 (ATLAS), plus Gaia DR4 `sso_source` poles (flags 0/16/64; ~36k asteroids combined) | spin-sense tests |
 
 ## Method (summary)
 - **Statistic.** A family with vertex *a*<sub>c</sub> and width *K* occupies |*a* − *a*<sub>c</sub>| ≤ *K*/*D*. The scan tests the drop in
@@ -77,8 +77,10 @@ middle belt, the method has essentially no sensitivity at 3–4 Gyr.**
 - **23 features are unexplained**, mostly at implied ages of 0.4–2 Gyr. Four are at ≥ 3 Gyr. The strongest
   is a dark/C feature in the outer belt at *a*<sub>c</sub> ≈ 3.117 au, detected by all four configurations.
 - **Follow-up of the 3.117 au feature** ([`src/followup_3117.py`](src/followup_3117.py)): it is a real
-  Yarkovsky divergence. Spin sense flips at 3.122 au, global p < 0.003. But that flip is indistinguishable
-  from the one measured the same way on Themis's own members (3.128 au; P = 0.44), and the implied age
+  Yarkovsky divergence. With the combined spin catalogue, spin sense flips at ~3.17 au (global p < 0.003),
+  close to the flip measured the same way on Themis's own members (3.140 au; bootstrap P = 0.17 that the
+  halo flips earlier; Hygiea at 3.154 also contributes). With Ďurech poles alone the two agreed to
+  0.006 au. The implied age
   (3.4 Gyr) matches Themis. **It is best explained as Themis's extended halo, not a new family.** Other
   unexplained features near large old families are probably halos too.
 - [`results/features_B.csv`](results/features_B.csv) lists them. **They are candidates, not discoveries.**
@@ -98,13 +100,17 @@ docstring, all point the same way:
 ![Delbo spin test](results/fig_delbo_spin.png)
 
 - **Spin sense** ([`src/delbo_spin.py`](src/delbo_spin.py)).
-  - Positive control: inward legs of known families are 68% retrograde against 29% on outward legs
-    (p ~ 10⁻⁹¹).
-  - Non-family dark bodies inside Delbo's inward leg are **85% retrograde (23/27)**, against 47% for bright
-    bodies in the same place (Fisher p = 1.4 × 10⁻⁴).
-  - Exploratory step model: the spin data alone place the retrograde-to-prograde switch at
-    **a = 2.356 au** (1σ 2.348–2.372; global p = 0.003). That is Delbo's 2.366 au, not the neighbouring
-    Polana (2.42) or Eulalia (2.49).
+  - Spin poles: Ďurech DR3/Lowell/ATLAS (~9k) plus Gaia DR4 (validated at 95–96% sign agreement against
+    Lowell and ATLAS; [`src/dr4_spins.py`](src/dr4_spins.py)). Ďurech-only results are kept in
+    [`results/durech_only/`](results/durech_only/).
+  - Positive control: inward legs of known families are 66% retrograde against 34% on outward legs
+    (p ~ 10⁻²¹⁶).
+  - Non-family dark bodies inside Delbo's inward leg are **73% retrograde (146/201)**, against 52% for
+    bright bodies in the same place (Fisher p = 2 × 10⁻⁷; binomial against 0.5, p = 5 × 10⁻¹¹). With
+    Ďurech poles alone it was 23/27.
+  - Step model: the spin data alone place the retrograde-to-prograde switch at **a = 2.358 au**
+    (1σ 2.354–2.372; global p < 0.003). That is Delbo's 2.366 au, not the neighbouring Polana (2.42)
+    or Eulalia (2.49).
   - This independently re-tests Athanasopoulos et al. (2022, 31/46 retrograde); the spin samples partly
     overlap.
 - **Targeted void** ([`src/delbo_targeted.py`](src/delbo_targeted.py)), 5–50 km: 0 bodies against 4.4
@@ -115,29 +121,31 @@ docstring, all point the same way:
 
 **Blind spin-step search** ([`src/spin_scan.py`](src/spin_scan.py), [`src/spin_attrib.py`](src/spin_attrib.py))
 - A second, independent family detector. Inside a family's V, members inward of the vertex spin
-  retrograde and members outward spin prograde. The detector uses ~9k spin poles, with significance from
-  permuted spin signs.
-- **Stage A:** it recovers 89% of the 19 families with ≥ 20 spin poles. The belt is full of spin-sense
-  steps: 50 significant ones, against < 1 expected without spin structure.
+  retrograde and members outward spin prograde. The detector uses ~36k spin poles (Ďurech + Gaia DR4),
+  with significance from permuted spin signs.
+- **Stage A:** it recovers 89% of the 45 families with a measurable spin vertex (shifted positions:
+  74%). The belt is full of spin-sense steps.
 - **Stage B (non-family bodies):** without being told where to look, it finds the dark inner-belt step at
   2.372 au, which is **Delbo's family recovered blind**.
 - Beyond that, unattributed steps are not significantly more common than chance attribution predicts
-  (30 against 23.8, p = 0.12). Most steps sit at known-family halos.
+  (30 against 26.6, p = 0.28). Most steps sit at known-family halos.
 - **No new ancient family is found.** Steps at mean-motion resonances are *rarer* than chance
-  (3 against 15).
-- Caveat: Nysa-Polana's bright (Nysa) members also flip near 2.36 au. Its dark members (Polana/Eulalia)
-  flip at ~2.43 au, but from only 25 spins.
+  (7 against 15.6).
+- Nysa-Polana check ([`src/np_spin_vertex.py`](src/np_spin_vertex.py)): with the larger sample, the
+  complex's bright (Nysa) members flip at 2.398 au (68% bootstrap 2.398–2.414) and its dark members at
+  ~2.43 au (weak, 108 spins). Neither matches the dark non-family flip at 2.358, so the Delbo step is
+  not the Nysa-Polana halo. (With Ďurech poles alone, the bright members appeared to flip at 2.356.)
 
 **Spin-axis "clock"** ([`src/obliquity_clock.py`](src/obliquity_clock.py))
-- Sunlight (YORP) pushes spin axes to extreme tilts over billions of years. Across 21 known families,
-  the share of extreme poles rises with family age (ρ = +0.46, p = 0.02), so the clock works, but only
-  coarsely.
-- Delbo's leg reads **≥ 1.9 Gyr** and has more extreme poles than the dark bodies around it
-  (89% against 62%, p = 0.006).
-- This is not a drift-selection artefact: within families, members far out on a leg are not more
-  extreme.
-- Delbo's family is now supported by three independent signs: the void, the spin sense and the
-  spin-axis clock.
+- Sunlight (YORP) pushes spin axes to extreme tilts over billions of years, so older families should
+  have more extreme poles.
+- **Not supported with the full spin sample.** With Ďurech poles alone, 21 families showed the trend
+  (ρ = +0.46). With Gaia DR4 added, 47 families show none (ρ = +0.07, p = 0.33). The same 21
+  families also lose it (ρ = +0.20), so the first result was most likely a small-sample fluctuation.
+  Leave-one-out dating fails (ρ = +0.04).
+- The pooled body-level age term is still positive (z = 2.9), and Delbo's leg has more extreme poles
+  than the dark bodies around it (78% against 68%, p = 0.01; exploratory). But without a working
+  calibration this gives no age. **The clock is not used as evidence.**
 
 **Q1: born big or born small?** ([`src/q1_primordial.py`](src/q1_primordial.py))
 

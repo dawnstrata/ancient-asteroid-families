@@ -401,3 +401,39 @@
   - Non-family D ≥ 100 km: 36 → 61.
 - Next: rerun every spin analysis (Delbo spin + step, blind spin-step scan and attribution, obliquity
   clock, prograde planetesimals) on the combined catalogue, with Ďurech-only as a cross-check.
+
+## 2026-12-19 (late) — all spin analyses rerun with Ďurech + Gaia DR4 poles (36,395 asteroids)
+- `delbo_spin.load_spins()` now defaults to the combined catalogue (env `SPINS=durech` for the old
+  one). The old outputs are archived in `results/durech_only/`. Figures regenerated.
+- **Delbo spin sense: much stronger.**
+  - Dark non-family bodies on the inward leg: 146/201 = 0.73 retrograde (was 23/27); bright bodies in
+    the same place 0.52. Fisher p = 2e-7; binomial p = 5e-11.
+  - Positive control: 0.66 against 0.34 (p 2.5e-216).
+- **Delbo step:** 2.358 au (2.354–2.372), global p < 0.003. Unchanged position, much better constrained.
+- **Nysa-Polana caveat largely resolved** (`src/np_spin_vertex.py`):
+  - The complex's bright members step at 2.398 (bootstrap 2.398–2.414).
+  - Its dark members step at ~2.428 (n = 108, weak).
+  - The earlier 2.356 bright-member step was small-sample. The dark non-family step at 2.358 is not
+    the Nysa-Polana halo.
+- **3.117 follow-up:**
+  - Non-family dark outer-belt step moves to 3.168 (was 3.122); Themis members to 3.140 (was 3.128).
+  - P(halo < Themis) = 0.17; there is also a Hygiea contribution (3.154).
+  - The halo interpretation still holds but is less tight. Noted in the README.
+- **Blind spin-step scan:**
+  - Stage A recovers 89% of 45 spin-vertex families (shifted 74%).
+  - Stage B: unattributed 30 against 26.6 expected (p = 0.28), so still no new family.
+  - Resonances are avoided (7 against 15.6).
+  - Delbo is again found blind (dark inner step at 2.372, labelled halo:Nysa-Polana;Erigone by
+    tolerance; see the Nysa-Polana vertex check above).
+- **Obliquity clock: RETRACTED as evidence.**
+  - C1 with 47 families: ρ = +0.07 (p = 0.33). The same 21 families as before: ρ = +0.20 (p = 0.38).
+    DR4-only poles: ρ = +0.10.
+  - Leave-one-out ρ = +0.04. The earlier ρ = +0.46 was a small-sample fluctuation.
+  - The pooled body-level age term is still positive (z = 2.9), but it cannot date anything.
+  - Delbo leg: 0.78 extreme against 0.68 in its surroundings (p = 0.01, exploratory). Not counted.
+- **Prograde planetesimals: still NULL.**
+  - PL D ≥ 50: 122/236 = 0.52 (p = 0.32). Against FRAG p = 0.50. Slope +0.04 ± 0.15.
+  - The earlier exploratory 10–35 km PL vs FRAG difference has vanished (0.53–0.54 against 0.50–0.53).
+  - Exploratory: PL D ≥ 100 km is 38/59 = 0.64 prograde (binomial one-sided p ≈ 0.02, post-hoc). This is
+    the size range where the literature reports a prograde preference. Worth a pre-registered test only
+    if an independent sample appears.

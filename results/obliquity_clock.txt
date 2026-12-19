@@ -1,65 +1,117 @@
-calibration bodies: 2339 in 117 families; overall f_ext = 0.72
-C1: 21 families with >=15 spins; Spearman rho(f_ext, log age) = +0.46, one-sided p = 0.0182
-               name    n     age      D     f
-fin                                          
-2014.0        Agnia   25   100.0   5.94  0.48
-1003.0   Baptistina   75   230.0   4.70  0.67
-2019.0  Hoffmeister   16   280.0  12.51  0.62
-2012.0         Dora   50   400.0  10.60  0.66
-3007.0         Emma   19   450.0  10.94  0.74
-3013.0    Lixiaohua   19   480.0  12.99  0.58
-5003.0        Hansa   30   500.0   4.12  0.50
-2016.0       Gefion   83   500.0   5.45  0.86
-2007.0        Padua   19   720.0   8.08  0.84
-2005.0       Adeona   73   860.0   9.26  0.62
-1001.0        Vesta   88  1300.0   4.12  0.66
-1002.0        Flora   35  1300.0   5.10  0.66
-6001.0   Euphrosyne   64  1700.0   8.92  0.66
-3012.0       Tirela   42  1700.0   7.46  0.76
-5001.0       Pallas   15  1800.0   9.05  0.60
-3006.0          Eos  533  2000.0   9.21  0.70
-3001.0       Hygiea  114  2400.0   9.05  0.79
-2002.0      Eunomia  224  2500.0   6.14  0.70
-3005.0      Koronis  168  3000.0   6.76  0.74
-3002.0       Themis  216  3500.0  12.84  0.79
-6002.0       Alauda   99  3500.0  12.31  0.81
-C2 pooled logistic: coef log10(age) = +0.225 ± 0.112 (z = 2.01, one-sided p = 0.0221); log10(D) -0.851 ± 0.212; log10(a) +3.495 ± 1.305
+calibration bodies: 6999 in 152 families; overall f_ext = 0.71
+C1: 47 families with >=15 spins; Spearman rho(f_ext, log age) = +0.07, one-sided p = 0.328
+               name     n     age      D     f
+fin                                           
+3017.0    Theobalda    24     6.9   7.95  0.46
+2017.0        Konig    16    50.0   7.11  0.44
+2014.0        Agnia    67   100.0   5.00  0.70
+2010.0         Misa    25   140.0   6.72  0.68
+1004.0     Massalia    16   150.0   3.54  0.69
+3008.0     Brasilia    31   200.0   5.00  0.68
+1003.0   Baptistina   215   230.0   4.45  0.69
+2013.0       Merxia    26   250.0   4.90  0.88
+1006.0      Erigone    27   270.0   5.89  0.63
+2019.0  Hoffmeister    55   280.0  10.00  0.71
+1008.0    Sulamitis    26   290.0   6.08  0.77
+5005.0    Barcelona    19   330.0   4.21  0.58
+2004.0      Nemesis    22   360.0   6.70  0.86
+2012.0         Dora   167   400.0   9.04  0.65
+3011.0        Naema    35   410.0   7.38  0.74
+3007.0         Emma    43   450.0  10.21  0.72
+3013.0    Lixiaohua    67   480.0   9.64  0.69
+6004.0      Luthera    29   500.0   9.81  0.62
+2016.0       Gefion   210   500.0   4.71  0.86
+5003.0        Hansa    98   500.0   3.95  0.61
+5007.0      Brucato    15   500.0   6.52  0.67
+2001.0         Juno    59   510.0   5.64  0.59
+2018.0       Rafita    30   600.0   4.11  0.53
+3016.0       Charis    20   600.0   4.68  0.75
+3033.0         Itha    15   600.0   7.69  0.80
+2007.0        Padua    79   720.0   7.28  0.84
+2029.0      Vibilia    15   800.0   6.98  0.80
+2005.0       Adeona   254   860.0   7.18  0.67
+5002.0       Gallia    16   900.0   4.34  0.56
+3030.0        Aegle    26   900.0   7.70  0.54
+2009.0      Chloris    38  1100.0   7.40  0.74
+2037.0     Watsonia    25  1100.0   6.23  0.64
+6006.0    Ornamenta    24  1200.0   8.45  0.67
+2059.0      Illyria    24  1300.0   4.94  0.58
+2035.0         Witt    25  1300.0   3.55  0.68
+1002.0        Flora    97  1300.0   4.39  0.60
+1001.0        Vesta   224  1300.0   3.82  0.62
+2032.0   Welzenbach    15  1700.0   3.63  0.53
+6001.0   Euphrosyne   300  1700.0   8.38  0.69
+3012.0       Tirela   154  1700.0   6.59  0.71
+5001.0       Pallas    44  1800.0   7.19  0.52
+3006.0          Eos  1438  2000.0   7.35  0.69
+3001.0       Hygiea   399  2400.0   8.54  0.78
+2002.0      Eunomia   605  2500.0   5.30  0.70
+3005.0      Koronis   452  3000.0   5.83  0.74
+3002.0       Themis   696  3500.0  10.97  0.81
+6002.0       Alauda   298  3500.0  10.37  0.75
+C2 pooled logistic: coef log10(age) = +0.191 ± 0.065 (z = 2.94, one-sided p = 0.00166); log10(D) -0.065 ± 0.132; log10(a) +1.333 ± 0.762
 C2 PASSES -> apply the clock
 
 leave-one-out check on census families (true age vs clock age, Myr):
-   Vesta          true   1300  clock     99 (12-825)
-   Flora          true   1300  clock    456 (13-4500)
-   Baptistina     true    230  clock   1348 (123-4500)
-   Eunomia        true   2500  clock    633 (175-2293)
-   Adeona         true    860  clock     55 (10-646)
-   Padua          true    720  clock   4500 (620-4500)
-   Dora           true    400  clock    322 (16-4500)
-   Agnia          true    100  clock     10 (10-46)
-   Gefion         true    500  clock   4500 (2813-4500)
-   Hoffmeister    true    280  clock     84 (10-4500)
-   Hygiea         true   2400  clock   4500 (1555-4500)
-   Themis         true   3500  clock   4500 (3052-4500)
-   Koronis        true   3000  clock   2645 (447-4500)
-   Eos            true   2000  clock    131 (48-372)
-   Emma           true    450  clock   2990 (20-4500)
-   Tirela         true   1700  clock   2540 (70-4500)
-   Lixiaohua      true    480  clock     10 (10-316)
-   Pallas         true   1800  clock     13 (10-2813)
-   Hansa          true    500  clock     10 (10-31)
-   Euphrosyne     true   1700  clock     15 (10-247)
-   Alauda         true   3500  clock   4500 (2389-4500)
-   LOO Spearman(true, clock) = +0.41 (p = 0.0671); fraction of true ages inside the 68% range: 0.57
+   Vesta          true   1300  clock     18 (10-76)
+   Flora          true   1300  clock     11 (10-107)
+   Baptistina     true    230  clock   3900 (730-4500)
+   Massalia       true    150  clock    914 (10-4500)
+   Erigone        true    270  clock     48 (10-4500)
+   Sulamitis      true    290  clock   4500 (263-4500)
+   Juno           true    510  clock     10 (10-101)
+   Eunomia        true   2500  clock    745 (285-1947)
+   Nemesis        true    360  clock   4500 (792-4500)
+   Adeona         true    860  clock    178 (36-914)
+   Padua          true    720  clock   4500 (2389-4500)
+   Chloris        true   1100  clock   4500 (103-4500)
+   Misa           true    140  clock    365 (10-4500)
+   Dora           true    400  clock     34 (10-280)
+   Merxia         true    250  clock   4500 (1242-4500)
+   Agnia          true    100  clock    843 (44-4500)
+   Gefion         true    500  clock   4500 (3821-4500)
+   Konig          true     50  clock     10 (10-80)
+   Rafita         true    600  clock     10 (10-74)
+   Hoffmeister    true    280  clock   1463 (48-4500)
+   Vibilia        true    800  clock   4500 (109-4500)
+   Welzenbach     true   1700  clock     10 (10-285)
+   Witt           true   1300  clock    223 (10-4500)
+   Watsonia       true   1100  clock     29 (10-4500)
+   Illyria        true   1300  clock     10 (10-466)
+   Hygiea         true   2400  clock   4500 (3115-4500)
+   Themis         true   3500  clock   4500 (3900-4500)
+   Koronis        true   3000  clock   4500 (2070-4500)
+   Eos            true   2000  clock     71 (35-142)
+   Emma           true    450  clock   1620 (31-4500)
+   Brasilia       true    200  clock    168 (10-4500)
+   Naema          true    410  clock   4500 (84-4500)
+   Tirela         true   1700  clock    516 (62-4409)
+   Lixiaohua      true    480  clock    164 (10-4320)
+   Charis         true    600  clock   4500 (30-4500)
+   Theobalda      true      7  clock     10 (10-48)
+   Aegle          true    900  clock     10 (10-79)
+   Itha           true    600  clock   4500 (91-4500)
+   Pallas         true   1800  clock     10 (10-34)
+   Gallia         true    900  clock     10 (10-537)
+   Hansa          true    500  clock     10 (10-87)
+   Barcelona      true    330  clock     10 (10-673)
+   Brucato        true    500  clock    190 (10-4500)
+   Euphrosyne     true   1700  clock    190 (42-878)
+   Alauda         true   3500  clock   4500 (1404-4500)
+   Luthera        true    500  clock     10 (10-495)
+   Ornamenta      true   1200  clock     56 (10-4500)
+   LOO Spearman(true, clock) = +0.04 (p = 0.797); fraction of true ages inside the 68% range: 0.51
 
 clock ages (Myr; 68% profile range):
-   DELBO leg            N=  27 f_ext=0.89  age   4500 (1908-4500)
-   THEMIS halo leg      N= 115 f_ext=0.79  age   4500 (1987-4500)
-   background inner     N= 553 f_ext=0.62  age    111 (46-274)
-   background middle    N=1208 f_ext=0.67  age    252 (137-466)
-   background pristine  N= 177 f_ext=0.73  age   3900 (701-4500)
-   background outer     N=1182 f_ext=0.74  age   3744 (1908-4500)
+   DELBO leg            N= 193 f_ext=0.78  age   4500 (2930-4500)
+   THEMIS halo leg      N= 499 f_ext=0.79  age   4500 (3522-4500)
+   background inner     N=1698 f_ext=0.68  age    809 (438-1493)
+   background middle    N=4335 f_ext=0.67  age    247 (168-357)
+   background pristine  N= 543 f_ext=0.73  age   2756 (878-4500)
+   background outer     N=3851 f_ext=0.73  age   2700 (1758-4147)
 
 EXPLORATORY
-Delbo leg f_ext 24/27 vs other inner dark non-family 58/93: Fisher one-sided p = 0.0063
-   family members at u/C in [0,0.33): f_ext 0.74 (556/747)
-   family members at u/C in [0.33,0.66): f_ext 0.73 (488/672)
-   family members at u/C in [0.66,10): f_ext 0.69 (629/914)
+Delbo leg f_ext 150/193 vs other inner dark non-family 231/339: Fisher one-sided p = 0.0114
+   family members at u/C in [0,0.33): f_ext 0.73 (1740/2397)
+   family members at u/C in [0.33,0.66): f_ext 0.72 (1541/2142)
+   family members at u/C in [0.66,10): f_ext 0.69 (1694/2447)

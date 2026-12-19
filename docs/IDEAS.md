@@ -8,7 +8,7 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
 
 ## Quick wins (data already on disk)
 
-### 1. Do surviving planetesimals spin prograde?  — DONE 2026-12-19: NULL at 50–100 km (0.52, 90% CI 0.45–0.59); see LOG
+### 1. Do surviving planetesimals spin prograde?  — DONE 2026-12-19: NULL at 50–100 km (0.52); rerun with DR4 still null (122/236); D≥100 hint 38/59 (post-hoc)
 - Pebble-accretion / streaming-instability models predict a prograde spin preference for bodies formed
   big (e.g. Johansen & Lacerda 2010 [recalled]). YORP has reset small bodies; ≳ 50 km bodies are
   barely affected.
@@ -21,7 +21,7 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   slightly more prograde than fragments (p = 0.03, post-hoc).
 - Would be revived by idea 4 (more spins, especially for D ≥ 100 km).
 
-### 2. Obliquity as an age clock  — DONE 2026-12-19: weak clock (z = 2.0); Delbo leg ≥ 1.9 Gyr and more extreme than its surroundings (p = 0.006); see LOG
+### 2. Obliquity as an age clock  — DONE 2026-12-19, then RETRACTED with DR4 spins: family-level trend vanishes (47 families, ρ = +0.07); clock unusable; see LOG
 - YORP drives spin axes to extreme obliquities over Gyr, so the |β| distribution of a family's members
   sharpens with age.
 - Calibrate on census families with known ages; then date the Delbo family and the halos (Themis
@@ -36,7 +36,7 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
 
 ## Big swings
 
-### 4. Spin senses from Gaia DR4  — SCOPED 2026-12-19: DR4 publishes 55.5k poles (10 MB fetched); validated 95–98% sign agreement; NEXT = rerun all spin analyses
+### 4. Spin senses from Gaia DR4  — DONE 2026-12-19: DR4 poles ingested (36k combined); all spin analyses rerun; Delbo spin 146/201 retrograde, step 2.358; Nysa-Polana caveat resolved
 - ~5.5 yr sparse photometry for ~150k+ asteroids, against 9k DR3 spin solutions.
 - First check whether DR4 already publishes spin/pole solutions, and the size of the epoch tables.
 - Scope result: YES. gaiadr4.sso_source has pole_lat/long, spin_period and inversion flags, with no

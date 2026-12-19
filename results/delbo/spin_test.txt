@@ -1,18 +1,18 @@
-spin solutions with a consistent pole-latitude sign: 9305
-matched to proper-element catalogue: 9057
+spin solutions with a consistent pole-latitude sign: 36395
+matched to proper-element catalogue: 35359
 
 ======== |beta| >= 15 deg ========
-P0 known families: f_retro inward 0.68 (917/1349)  outward 0.29 (380/1307)  Fisher one-sided p = 9.3e-92
-H1 non-family, a<2.366, inside Delbo V:  dark f_retro 0.85 (23/27)   bright 0.47 (103/217)
-   Fisher one-sided (dark more retrograde) p = 0.00014;  binomial dark vs 0.5 (one-sided) p = 0.000155
-   H1b u/K in [0,0.5]: dark 0.83 (19/23)   bright 0.48 (83/173)
-   H1b u/K in [0.5,1.0]: dark 1.00 (4/4)   bright 0.45 (20/44)
-   (descriptive) a>2.366 inside V: dark f_retro 0.45 (40/89)  bright 0.32 (71/220)
+P0 known families: f_retro inward 0.66 (3072/4668)  outward 0.34 (1583/4702)  Fisher one-sided p = 2.5e-216
+H1 non-family, a<2.366, inside Delbo V:  dark f_retro 0.73 (146/201)   bright 0.52 (321/613)
+   Fisher one-sided (dark more retrograde) p = 2.28e-07;  binomial dark vs 0.5 (one-sided) p = 5.24e-11
+   H1b u/K in [0,0.5]: dark 0.72 (137/189)   bright 0.52 (259/502)
+   H1b u/K in [0.5,1.0]: dark 0.75 (9/12)   bright 0.56 (62/111)
+   (descriptive) a>2.366 inside V: dark f_retro 0.45 (162/358)  bright 0.35 (194/562)
 
 ======== |beta| >= 0 deg ========
-P0 known families: f_retro inward 0.68 (931/1379)  outward 0.29 (396/1348)  Fisher one-sided p = 1.7e-90
-H1 non-family, a<2.366, inside Delbo V:  dark f_retro 0.86 (24/28)   bright 0.47 (106/225)
-   Fisher one-sided (dark more retrograde) p = 7.08e-05;  binomial dark vs 0.5 (one-sided) p = 9e-05
-   H1b u/K in [0,0.5]: dark 0.83 (20/24)   bright 0.47 (85/179)
-   H1b u/K in [0.5,1.0]: dark 1.00 (4/4)   bright 0.46 (21/46)
-   (descriptive) a>2.366 inside V: dark f_retro 0.46 (42/92)  bright 0.33 (76/229)
+P0 known families: f_retro inward 0.65 (3155/4846)  outward 0.34 (1690/4943)  Fisher one-sided p = 7.4e-209
+H1 non-family, a<2.366, inside Delbo V:  dark f_retro 0.72 (148/205)   bright 0.52 (333/637)
+   Fisher one-sided (dark more retrograde) p = 2.71e-07;  binomial dark vs 0.5 (one-sided) p = 8.19e-11
+   H1b u/K in [0,0.5]: dark 0.72 (139/193)   bright 0.51 (269/523)
+   H1b u/K in [0.5,1.0]: dark 0.75 (9/12)   bright 0.56 (64/114)
+   (descriptive) a>2.366 inside V: dark f_retro 0.45 (169/373)  bright 0.35 (205/592)

@@ -53,6 +53,8 @@ def spins_by_source():
         d["number"] = pd.to_numeric(d.Number, errors="coerce")
         b = pd.concat([pd.to_numeric(d[c], errors="coerce") for c in cols], axis=1).mean(1)
         out[f[:13]] = pd.DataFrame(dict(number=d.number, beta=b)).dropna()
+    import dr4_spins
+    g = dr4_spins.load_dr4_spins((0, 16, 64)); out["gaia_dr4"] = g[["number", "beta"]].dropna()
     return out
 
 

@@ -48,7 +48,13 @@ def read_vizier(f):
     return pd.DataFrame(body, columns=hdr)
 
 
-def load_spins():
+def load_spins(source=None):
+    """Spin poles, one row per asteroid: mean beta over all solutions, kept only if every solution has
+    the same sign.  source = 'durech' (Durech DR3 + Lowell + ATLAS; used until 2026-12-19) or
+    'combined' (+ Gaia DR4 published poles, flags 0/16/64; DEFAULT from 2026-12-19).  Override with the
+    environment variable SPINS."""
+    import os
+    source = source or os.environ.get("SPINS", "combined")
     out = []
     for f, cols in [("J_A_A_675_A24.tsv", ("beta1", "beta2")), ("J_A_A_631_A2.tsv", ("ELAT1", "ELAT2")),
                     ("J_A_A_643_A59.tsv", ("beta1", "beta2"))]:
@@ -57,6 +63,12 @@ def load_spins():
         for c in cols:
             d[c] = pd.to_numeric(d[c], errors="coerce")
         out.append(d[["number", cols[0], cols[1]]].rename(columns={cols[0]: "b1", cols[1]: "b2"}).assign(src=f[:13]))
+    if source == "combined":
+        import dr4_spins
+        g = dr4_spins.load_dr4_spins((0, 16, 64))
+        out.append(g[["number", "beta", "beta2"]].rename(columns={"beta": "b1", "beta2": "b2"}).assign(src="gaia_dr4"))
+    elif source != "durech":
+        raise ValueError(source)
     s = pd.concat(out).dropna(subset=["number"])
     s = s.melt(id_vars=["number", "src"], value_vars=["b1", "b2"], value_name="beta").dropna(subset=["beta"])
     g = s.groupby("number").beta
