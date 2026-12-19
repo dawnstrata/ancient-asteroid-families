@@ -31,7 +31,7 @@ Science questions:
 - External services are flaky: retry with exponential backoff.
 
 ## Current phase
-**Plan approved 2026-12-19. M1–M4 computations done (stage A/B, injections, vetting, limits, Delbo tests). Next: figures, follow-up of old candidates, Q1, public repo.** Check STATUS.md.
+**All planned analyses done 2026-12-19 (scan, injections, limits, Delbo tests, 3.117 au = Themis halo, Q1 limits, figures); public at github.com/dawnstrata/ancient-asteroid-families.** Next options in STATUS.md.
 Phases: 0 anchors · 1 literature + plan + feasibility · 2 data assembly + composition classes ·
 3 full V-scan + controls + injections · 4 validation/interpretation · 5 write-up + public repo.
 
