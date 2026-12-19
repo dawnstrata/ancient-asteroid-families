@@ -1,27 +1,26 @@
-# STATUS — 2026-12-19 (plan approved; M1 done, M2 done as a documented partial recovery)
+# STATUS — 2026-12-19 08:55 (M3 running)
 
 ## Running
-Nothing is running. The Gaia DR4 fetch finished: 100,648 spectra, `data/gaia/dr4_*.csv`, chunk files
-in `data/gaia/chunks/`.
+- **Stage A belt-wide scan.** Command:
+  `caffeinate -i .venv/bin/python -W ignore src/run_scan.py --stage A --nn 200 --workers 6`
+  - PID is in `ledger/scan_A.pid`; log is `logs/scan_A.log`.
+  - 49 jobs (7 classes × 7 region slabs). Each job does 4 configs × 3 sides plus 200 size-permuted
+    nulls.
+  - Ledger: `results/scan/A/<job>.json` is written last and marks the job done; z-maps are in
+    `<job>.npz`.
+  - Safe to kill. To resume, rerun the same command; finished jobs are skipped.
+  - Started 08:32; the largest jobs take ~22–30 min; expected total ~1.5–2 h.
 
-## Ledger position
-- `data/merged.parquet` rebuilt with full DR4. Derived files: `data/known_v.parquet` (V-envelope
-  known-family flags), `data/gaia_params.parquet` (spectral slope, band and SNR), and
-  `data/classes.parquet` (C / D / S / X / V / Sd / dark / bright).
-- M2 results are in `results/m2/`: `delbo_check*.json`, `delbo_score_check.json`,
-  `delbo_void_comp.json`, `void_scan.json` and `m2_recovery.json`. The LOG summarises them.
-
-## Next step: M3, belt-wide stage A, plus completeness
-1. Selection function S(H, a, class): the fraction of objects with WISE D and with a Gaia spectrum,
-   relative to the proper-element catalogue.
-2. `src/run_scan.py`: a job-list runner. Each class × region × inclination slab × a_w × statistic
-   (border, void) is one ledger file under `results/scan/`. Six workers, caffeinate, atomic writes.
-3. Stage A known-family recovery table (success: ≥ 80% of families with ≥ 50 class members and
-   K > 0.1).
-4. Then the stage B ghost scan with C1 nulls and the injection grid (multi-day).
+## Next steps (in order)
+1. When stage A finishes, run `.venv/bin/python -W ignore src/recovery_table.py`, which gives the
+   known-family recovery table (M3 criterion: ≥ 80% for families with n ≥ 50 and K > 0.1).
+2. Stage B: `caffeinate -i .venv/bin/python -W ignore src/run_scan.py --stage B --nn 200 --workers 6`.
+3. Injection grid: `caffeinate -i .venv/bin/python -W ignore src/inject_grid.py --reps 20 --workers 6`.
+   It needs stage B done; ledger is `results/inject/<job>.csv`, resumable.
+4. Candidate vetting: stage-B peaks above the global 95% threshold. For each, check prominence (to
+   reject ridges), presence in both a_w configurations, Gaia class coherence, and the H-only cross-check.
 
 ## Open questions for the user
-- OK to delete `data/gaia/truncated_50k/` (66 MB; superseded) and `data/gaia/chunks/` (~140 MB;
-  duplicates of the merged DR4 CSVs)?
-- Publishing: the public repo is pre-approved. I plan to create it after M3, when there is a
-  belt-wide first result.
+- OK to delete `data/gaia/truncated_50k/` (66 MB) and `data/gaia/chunks/` (~140 MB)? Both are
+  superseded copies.
+- Public repo: planned after stage B plus first injection results.

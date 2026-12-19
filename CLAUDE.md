@@ -31,7 +31,7 @@ Science questions:
 - External services are flaky: retry with exponential backoff.
 
 ## Current phase
-**Plan approved 2026-12-19. M1 (classes) done; M2 (filter v2 + Delbo/Ferrone blind recovery) in progress.** Next: blind void statistic with look-elsewhere calibration, then M3 belt-wide stage A.
+**Plan approved 2026-12-19. M1+M2 done. M3 running: belt-wide stage A (`src/run_scan.py`), then stage B ghost scan, then injection grid (`src/inject_grid.py`).** Check STATUS.md for PIDs.
 Phases: 0 anchors · 1 literature + plan + feasibility · 2 data assembly + composition classes ·
 3 full V-scan + controls + injections · 4 validation/interpretation · 5 write-up + public repo.
 
