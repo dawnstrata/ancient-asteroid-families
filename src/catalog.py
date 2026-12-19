@@ -36,7 +36,7 @@ def load_gaia_tax():
     return g[g["number"] > 0]
 
 
-def load_families():
+def load_families(unique=True):
     """Membership of the 335 Nesvorny families (Proper25/Membership); returns desig -> FIN."""
     mdir = D / "proper25" / "Membership"
     if not mdir.exists():
@@ -58,7 +58,10 @@ def load_families():
             continue
         m["fin"] = fin
         rows.append(m)
-    return pd.concat(rows).drop_duplicates("desig") if rows else None
+    if not rows:
+        return None
+    allm = pd.concat(rows)
+    return allm.drop_duplicates("desig") if unique else allm
 
 
 def family_table():

@@ -1,6 +1,6 @@
 # PLAN — belt-wide, composition-split search for ancient ("ghost") asteroid families
 
-Status: **draft for discussion with the user (2026-12-19). Multi-week runs are not launched yet.**
+Status: **approved by the user 2026-12-19. M0 and M1 done; M2 in progress** (see LOG for results).
 Literature and gap analysis: `docs/LITERATURE.md`. Feasibility result: §9 and `results/feasibility/`.
 
 ## 1. Questions and what would answer them
@@ -259,12 +259,23 @@ families is low with the current filter. Concentrating the statistic on the D �
 known families blind. The main method risks are now concrete: structured background, ridges, and
 sensitivity to the oldest families. They come before the belt-wide runs.
 
+## 9b. M2 findings so far (2026-12-19; details in LOG)
+- **Delbo 2017:** not a significant blind peak with either statistic. Its void is reproduced and becomes
+  empty after Gaia DR4 removes 4 spectrally S-like "dark" interlopers: 0 against 6.3 expected,
+  P = 0.001 a posteriori.
+- **Ferrone 2023:** marginal, z ≈ 3.5.
+- **Method change:** add a **blind void statistic**, i.e. a deficit of large bodies beyond one leg
+  across the whole wedge, run on Gaia-cleaned classes and calibrated against permuted catalogues for
+  the look-elsewhere effect. Narrow-lobe border tests stay for younger families.
+- **Null scope:** local/jittered nulls test only features narrower than their width. They are not used
+  to reject wide voids.
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |
 |---|---|---|
 | M0 ✔ | Anchors, literature, plan, feasibility | done 2026-12-19 |
-| M1 | Full Gaia DR4 spectra/taxonomy; class definitions; selection function S(H, a, class) | class purity ≥ 85% on census families with known taxonomy |
+| M1 ✔ (partial) | Full Gaia DR4 spectra/taxonomy; class definitions; selection function S(H, a, class) | class purity ≥ 85% on census families with known taxonomy. Achieved: C 90%, V 85%, E 84%, S 71%, K 68%; selection function still to do |
 | M2 | Filter v2: structured null C3, ridge rejection, Delbo-style V-envelope family removal, K-scaled windows | Delbo 2017 and Ferrone 2023 families recovered blind in their classes at FAR < 5% (or a documented, understood miss) |
 | M3 | Stage A belt-wide (all classes × regions): known-family recovery table | ≥ 80% of census families with ≥ 50 class members and K > 0.1 recovered |
 | M4 | Stage B ghost search + C1/C3 nulls | candidate list with global FAR per unit |

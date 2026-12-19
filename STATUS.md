@@ -1,37 +1,27 @@
-# STATUS — 2026-12-19 (Phase 1 complete; waiting for user OK on PLAN.md)
+# STATUS — 2026-12-19 (plan approved; M1 done, M2 done as a documented partial recovery)
 
 ## Running
-- `src/fetch_data.py gaia_dr4_source gaia_dr4_spectra` under caffeinate. PID is in
-  `ledger/fetch_gaia.pid`; log is `logs/fetch_gaia.log`.
-  - Chunked by number_mp, one ledger file per chunk in `data/gaia/chunks/`. The Gaia archive caps each
-    result at 50,000 rows.
-  - The archive is dropping TLS connections intermittently; retries with backoff cover this.
-  - Safe to kill. To resume, rerun the same command: finished chunks are skipped and pending async
-    jobs resume from `ledger/*.job`.
-- Nothing else is running.
+Nothing is running. The Gaia DR4 fetch finished: 100,648 spectra, `data/gaia/dr4_*.csv`, chunk files
+in `data/gaia/chunks/`.
 
 ## Ledger position
-- Downloaded:
-  - Proper25 (proper elements plus 335 family memberships);
-  - AstDyS `all.famrec`;
-  - SBDB diameters (135,476 rows).
-- Built `data/merged.parquet` with 1,249,051 rows, of which 125,713 have D/pV. Gaia DR4 taxonomy is
-  still partial; rebuild with `src/catalog.py` once the Gaia fetch finishes.
-- Feasibility test done: `logs/feasibility.log`, `results/feasibility/`.
-- Set aside: `data/gaia/truncated_50k/` (66 MB). These are first-attempt Gaia files truncated at
-  50,000 rows, superseded by the chunked fetch. They can be deleted, but only once the user OKs it.
+- `data/merged.parquet` rebuilt with full DR4. Derived files: `data/known_v.parquet` (V-envelope
+  known-family flags), `data/gaia_params.parquet` (spectral slope, band and SNR), and
+  `data/classes.parquet` (C / D / S / X / V / Sd / dark / bright).
+- M2 results are in `results/m2/`: `delbo_check*.json`, `delbo_score_check.json`,
+  `delbo_void_comp.json`, `void_scan.json` and `m2_recovery.json`. The LOG summarises them.
 
-## Next step
-1. The user reviews PLAN.md (see §11 for open questions).
-2. After the OK:
-   - **M1:** rebuild the merged catalogue with full DR4; define composition classes; build the
-     selection function.
-   - **M2:** filter v2 (structured null, ridge rejection, V-envelope family removal), aiming to
-     recover Delbo 2017 and Ferrone 2023 blind.
+## Next step: M3, belt-wide stage A, plus completeness
+1. Selection function S(H, a, class): the fraction of objects with WISE D and with a Gaia spectrum,
+   relative to the proper-element catalogue.
+2. `src/run_scan.py`: a job-list runner. Each class × region × inclination slab × a_w × statistic
+   (border, void) is one ledger file under `results/scan/`. Six workers, caffeinate, atomic writes.
+3. Stage A known-family recovery table (success: ≥ 80% of families with ≥ 50 class members and
+   K > 0.1).
+4. Then the stage B ghost scan with C1 nulls and the injection grid (multi-day).
 
 ## Open questions for the user
-- Whether to include Tier C (H-only, 1.25 M objects).
-- Optional hand downloads: SDSS MOC4 and NEOWISE from PDS SBN (behind a Cloudflare check), and the
-  Delbo 2017 full text for its slope convention.
-- OK to delete `data/gaia/truncated_50k/` (66 MB)?
-- OK to create the public repo once M2 has first results?
+- OK to delete `data/gaia/truncated_50k/` (66 MB; superseded) and `data/gaia/chunks/` (~140 MB;
+  duplicates of the merged DR4 CSVs)?
+- Publishing: the public repo is pre-approved. I plan to create it after M3, when there is a
+  belt-wide first result.

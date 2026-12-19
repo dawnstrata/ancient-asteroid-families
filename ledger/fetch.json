@@ -19,14 +19,34 @@
   "t": 1797665592.579391
  },
  "dr4_sso_source.csv": {
-  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0",
-  "bytes": 38882181,
-  "t": 1797665616.827009
+  "chunks": [
+   "dr4_sso_source_0_1.csv",
+   "dr4_sso_source_1_15000.csv",
+   "dr4_sso_source_15000_40000.csv",
+   "dr4_sso_source_40000_80000.csv",
+   "dr4_sso_source_80000_130000.csv",
+   "dr4_sso_source_130000_200000.csv",
+   "dr4_sso_source_200000_300000.csv",
+   "dr4_sso_source_300000_450000.csv",
+   "dr4_sso_source_450000_700000.csv",
+   "dr4_sso_source_700000_100000000.csv"
+  ],
+  "t": 1797666673.108597
  },
  "dr4_spectra.csv": {
-  "query": "SELECT s.number_mp, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0",
-  "bytes": 27721172,
-  "t": 1797665646.67985
+  "chunks": [
+   "dr4_spectra_0_1.csv",
+   "dr4_spectra_1_15000.csv",
+   "dr4_spectra_15000_40000.csv",
+   "dr4_spectra_40000_80000.csv",
+   "dr4_spectra_80000_130000.csv",
+   "dr4_spectra_130000_200000.csv",
+   "dr4_spectra_200000_300000.csv",
+   "dr4_spectra_300000_450000.csv",
+   "dr4_spectra_450000_700000.csv",
+   "dr4_spectra_700000_100000000.csv"
+  ],
+  "t": 1797667013.2196212
  },
  "membership_index.html": {
   "url": "https://www2.boulder.swri.edu/~davidn/Proper25/Membership/",
@@ -1717,5 +1737,95 @@
   "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 1 AND number_mp < 15000",
   "bytes": 11610019,
   "t": 1797666342.0725188
+ },
+ "dr4_sso_source_15000_40000.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 15000 AND number_mp < 40000",
+  "bytes": 16836929,
+  "t": 1797666383.803301
+ },
+ "dr4_sso_source_40000_80000.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 40000 AND number_mp < 80000",
+  "bytes": 20423134,
+  "t": 1797666418.753563
+ },
+ "dr4_sso_source_80000_130000.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 80000 AND number_mp < 130000",
+  "bytes": 14628651,
+  "t": 1797666459.182629
+ },
+ "dr4_sso_source_130000_200000.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 130000 AND number_mp < 200000",
+  "bytes": 8133772,
+  "t": 1797666520.852577
+ },
+ "dr4_sso_source_200000_300000.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 200000 AND number_mp < 300000",
+  "bytes": 4004939,
+  "t": 1797666549.47151
+ },
+ "dr4_sso_source_300000_450000.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 300000 AND number_mp < 450000",
+  "bytes": 1918260,
+  "t": 1797666610.900934
+ },
+ "dr4_sso_source_450000_700000.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 450000 AND number_mp < 700000",
+  "bytes": 497600,
+  "t": 1797666636.9081202
+ },
+ "dr4_sso_source_700000_100000000.csv": {
+  "query": "SELECT number_mp, denomination, type, taxonomic_class, taxonomic_class_probabilities, n_spectra, extrapolated_mag, mag_phase_slope, spin_period FROM gaiadr4.sso_source WHERE n_spectra > 0 AND number_mp >= 700000 AND number_mp < 100000000",
+  "bytes": 76504,
+  "t": 1797666673.008266
+ },
+ "dr4_spectra_0_1.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 0 AND s.number_mp < 1",
+  "bytes": 73958,
+  "t": 1797666697.40769
+ },
+ "dr4_spectra_1_15000.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 1 AND s.number_mp < 15000",
+  "bytes": 8306725,
+  "t": 1797666738.748575
+ },
+ "dr4_spectra_15000_40000.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 15000 AND s.number_mp < 40000",
+  "bytes": 12090642,
+  "t": 1797666773.236664
+ },
+ "dr4_spectra_40000_80000.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 40000 AND s.number_mp < 80000",
+  "bytes": 14779723,
+  "t": 1797666798.354862
+ },
+ "dr4_spectra_80000_130000.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 80000 AND s.number_mp < 130000",
+  "bytes": 10694840,
+  "t": 1797666831.576038
+ },
+ "dr4_spectra_130000_200000.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 130000 AND s.number_mp < 200000",
+  "bytes": 6006789,
+  "t": 1797666868.537568
+ },
+ "dr4_spectra_200000_300000.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 200000 AND s.number_mp < 300000",
+  "bytes": 2976935,
+  "t": 1797666908.9007401
+ },
+ "dr4_spectra_300000_450000.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 300000 AND s.number_mp < 450000",
+  "bytes": 1430928,
+  "t": 1797666941.7377422
+ },
+ "dr4_spectra_450000_700000.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 450000 AND s.number_mp < 700000",
+  "bytes": 371350,
+  "t": 1797666976.833513
+ },
+ "dr4_spectra_700000_100000000.csv": {
+  "query": "SELECT s.number_mp, s.denomination, r.num_of_spectra, r.wavelength, r.reflectance_spectrum, r.reflectance_spectrum_error, r.reflectance_spectrum_flag FROM gaiadr4.sso_reflectance_spectrum AS r JOIN gaiadr4.sso_source AS s ON r.source_id = s.source_id WHERE r.num_of_spectra > 0 AND s.number_mp >= 700000 AND s.number_mp < 100000000",
+  "bytes": 57186,
+  "t": 1797667013.151851
  }
 }

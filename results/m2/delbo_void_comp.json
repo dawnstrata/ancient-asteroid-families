@@ -1,0 +1,29 @@
+{
+ "albedo_only": {
+  "N": 1693,
+  "n_Sd": 30,
+  "void_obs": 4,
+  "perm_mean": 7.94855,
+  "P_perm": 0.0876,
+  "jitter_mean": 4.5958,
+  "P_jitter": 0.4944
+ },
+ "gaia_cleaned": {
+  "N": 1663,
+  "n_Sd": 0,
+  "void_obs": 0,
+  "perm_mean": 6.26375,
+  "P_perm": 0.00115,
+  "jitter_mean": 0.947,
+  "P_jitter": 0.3262
+ },
+ "gaia_C_only": {
+  "N": 1164,
+  "n_Sd": 0,
+  "void_obs": 0,
+  "perm_mean": 5.66595,
+  "P_perm": 0.00255,
+  "jitter_mean": 0.8986,
+  "P_jitter": 0.3428
+ }
+}
