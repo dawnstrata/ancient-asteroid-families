@@ -150,3 +150,4 @@
 - Chain launched (`src/chain_M3_M5.sh`, PID in `ledger/chain.pid`): stage B → candidates (with 20
   null catalogues per job) → injection grid (20 reps × 32 cells per job). Smoke-tested on a scratch
   copy first.
+- 2026-12-19 12:10: paused by user. Stage B + candidates done (75 candidates); injection grid 13/49 jobs.
