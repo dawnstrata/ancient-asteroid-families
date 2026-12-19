@@ -1,0 +1,35 @@
+N: non-family dark 5433, LEG 2405, CTRL 75, Themis members (dark, D>5.1) 1731
+T1 LEG    median e 0.136 sin i 0.104; Themis-distance median 16.86; frac within 3 Themis sigma 0.04
+T1 CTRL   median e 0.080 sin i 0.142; Themis-distance median 24.65; frac within 3 Themis sigma 0.05
+T1 THEMIS median e 0.150 sin i 0.024; Themis-distance median 1.19; frac within 3 Themis sigma 0.99
+T1 Fisher (LEG more Themis-like than CTRL) p = 0.847;  KS Themis-distance LEG vs CTRL p = 4.12e-05
+T2 Themis-like (<=3 sigma)    N=  240  z at 3.117 = 2.43; best a_c = 3.098 (z 2.92); z at Themis 3.139 = -0.27
+T2 not Themis-like (>3 sigma) N= 5193  z at 3.117 = 4.53; best a_c = 3.140 (z 4.62); z at Themis 3.139 = 4.62
+T3 LEG           retrograde 0.74 (95/129)
+T3 CTRL          retrograde 0.59 (16/27)
+T3 THEMIS a<a_c  retrograde 0.87 (74/85)
+T3 THEMIS a>a_c  retrograde 0.19 (23/119)
+T4 LEG    n= 648 slope median +0.013 band1 -0.037
+T4 CTRL   n=  74 slope median +0.063 band1 -0.036  KS vs LEG slope p=3.24e-10 band1 p=0.00182
+T4 THEMIS n= 869 slope median -0.001 band1 -0.014  KS vs LEG slope p=3.92e-35 band1 p=6.28e-23
+
+EXPLORATORY: Hygiea (fin 3001, a_c 3.154, CB) as the halo source
+X1 LEG    Hygiea-distance median 8.85; frac within 3 Hygiea sigma 0.04
+X1 CTRL   Hygiea-distance median 11.64; frac within 3 Hygiea sigma 0.07
+X1 HYGIEA Hygiea-distance median 1.19; frac within 3 Hygiea sigma 0.99
+X1 THEMIS Hygiea-distance median 10.48; frac within 3 Hygiea sigma 0.00
+X2 Hygiea-like (<=3 sigma)    N=  133  z at 3.117 = 1.72; best a_c = 3.142 (z 3.49); z at Hygiea 3.154 = 2.52
+X2 not Hygiea-like (>3 sigma) N= 5300  z at 3.117 = 4.70; best a_c = 3.118 (z 4.70); z at Hygiea 3.154 = 1.98
+X3 HYGIEA spectra n=342 slope -0.005 band1 -0.016  KS vs LEG slope p=3.29e-21 band1 p=1.49e-06
+X3 LEG Hygiea-like subset n=37 slope +0.007 band1 -0.031  KS vs Hygiea slope p=0.0101
+
+EXPLORATORY: spin-sense step location, non-family dark bodies, outer low-i, K = 1.18
+N spins 425; best step a_c = 3.122, dlnL 27.14, 1-dlnL range 3.122-3.126; dlnL at 3.117 26.11, Themis 3.139 24.74, Hygiea 3.154 18.73; global p (300 sign permutations) 0.000
+   2.960-3.030: retrograde 0.64 (29/45)
+   3.030-3.080: retrograde 0.79 (53/67)
+   3.080-3.117: retrograde 0.69 (34/49)
+   3.117-3.140: retrograde 0.45 (19/42)
+   3.140-3.170: retrograde 0.43 (35/82)
+   3.170-3.220: retrograde 0.22 (22/101)
+   3.220-3.300: retrograde 0.03 (1/39)
+Themis members (N spins 204): best step 3.128 (dlnL 50.1); bootstrap 68%: Themis 3.128-3.144, non-family halo 3.120-3.184; P(halo step < Themis step) = 0.44; median difference -0.004 au

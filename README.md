@@ -74,8 +74,12 @@ middle belt, the method has essentially no sensitivity at 3–4 Gyr.**
 - Proximity to a known family vertex fires at the *chance* rate, so it is not used to explain candidates
   away.
 - **23 features are unexplained**, mostly at implied ages of 0.4–2 Gyr. Four are at ≥ 3 Gyr. The strongest
-  is a dark/C feature in the outer belt at *a*<sub>c</sub> ≈ 3.117 au, detected by all four configurations;
-  follow-up is in progress.
+  is a dark/C feature in the outer belt at *a*<sub>c</sub> ≈ 3.117 au, detected by all four configurations.
+- **Follow-up of the 3.117 au feature** ([`src/followup_3117.py`](src/followup_3117.py)): it is a real
+  Yarkovsky divergence. Spin sense flips at 3.122 au, global p < 0.003. But that flip is indistinguishable
+  from the one measured the same way on Themis's own members (3.128 au; P = 0.44), and the implied age
+  (3.4 Gyr) matches Themis. **It is best explained as Themis's extended halo, not a new family.** Other
+  unexplained features near large old families are probably halos too.
 - [`results/features_B.csv`](results/features_B.csv) lists them. **They are candidates, not discoveries.**
 
 **Limits.** [`results/limits_B.csv`](results/limits_B.csv) gives 90% upper limits on hidden 3–4 Gyr
@@ -116,7 +120,10 @@ docstring, all point the same way:
 - **Purer composition classes do not help the V search.** Purity costs members, and membership drives
   detection.
 - **Spin sense is the most powerful independent test of an ancient family**, much stronger than the
-  V-shape statistic itself.
+  V-shape statistic itself. Fitting where the spin sense flips also attributes a feature to its parent: it
+  located Delbo's vertex and tied the 3.117 au feature to Themis.
+- **Removing known families by their V envelope leaves the extended halos of old, large families.**
+  These halos then show up as "new" V-shapes.
 
 ## Caveats
 - Proper elements, diameters and classes carry their own errors. WISE completeness is modelled only

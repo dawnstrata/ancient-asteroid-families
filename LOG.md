@@ -254,3 +254,28 @@
     duplicates in different class samples have slightly different vertices. Result: 24 explained,
     23 unexplained; 4 of the unexplained at ≥ 3 Gyr. The limits use candidate-level flags and are
     unchanged.
+- **Follow-up of the outer 3.117 au feature** (`src/followup_3117.py`; T1–T4 pre-registered with
+  Themis-halo as the null; the Hygiea and spin-step parts are exploratory).
+  - T1 orbits: only 4% of the leg (N = 2405 non-family dark bodies) lie within 3σ of Themis's
+    (e, sin i) core; about the same for CTRL. Not a tight-core halo.
+  - T2: the border signal is carried by bodies that are NOT Themis-like.
+  - T3 spins: leg 74% retrograde (95/129); CTRL 59%.
+  - T4 spectra: the leg is redder than Themis (KS p ~ 1e-35) and than Hygiea (1e-21), and bluer than
+    CTRL. A mixture.
+  - Exploratory Hygiea check: not a Hygiea-core halo either (4% Hygiea-like); best vertex in the
+    non-Hygiea-like bodies is 3.118.
+  - **Spin-step location**, non-family dark bodies, outer low-i (N = 425 spins): step at 3.122
+    (1-ΔlnL range 3.122–3.126), ΔlnL = 27, global p < 0.003. Retrograde fraction runs 0.64–0.79
+    for a < 3.117, then 0.45, 0.43, 0.22 and 0.03 out to 3.30. Hygiea's 3.154 is disfavoured
+    (ΔlnL −8.4); Themis's 3.139 is only −2.4.
+  - **Same fit on Themis's own members** (204 spins): step at 3.128 (bootstrap 68% 3.128–3.144).
+    The non-family step is 3.120–3.184; P(halo step < Themis step) = 0.44; median difference
+    0.004 au.
+  - **Verdict:** the 3.117 feature is a real Yarkovsky divergence, but it is indistinguishable from
+    **Themis's extended halo**: same spin vertex, same age (3.4 against 3.5 Gyr), same class. Its
+    fragments are scattered beyond the family's (e, sin i) core, so stage B kept them. **Not an
+    independent ancient family.**
+  - Lesson: V-envelope removal of the oldest, largest families leaves extended halos. Several
+    other unexplained features are probably halos too (inner 2.41 near Polana; bright inner
+    2.17–2.24 near Flora/Baptistina).
+  - The spin-step vertex test is the right tool to attribute such features.
