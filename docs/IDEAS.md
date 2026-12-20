@@ -41,7 +41,11 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
 - **Cybele spin anomaly:** retrograde 72–76% inward of 3.40, 10–20% outward of 3.43, across both
   catalogues, sizes and inclinations, strongest at D ≥ 15 km. Next steps: secular spin-orbit
   resonance check (s6 / Cassini states); a drift-plus-YORP forward simulation with resonances;
-  Gaia/WISE density or albedo by side; literature (Ďurech & Hanuš 2023 note an asymmetry). — TODO
+  Gaia/WISE density or albedo by side; literature (Ďurech & Hanuš 2023 note an asymmetry).
+  — PARTLY DONE 2026-12-20: the 1-D physical edge-sorting model fails by dlnL −22.6 against the
+  step model. No sign of spin-orbit resonances (S1) or a composition difference. The step sits
+  exactly at the zone midpoint. NEXT: N-body + Yarkovsky (REBOUND) with the real resonances; then
+  decide family vs dynamics.
 - **Edge sorting for the main-belt spin scan:** rerun the blind spin-step attribution with an
   edge-sorting null per resonance-bounded zone. The Delbo location competes with 2.474 after edge
   modelling. — TODO

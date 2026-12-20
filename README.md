@@ -157,10 +157,17 @@ docstring, all point the same way:
   a fake mid-zone spin flip. Fitting this explicitly:
   - Delbo's step near 2.36 au still beats edge sorting alone, but a step near 2.47 au fits comparably
     well, so **Delbo's location is not uniquely pinned down once edge sorting is modelled**.
-  - **Open anomaly:** non-family Cybele bodies are ~75% retrograde inward of 3.40 au and ~85% prograde
-    outward of 3.43 au. This holds in independent spin catalogues and at all sizes, is not explained by
-    edge sorting (p < 0.005), and is too wide for Yarkovsky spreading of ≥ 15 km bodies from one
-    source in 4.5 Gyr. Not claimed as a family.
+  - **Open anomaly** ([`src/cybele_anomaly.py`](src/cybele_anomaly.py),
+    [`src/cybele_forward.py`](src/cybele_forward.py)):
+    - Non-family Cybele bodies are ~75% retrograde inward of 3.40 au and ~85% prograde outward of
+      3.43 au. This holds in independent spin catalogues and at all sizes.
+    - A physical simulation of edge sorting (drift at the measured tilts, densities 1.0–2.5 g/cm³,
+      YORP spin reversals, removal at the 2:1 and 7:4 resonances) fails to reproduce the sharpness:
+      Δ log-likelihood −22.6 against a step model. It predicts a 50/50 mix for ≥ 20 km bodies where
+      the data show a clean flip.
+    - No sign of spin-orbit resonances or a composition change.
+    - The flip sits exactly at the zone midpoint, which hints at dynamics, but no tested mechanism
+      explains it. Not claimed as a family.
 
 **Q1: born big or born small?** ([`src/q1_primordial.py`](src/q1_primordial.py))
 

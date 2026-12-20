@@ -1,0 +1,28 @@
+E3 number density of non-family Cybele bodies (H <= 16), per 0.02 au:
+   3.28:0  3.30:2  3.32:39  3.34:127  3.36:113  3.38:122  3.40:148  3.42:146  3.44:142  3.46:57  3.48:47  3.50:19  3.52:9  3.54:19  3.56:9
+
+E1/F3 step location by size (|beta| >= 15; bootstrap 68%):
+   D   0- 10 km  N= 45  step 3.394  (3.394-3.428)   retro a<3.39 0.91 (20/22)  3.39-3.44 0.33 (5/15)  >3.44 0.12 (1/8)
+   D  10- 15 km  N= 61  step 3.364  (3.364-3.418)   retro a<3.39 0.52 (15/29)  3.39-3.44 0.33 (6/18)  >3.44 0.14 (2/14)
+   D  15- 25 km  N= 28  step 3.410  (3.410-3.412)   retro a<3.39 0.92 (12/13)  3.39-3.44 0.36 (4/11)  >3.44 0.25 (1/4)
+   D  25-100 km  N= 27  step 3.418  (3.406-3.422)   retro a<3.39 0.88 (7/8)  3.39-3.44 0.57 (8/14)  >3.44 0.20 (1/5)
+   zone midpoint (2:1-7:4) = 3.429
+
+S1/S2 pole latitude by side (all |beta|):
+   inward a<3.40   N= 85  |beta|<15: 0.04 (3/85)   median |beta| prograde 61 (n=22), retrograde 75 (n=59)
+   outward a>3.43  N= 41  |beta|<15: 0.02 (1/41)   median |beta| prograde 72 (n=35), retrograde 53 (n=5)
+   prograde |beta| inward vs outward: Mann-Whitney p (inward lower) = 0.134
+
+F2 composition (non-family, WISE):
+   a<3.40     N= 236 median pV 0.058  Gaia classes {'dark': 0.62, 'C': 0.22, 'D': 0.11, 'bright': 0.02}
+   3.40-3.43  N= 133 median pV 0.059  Gaia classes {'dark': 0.65, 'C': 0.19, 'D': 0.11, 'X': 0.03}
+   a>3.43     N= 177 median pV 0.059  Gaia classes {'dark': 0.73, 'D': 0.12, 'C': 0.11, 'bright': 0.03}
+   KS pV inward vs outward p = 0.957
+
+E2/F1 fine-grid models (|beta| >= 15):
+   lnL: symmetric edge -91.26 | free edge -85.81 | edge + family -77.09 (a_c 3.428, K_f 0.36)
+   best free edge: K_lo 4.01, K_hi 8.00 au km; retro lo 0.84, hi 0.31, middle 1.00; implied split for overlapping layers at a = 3.378
+   dlnL(edge+family - free edge) = 8.71; parametric bootstrap p = 0.010 (null 95% 6.74)
+   dlnL(free edge - symmetric edge) = 5.46 (1 extra parameter; chi2 p = 0.000954)
+   physical K for 4.5 Gyr at rho 1.3: 2.49 au km -> drift 0.166 au at D = 15 km (half-zone 0.151)
+   physical K for 4.5 Gyr at rho 2.5: 1.30 au km -> drift 0.086 au at D = 15 km (half-zone 0.151)

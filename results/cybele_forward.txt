@@ -1,0 +1,66 @@
+N = 161; constant-p lnL = -111.57;  edge+family -77.09; free edge -85.81
+   rho 1.0  tau0  0.5 Gyr  T 2.0 Gyr   lnL  -108.19
+   rho 1.0  tau0  0.5 Gyr  T 3.0 Gyr   lnL  -108.06
+   rho 1.0  tau0  0.5 Gyr  T 4.5 Gyr   lnL  -103.43
+   rho 1.0  tau0    1 Gyr  T 2.0 Gyr   lnL  -105.18
+   rho 1.0  tau0    1 Gyr  T 3.0 Gyr   lnL  -103.48
+   rho 1.0  tau0    1 Gyr  T 4.5 Gyr   lnL  -102.25
+   rho 1.0  tau0    2 Gyr  T 2.0 Gyr   lnL  -104.45
+   rho 1.0  tau0    2 Gyr  T 3.0 Gyr   lnL  -101.44
+   rho 1.0  tau0    2 Gyr  T 4.5 Gyr   lnL  -100.52
+   rho 1.0  tau0    4 Gyr  T 2.0 Gyr   lnL  -101.14
+   rho 1.0  tau0    4 Gyr  T 3.0 Gyr   lnL  -100.38
+   rho 1.0  tau0    4 Gyr  T 4.5 Gyr   lnL  -100.23
+   rho 1.0  tau0  inf Gyr  T 2.0 Gyr   lnL  -104.65
+   rho 1.0  tau0  inf Gyr  T 3.0 Gyr   lnL  -110.03
+   rho 1.0  tau0  inf Gyr  T 4.5 Gyr   lnL  -102.80
+   rho 1.3  tau0  0.5 Gyr  T 2.0 Gyr   lnL  -108.95
+   rho 1.3  tau0  0.5 Gyr  T 3.0 Gyr   lnL  -109.41
+   rho 1.3  tau0  0.5 Gyr  T 4.5 Gyr   lnL  -106.59
+   rho 1.3  tau0    1 Gyr  T 2.0 Gyr   lnL  -106.73
+   rho 1.3  tau0    1 Gyr  T 3.0 Gyr   lnL  -105.33
+   rho 1.3  tau0    1 Gyr  T 4.5 Gyr   lnL  -104.90
+   rho 1.3  tau0    2 Gyr  T 2.0 Gyr   lnL  -104.69
+   rho 1.3  tau0    2 Gyr  T 3.0 Gyr   lnL  -102.69
+   rho 1.3  tau0    2 Gyr  T 4.5 Gyr   lnL  -101.56
+   rho 1.3  tau0    4 Gyr  T 2.0 Gyr   lnL  -100.54
+   rho 1.3  tau0    4 Gyr  T 3.0 Gyr   lnL  -102.24
+   rho 1.3  tau0    4 Gyr  T 4.5 Gyr   lnL  -102.38
+   rho 1.3  tau0  inf Gyr  T 2.0 Gyr   lnL   -99.70
+   rho 1.3  tau0  inf Gyr  T 3.0 Gyr   lnL  -108.84
+   rho 1.3  tau0  inf Gyr  T 4.5 Gyr   lnL  -108.12
+   rho 1.8  tau0  0.5 Gyr  T 2.0 Gyr   lnL  -110.69
+   rho 1.8  tau0  0.5 Gyr  T 3.0 Gyr   lnL  -109.91
+   rho 1.8  tau0  0.5 Gyr  T 4.5 Gyr   lnL  -109.08
+   rho 1.8  tau0    1 Gyr  T 2.0 Gyr   lnL  -109.84
+   rho 1.8  tau0    1 Gyr  T 3.0 Gyr   lnL  -107.78
+   rho 1.8  tau0    1 Gyr  T 4.5 Gyr   lnL  -106.41
+   rho 1.8  tau0    2 Gyr  T 2.0 Gyr   lnL  -109.56
+   rho 1.8  tau0    2 Gyr  T 3.0 Gyr   lnL  -104.96
+   rho 1.8  tau0    2 Gyr  T 4.5 Gyr   lnL  -104.70
+   rho 1.8  tau0    4 Gyr  T 2.0 Gyr   lnL  -106.68
+   rho 1.8  tau0    4 Gyr  T 3.0 Gyr   lnL  -101.72
+   rho 1.8  tau0    4 Gyr  T 4.5 Gyr   lnL  -102.39
+   rho 1.8  tau0  inf Gyr  T 2.0 Gyr   lnL  -103.72
+   rho 1.8  tau0  inf Gyr  T 3.0 Gyr   lnL  -100.24
+   rho 1.8  tau0  inf Gyr  T 4.5 Gyr   lnL  -110.19
+   rho 2.5  tau0  0.5 Gyr  T 2.0 Gyr   lnL  -110.56
+   rho 2.5  tau0  0.5 Gyr  T 3.0 Gyr   lnL  -112.55
+   rho 2.5  tau0  0.5 Gyr  T 4.5 Gyr   lnL  -109.72
+   rho 2.5  tau0    1 Gyr  T 2.0 Gyr   lnL  -110.35
+   rho 2.5  tau0    1 Gyr  T 3.0 Gyr   lnL  -109.93
+   rho 2.5  tau0    1 Gyr  T 4.5 Gyr   lnL  -109.56
+   rho 2.5  tau0    2 Gyr  T 2.0 Gyr   lnL  -111.26
+   rho 2.5  tau0    2 Gyr  T 3.0 Gyr   lnL  -107.36
+   rho 2.5  tau0    2 Gyr  T 4.5 Gyr   lnL  -106.04
+   rho 2.5  tau0    4 Gyr  T 2.0 Gyr   lnL  -109.14
+   rho 2.5  tau0    4 Gyr  T 3.0 Gyr   lnL  -105.76
+   rho 2.5  tau0    4 Gyr  T 4.5 Gyr   lnL  -102.78
+   rho 2.5  tau0  inf Gyr  T 2.0 Gyr   lnL  -107.74
+   rho 2.5  tau0  inf Gyr  T 3.0 Gyr   lnL  -102.82
+   rho 2.5  tau0  inf Gyr  T 4.5 Gyr   lnL  -101.78
+
+BEST forward model: rho 1.3, tau0 inf Gyr, T 2 Gyr: lnL = -99.70  (edge+family -77.09 -> dlnL = -22.61; AIC difference (family - forward) = -33.22)
+   predicted retro share, D = 10 km: 3.28:0.95  3.31:0.94  3.34:0.85  3.37:0.61  3.40:0.49  3.43:0.49  3.46:0.35  3.49:0.15  3.52:0.05  3.55:0.02
+   predicted retro share, D = 20 km: 3.28:0.95  3.31:0.70  3.34:0.51  3.37:0.49  3.40:0.55  3.43:0.47  3.46:0.51  3.49:0.53  3.52:0.28  3.55:0.06
+   predicted retro share, D = 40 km: 3.28:0.78  3.31:0.51  3.34:0.51  3.37:0.49  3.40:0.49  3.43:0.52  3.46:0.50  3.49:0.52  3.52:0.47  3.55:0.16

@@ -477,3 +477,32 @@
     discuss secular spin-orbit resonances.
   - **Status: an unexplained, robust spin-sense dichotomy, not a family claim.** Candidates: a very
     old, low-density dispersed family; spin-orbit resonance capture; something else.
+
+## 2026-12-20 — Cybele spin anomaly follow-up (`src/cybele_anomaly.py`, `src/cybele_forward.py`; predictions stated in the docstrings first)
+- **Correction to 2026-12-19:** the claim "too wide for Yarkovsky" assumed ρ = 2.5. Cybele bodies have
+  ρ ≈ 1.3, for which 4.5 Gyr of full drift moves a 15 km body 0.17 au, more than half the 2:1–7:4
+  zone. The earlier edge model's 8-step K grid also could not place its split near 3.41. Both fixed.
+- **Diagnostics:**
+  - Spin-orbit-resonance hypothesis not supported: no low-|β| excess inward (4% against 2%).
+  - Composition identical across the step (pV KS p = 0.96; same Gaia class mix). This is a weak test
+    in an all-dark zone.
+  - No number-density dip at the midpoint.
+  - The step lies at 3.39–3.42 for every D bin.
+- **Fine-grid edge model:** edge + family still beats free edge sorting (dlnL 8.7, bootstrap p = 0.01).
+  **The best "family" a_c = 3.428 = the zone midpoint (3.429)**, which is where saturated edge sorting
+  would put a step. This motivated the forward model.
+- **Physical forward model:** uniform start; drift at measured tilts with v ∝ 1/(ρD); YORP sense
+  reversals τ0 (D/10)²; removal at 3.278 and 3.579; a 60-point grid over ρ, τ0 and T.
+  - Best lnL −99.7 (ρ 1.3, no reversals, T 2 Gyr), against edge + family −77.1 and constant-p −111.6.
+  - Pre-stated rule: worse by more than 6 → **the anomaly stands; edge sorting does not explain it.**
+  - Failure mode: the model gives a smooth gradient and a 50/50 middle for D ≥ 20 km. The data show
+    a sharp step at all sizes (D 25–100: 7/8 retrograde at a < 3.39, 1/5 at a > 3.44; small numbers).
+- **Status:** a robust spin-sense step at 3.41–3.43 in non-family Cybele bodies.
+  - Not explained by edge sorting, catalogue systematics, or (by test S1) spin-orbit resonances.
+  - Unexplained candidates: (1) an old dark family centred ~3.42 that is not visible as a V-shape
+    (CYB_dark V-scan null); (2) dynamics the 1-D model omits (resonances inside the zone, the chaotic
+    2:1 border, secular resonances); (3) a non-Yarkovsky spin-sense/position correlation for large
+    bodies (e.g. a collisional ejection field).
+  - The coincidence with the zone midpoint is notable and argues for a dynamical cause.
+  - **Not claimed as a family.** Next decisive step: an N-body + Yarkovsky test with the real
+    resonance structure (REBOUND), or more spins.
