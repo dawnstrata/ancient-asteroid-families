@@ -1,0 +1,32 @@
+EXPLORATORY: single drift distance for all bodies (lnL; step model -77.09)
+   FAST d = 0.03 au: all  -94.24 | D<15  -60.70 | D>=15  -33.53   (particle-snapshots 2254)
+   FAST d = 0.05 au: all  -95.22 | D<15  -66.69 | D>=15  -28.52   (particle-snapshots 2501)
+   FAST d = 0.08 au: all -121.65 | D<15  -95.92 | D>=15  -25.73   (particle-snapshots 1988)
+   FAST d = 0.10 au: all -144.66 | D<15 -116.74 | D>=15  -27.92   (particle-snapshots 1680)
+   FAST d = 0.12 au: all -168.65 | D<15 -132.07 | D>=15  -36.57   (particle-snapshots 1424)
+   FAST d = 0.15 au: all -201.74 | D<15 -148.44 | D>=15  -53.30   (particle-snapshots 1160)
+   FAST d = 0.20 au: all -126.01 | D<15  -98.06 | D>=15  -27.95   (particle-snapshots 789)
+   SLOW d = 0.03 au: all  -88.93 | D<15  -58.55 | D>=15  -30.38   (particle-snapshots 4107)
+   SLOW d = 0.05 au: all  -95.52 | D<15  -69.79 | D>=15  -25.73   (particle-snapshots 4039)
+   SLOW d = 0.08 au: all -109.04 | D<15  -78.64 | D>=15  -30.40   (particle-snapshots 3300)
+   SLOW d = 0.10 au: all -114.67 | D<15  -84.02 | D>=15  -30.66   (particle-snapshots 2764)
+   SLOW d = 0.12 au: all -121.74 | D<15  -90.49 | D>=15  -31.26   (particle-snapshots 2312)
+   SLOW d = 0.15 au: all -143.46 | D<15 -110.54 | D>=15  -32.92   (particle-snapshots 1731)
+   SLOW d = 0.20 au: all -149.01 | D<15 -112.70 | D>=15  -36.31   (particle-snapshots 1201)
+EXPLORATORY 2: N-body profile + contamination f (P = (1-f) P_nbody + f/2), one drift d for all bodies
+   FAST d=0.03: best over f lnL  -94.24 at f=0.00
+   FAST d=0.05: best over f lnL  -90.94 at f=0.20
+   FAST d=0.08: best over f lnL  -95.29 at f=0.40
+   FAST d=0.10: best over f lnL  -98.23 at f=0.50
+   FAST d=0.12: best over f lnL -102.17 at f=0.60
+   FAST d=0.15: best over f lnL -106.10 at f=0.60
+   FAST d=0.20: best over f lnL  -95.53 at f=0.45
+   FAST BEST: d=0.05 au, f=0.20, lnL -90.94  (2 params; step model -77.09 with 9; AIC diff family-minus-nbody -13.7)
+   SLOW d=0.03: best over f lnL  -88.17 at f=0.10
+   SLOW d=0.05: best over f lnL  -87.87 at f=0.20
+   SLOW d=0.08: best over f lnL  -91.22 at f=0.30
+   SLOW d=0.10: best over f lnL  -93.91 at f=0.35
+   SLOW d=0.12: best over f lnL  -95.82 at f=0.40
+   SLOW d=0.15: best over f lnL  -97.97 at f=0.50
+   SLOW d=0.20: best over f lnL -100.79 at f=0.55
+   SLOW BEST: d=0.05 au, f=0.20, lnL -87.87  (2 params; step model -77.09 with 9; AIC diff family-minus-nbody -7.6)

@@ -44,8 +44,13 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   Gaia/WISE density or albedo by side; literature (Ďurech & Hanuš 2023 note an asymmetry).
   — PARTLY DONE 2026-12-20: the 1-D physical edge-sorting model fails by dlnL −22.6 against the
   step model. No sign of spin-orbit resonances (S1) or a composition difference. The step sits
-  exactly at the zone midpoint. NEXT: N-body + Yarkovsky (REBOUND) with the real resonances; then
-  decide family vs dynamics.
+  exactly at the zone midpoint.
+  — N-BODY DONE 2026-12-20: the real resonance structure reproduces the step's location (~3.42,
+  the midpoint of the effective zone 3.31–3.55) and sense. The pre-registered fit is still worse
+  than a step model (−101 vs −77; exploratory with contamination −88). Slower drift fits better,
+  so the acceleration blunts the sorting. **Now: probably dynamical edge sorting, with residual
+  tension (sharpness, large bodies). Not a family candidate.** Optional: a near-real-speed run
+  (≥ 10× longer, more particles, YORP reversals) — PARKED.
 - **Edge sorting for the main-belt spin scan:** rerun the blind spin-step attribution with an
   edge-sorting null per resonance-bounded zone. The Delbo location competes with 2.474 after edge
   modelling. — TODO

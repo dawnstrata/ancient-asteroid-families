@@ -506,3 +506,30 @@
   - The coincidence with the zone midpoint is notable and argues for a dynamical cause.
   - **Not claimed as a family.** Next decisive step: an N-body + Yarkovsky test with the real
     resonance structure (REBOUND), or more spins.
+
+## 2026-12-20 (late) — Cybele N-body test (`src/cybele_nbody.py`, REBOUND 4.4.10 + REBOUNDx 4.4.1)
+- Setup: Sun, Jupiter and Saturn; 800 test particles at 3.20–3.70 au; accelerated Yarkovsky drift via
+  `modify_orbits_forces`. FAST run 20 Myr; SLOW run 60 Myr (drift ×1/3).
+- Deviation (recorded before results): dt = 0.5 yr and particles split into 8 chunks.
+- Install note: rebound 5.2.5's wheel fails under this x86_64 (Rosetta) Python (missing whfast512
+  symbol), so rebound is pinned to 4.4.10.
+- **Pre-registered verdict: ANOMALY STANDS.** Best lnL −101.5 (SLOW) and −103.0 (FAST) with per-body
+  drift d_i ∝ |sin β|/(ρD), against −77.1 for the step model.
+- **But the N-body runs reproduce the step location and sense.** At nominal drift ≈ 0.08–0.15 au the
+  survivors' retrograde share goes from ~1.0 at 3.31–3.37 to 0.86 at 3.40, 0.30 at 3.43 and 0 beyond.
+  This is a sharp retrograde→prograde step at ~3.42, as observed. It is the midpoint between the
+  *effective* edges (the chaotic 2:1 border ~3.31 and ~3.55), not between the nominal resonance
+  centres.
+- Survivor density occupies 3.32–3.56, like the real non-family population.
+- Exploratory fit: one drift d for all bodies plus a contamination fraction f.
+  - Best lnL −87.9 (SLOW: d = 0.05, f = 0.2) and −90.9 (FAST).
+  - Still 10.8 below the step model; AIC prefers the step model by 7.6.
+  - SLOW beats FAST at every d, so the 100–1000× acceleration probably blunts the sorting.
+- **Reading:** the Cybele spin step is most likely resonance-edge sorting in the real resonance
+  geometry. Its location (~3.42 au, the effective-zone midpoint) and sense are reproduced. Two things
+  are not yet reproduced: the sharpness at small drift, and the step in the largest bodies (which
+  barely drift). Contamination and YORP physics are crude, and the acceleration matters.
+- **Status: downgraded from "anomaly" to "probably dynamical (edge sorting); residual tension".** Not
+  a family candidate.
+- A decisive run needs near-real drift speeds (≥ 10× longer), more particles near 3.35–3.50 and YORP
+  sense reversals.

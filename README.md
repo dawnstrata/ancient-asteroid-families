@@ -166,8 +166,13 @@ docstring, all point the same way:
       Δ log-likelihood −22.6 against a step model. It predicts a 50/50 mix for ≥ 20 km bodies where
       the data show a clean flip.
     - No sign of spin-orbit resonances or a composition change.
-    - The flip sits exactly at the zone midpoint, which hints at dynamics, but no tested mechanism
-      explains it. Not claimed as a family.
+    - The flip sits exactly at the zone midpoint, which hints at dynamics.
+    - **N-body check** ([`src/cybele_nbody.py`](src/cybele_nbody.py); REBOUND with Jupiter, Saturn and
+      accelerated Yarkovsky drift): the real resonance structure reproduces the flip's location
+      (~3.42 au, the midpoint of the effective zone 3.31–3.55) and its direction. The fit is still
+      worse than a free step model (log-likelihood −88 to −101 against −77), and slower drift fits
+      better, so the acceleration probably blunts the sorting.
+    - **Most likely resonance-edge sorting, with residual tension. Not a family candidate.**
 
 **Q1: born big or born small?** ([`src/q1_primordial.py`](src/q1_primordial.py))
 
