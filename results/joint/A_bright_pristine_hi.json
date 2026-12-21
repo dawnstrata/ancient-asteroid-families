@@ -1,0 +1,157 @@
+{
+ "name": "A_bright_pristine_hi",
+ "N": 382,
+ "status": "done",
+ "N_spin": 154,
+ "thr": {
+  "X": 14.330367191250543,
+  "XV": 7.843946672562629,
+  "XS": 7.843946672562629
+ },
+ "recovery": [
+  {
+   "name": "Brasilia",
+   "ac": 2.856853000000007,
+   "K": 0.036722410147768794,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Naema",
+   "ac": 2.9352244400000145,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Fringilla",
+   "ac": 2.899244040000021,
+   "K": 0.09775359445262916,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "2001PG20",
+   "ac": 2.8956187600000196,
+   "K": 0.09775359445262916,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "1998HD130",
+   "ac": 2.8956187600000196,
+   "K": 0.07029506420625185,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "1998YB3",
+   "ac": 2.8702101600000076,
+   "K": 0.022809172038946807,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Aletta",
+   "ac": 2.9048038800000233,
+   "K": 0.09775359445262916,
+   "X": false,
+   "X_shift": 1.0,
+   "XV": false,
+   "XV_shift": 1.0,
+   "XS": false,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "SanMarcello",
+   "ac": 2.9294510200000135,
+   "K": 0.13033812593683888,
+   "X": false,
+   "X_shift": 1.0,
+   "XV": false,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Phaedra",
+   "ac": 2.86667066000001,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Siegena",
+   "ac": 2.8999840000000137,
+   "K": 0.04887679722631458,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Durisen",
+   "ac": 2.92373190000001,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Itha",
+   "ac": 2.8641866800000093,
+   "K": 0.15180131877636066,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Graculus",
+   "ac": 2.860113800000005,
+   "K": 0.022809172038946807,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  }
+ ],
+ "seconds": 3.0
+}

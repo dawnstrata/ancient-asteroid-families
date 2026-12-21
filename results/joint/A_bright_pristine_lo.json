@@ -1,0 +1,157 @@
+{
+ "name": "A_bright_pristine_lo",
+ "N": 1625,
+ "status": "done",
+ "N_spin": 708,
+ "thr": {
+  "X": 14.301598984005366,
+  "XV": 7.843946672562629,
+  "XS": 7.843946672562629
+ },
+ "recovery": [
+  {
+   "name": "Koronis",
+   "ac": 2.8965406000000207,
+   "K": 0.4887679722631458,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Karin",
+   "ac": 2.8660791200000038,
+   "K": 0.014240455503110643,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Charis",
+   "ac": 2.888051720000018,
+   "K": 0.09775359445262916,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Lau",
+   "ac": 2.9267236800000105,
+   "K": 0.022809172038946807,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "1999XT17",
+   "ac": 2.9076362000000238,
+   "K": 0.32584531484209717,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "1999CG1",
+   "ac": 2.891211680000019,
+   "K": 0.127631093553506,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Terentia",
+   "ac": 2.9286248000000135,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "1993FY12",
+   "ac": 2.8449626000000037,
+   "K": 0.03258453148420972,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Kutaissi",
+   "ac": 2.851858400000006,
+   "K": 0.03258453148420972,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Yakovlev",
+   "ac": 2.87539188000001,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Terpsichore",
+   "ac": 2.8801841200000147,
+   "K": 0.13033812593683888,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Florentina",
+   "ac": 2.8672714400000054,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "1999NR38",
+   "ac": 2.871027160000009,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  }
+ ],
+ "seconds": 4.9
+}

@@ -1,0 +1,95 @@
+STAGE A: 308 census families
+   X  recovered 0.29   shifted 0.25
+   XV recovered 0.38   shifted 0.34
+   XS recovered 0.37   shifted 0.36
+
+INJECTIONS (840; excess efficiency = det - baseline), belt average over samples:
+   N= 60 2 Gyr: X +0.07  XV +0.10  XS +0.02
+   N= 60 4 Gyr: X +0.07  XV +0.07  XS +0.04
+   N=120 2 Gyr: X +0.13  XV +0.14  XS +0.02
+   N=120 4 Gyr: X +0.09  XV +0.09  XS +0.01
+   usefulness rule (4 Gyr, N=60): joint +0.07 vs best single +0.07 -> NOT useful
+   per sample, 4 Gyr N=60 / N=120 joint excess:
+      B_bright_inner_all     N=60: +0.00  N=120: +0.00
+      B_bright_middle_hi     N=60: +0.07  N=120: +0.13
+      B_bright_middle_lo     N=60: +0.00  N=120: +0.07
+      B_bright_outer_hi      N=60: +0.13  N=120: +0.07
+      B_bright_outer_lo      N=60: +0.13  N=120: +0.13
+      B_bright_pristine_hi   N=60: +0.00  N=120: +0.00
+      B_bright_pristine_lo   N=60: +0.00  N=120: +0.20
+      B_dark_inner_all       N=60: +0.07  N=120: +0.33
+      B_dark_middle_hi       N=60: +0.07  N=120: -0.07
+      B_dark_middle_lo       N=60: +0.07  N=120: +0.07
+      B_dark_outer_hi        N=60: +0.13  N=120: +0.07
+      B_dark_outer_lo        N=60: +0.00  N=120: +0.00
+      B_dark_pristine_hi     N=60: +0.00  N=120: +0.00
+      B_dark_pristine_lo     N=60: +0.27  N=120: +0.20
+
+STAGE B joint peaks with global p < 0.05:
+              sample    ac    K     X    p                           label  edge_null_step  age_gyr
+  B_bright_inner_all 2.227 0.34 18.46 0.00           halo:Baptistina;Flora            True     0.95
+  B_bright_inner_all 2.383 0.26 18.46 0.00                halo:Nysa-Polana           False     0.83
+  B_bright_inner_all 2.171 0.45 18.46 0.00                 halo:Baptistina            True     1.19
+  B_bright_inner_all 2.299 1.01 18.46 0.00                    UNATTRIBUTED           False     3.01
+  B_bright_inner_all 2.259 1.33 18.46 0.00           halo:Baptistina;Flora           False     3.82
+  B_bright_inner_all 2.443 0.59 18.46 0.00                    UNATTRIBUTED            True     1.97
+  B_bright_inner_all 2.483 0.77 18.46 0.00                   resonance:3:1           False     2.68
+  B_bright_middle_hi 2.581 0.34 18.46 0.00                    halo:Illyria           False     1.28
+  B_bright_middle_hi 2.761 3.00 18.46 0.00                   halo:Watsonia           False    12.91
+  B_bright_middle_hi 2.645 0.59 18.46 0.00  halo:Eunomia;Hansa;Juno;Gallia            True     2.31
+  B_bright_middle_hi 2.549 0.34 18.46 0.00              halo:Maria;Illyria            True     1.25
+  B_bright_middle_lo 2.813 1.01 18.46 0.00                   resonance:5:2           False     4.51
+  B_bright_middle_lo 2.529 0.26 18.46 0.00                     halo:Rafita            True     0.93
+  B_bright_middle_lo 2.725 1.33 18.46 0.00                       halo:Witt           False     5.56
+  B_bright_middle_lo 2.633 0.20 18.46 0.00                    halo:Eunomia           False     0.77
+  B_bright_middle_lo 2.781 0.26 18.46 0.00               halo:Gefion;Agnia           False     1.13
+   B_bright_outer_hi 3.153 0.59 18.46 0.00                    UNATTRIBUTED            True     3.29
+   B_bright_outer_hi 3.201 1.01 18.46 0.00                    UNATTRIBUTED            True     5.84
+   B_bright_outer_hi 3.013 0.34 18.46 0.00                        halo:Eos            True     1.74
+   B_bright_outer_hi 2.977 0.59 18.46 0.00                    UNATTRIBUTED           False     2.93
+   B_bright_outer_hi 3.109 1.74 16.26 0.00                    UNATTRIBUTED           False     9.50
+   B_bright_outer_lo 3.033 0.59 18.46 0.00                   resonance:9:4           False     3.04
+   B_bright_outer_lo 3.177 1.01 18.46 0.00                    UNATTRIBUTED            True     5.75
+   B_bright_outer_lo 3.001 0.34 18.46 0.00                        halo:Eos            True     1.73
+   B_bright_outer_lo 2.969 0.77 18.46 0.00                   resonance:7:3           False     3.83
+   B_bright_outer_lo 3.217 0.77 16.26 0.00                    UNATTRIBUTED           False     4.49
+   B_bright_outer_lo 3.085 2.28 16.26 0.00                  resonance:11:5           False    12.28
+B_bright_pristine_hi 2.877 0.26 16.26 0.00                    UNATTRIBUTED            True     1.21
+B_bright_pristine_hi 2.909 1.01 16.26 0.00                    UNATTRIBUTED            True     4.82
+B_bright_pristine_lo 2.889 0.77 18.46 0.00                    UNATTRIBUTED            True     3.62
+B_bright_pristine_lo 2.837 1.33 18.46 0.00                   resonance:5:2           False     6.02
+B_bright_pristine_lo 2.921 0.26 16.26 0.00                    UNATTRIBUTED           False     1.25
+    B_dark_inner_all 2.371 0.26 18.46 0.00        halo:Nysa-Polana;Erigone            True     0.43
+    B_dark_inner_all 2.455 1.33 18.46 0.00                  halo:Sulamitis           False     2.36
+    B_dark_inner_all 2.335 0.59 18.46 0.00                  resonance:10:3           False     0.94
+    B_dark_inner_all 2.407 1.01 17.07 0.00                halo:Nysa-Polana            True     1.72
+    B_dark_middle_hi 2.709 1.74 18.46 0.00                   resonance:8:3            True     3.77
+    B_dark_middle_hi 2.569 0.34 18.46 0.00                    UNATTRIBUTED           False     0.66
+    B_dark_middle_hi 2.649 0.59 18.46 0.00                    UNATTRIBUTED            True     1.21
+    B_dark_middle_hi 2.745 2.28 18.46 0.00                    UNATTRIBUTED            True     5.08
+    B_dark_middle_hi 2.797 3.00 18.46 0.00                    UNATTRIBUTED           False     6.92
+    B_dark_middle_hi 2.601 0.26 17.07 0.00                    UNATTRIBUTED           False     0.52
+    B_dark_middle_lo 2.657 0.59 18.46 0.00                halo:Adeona;Misa            True     1.22
+    B_dark_middle_lo 2.733 1.33 18.46 0.00      halo:Padua;Chloris;Nemesis            True     2.92
+    B_dark_middle_lo 2.605 1.01 18.46 0.00                    UNATTRIBUTED           False     2.02
+    B_dark_middle_lo 2.777 0.34 18.46 0.00                halo:Hoffmeister           False     0.77
+    B_dark_middle_lo 2.809 3.00 17.07 0.00                       halo:Dora           False     6.98
+    B_dark_middle_lo 2.557 1.33 17.07 0.00                    UNATTRIBUTED           False     2.56
+     B_dark_outer_hi 3.185 1.33 18.46 0.00              halo:Alauda;Ursula            True     3.96
+     B_dark_outer_hi 3.149 1.01 18.46 0.00 halo:Ursula;Lixiaohua;Ornamenta            True     2.95
+     B_dark_outer_hi 3.217 1.01 18.46 0.00             halo:Ursula;Luthera            True     3.08
+     B_dark_outer_hi 3.001 0.26 18.46 0.00                    UNATTRIBUTED            True     0.69
+     B_dark_outer_hi 3.097 0.20 18.46 0.00                    UNATTRIBUTED           False     0.56
+     B_dark_outer_lo 3.129 1.01 18.46 0.00       halo:Themis;Hygiea;Europa            True     2.91
+     B_dark_outer_lo 3.193 0.77 18.46 0.00                    UNATTRIBUTED           False     2.31
+     B_dark_outer_lo 3.161 1.01 18.46 0.00                  halo:Lixiaohua            True     2.97
+     B_dark_outer_lo 3.009 0.15 18.46 0.00                    UNATTRIBUTED            True     0.40
+     B_dark_outer_lo 3.225 1.74 18.46 0.00                    UNATTRIBUTED            True     5.34
+     B_dark_outer_lo 3.053 0.15 17.07 0.00                       halo:Emma           False     0.41
+     B_dark_outer_lo 3.089 3.00 15.69 0.04                  resonance:11:5           False     8.44
+  B_dark_pristine_hi 2.897 1.74 18.46 0.00                    UNATTRIBUTED            True     4.31
+  B_dark_pristine_hi 2.861 1.01 18.46 0.00                    UNATTRIBUTED           False     2.44
+  B_dark_pristine_hi 2.929 3.00 16.26 0.00                      halo:Naema           False     7.59
+  B_dark_pristine_lo 2.913 1.01 18.46 0.00                    UNATTRIBUTED            True     2.53
+  B_dark_pristine_lo 2.849 0.15 17.07 0.00                    UNATTRIBUTED           False     0.36
+   labels: {'halo': 28, 'UNATTRIBUTED': 28, 'resonance': 9}; unattributed AND surviving edge null: 14

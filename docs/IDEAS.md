@@ -70,9 +70,12 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
 - Would make the spin-step detector far more powerful than V-shapes, settle Delbo vs Polana, and
   strengthen idea 1.
 
-### 5. Joint detector: V-shape + spin step + Gaia spectrum  — TODO
+### 5. Joint detector: V-shape + spin step + Gaia spectrum  — DONE 2026-12-21: NULL (not useful; permutation-null statistics saturate on real data)
 - One likelihood per candidate family; injection-calibrated with simulated spins. May reach 4 Gyr
   families in the inner belt.
+- Script `src/joint_detector.py`. Joint excess efficiency +0.07 = the V-shape alone; stage A gives 0.29
+  recovered against 0.25 shifted. Stage-B maps saturate at the permutation ceiling. Would need
+  structured nulls for both terms; PARKED.
 
 ### 6. Whole-belt forward model (hierarchical Bayesian "ghost-family deconvolution")  — TODO
 - Mixture of families (age, size distribution, Yarkovsky/YORP) plus primordial background, through

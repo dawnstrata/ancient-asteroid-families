@@ -1,0 +1,267 @@
+{
+ "name": "A_bright_outer_lo",
+ "N": 6328,
+ "status": "done",
+ "N_spin": 2364,
+ "thr": {
+  "X": 15.687893345125257,
+  "XV": 7.843946672562629,
+  "XS": 7.843946672562629
+ },
+ "recovery": [
+  {
+   "name": "Eos",
+   "ac": 3.035166400000023,
+   "K": 0.32584531484209717,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Themis",
+   "ac": 3.139404880000036,
+   "K": 0.4887679722631458,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": false,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Hygiea",
+   "ac": 3.1537472000000424,
+   "K": 0.32584531484209717,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Lixiaohua",
+   "ac": 3.149237200000012,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Veritas",
+   "ac": 3.169885200000005,
+   "K": 0.023083681481789693,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Emma",
+   "ac": 3.051550500000006,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Patsy",
+   "ac": 3.0013065000000068,
+   "K": 0.039101437781051664,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Semele",
+   "ac": 3.1065184400000065,
+   "K": 0.018517333777588595,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Beagle",
+   "ac": 3.1565809200000072,
+   "K": 0.054765058862395966,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Telramund",
+   "ac": 2.992035280000005,
+   "K": 0.03258453148420972,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Giomus",
+   "ac": 3.1222989000000108,
+   "K": 0.04887679722631458,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "2001SV124",
+   "ac": 3.1003561000000084,
+   "K": 0.04100466391419828,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "4727P-L",
+   "ac": 3.198263760000007,
+   "K": 0.026786012709453168,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Marconia",
+   "ac": 3.062728960000004,
+   "K": 0.01180604897258307,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Chaliapin",
+   "ac": 2.994278600000005,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Dione",
+   "ac": 3.161215800000028,
+   "K": 0.16292265742104858,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "McDonalda",
+   "ac": 3.1292122400000046,
+   "K": 0.03258453148420972,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "2000AM199",
+   "ac": 3.060776280000003,
+   "K": 0.009775359445262916,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Europa",
+   "ac": 3.147446180000019,
+   "K": 0.15436826508889365,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Veniakaverin",
+   "ac": 3.135934640000007,
+   "K": 0.022809172038946807,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Croatia",
+   "ac": 3.1514385000000065,
+   "K": 0.16292265742104858,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Goodhue",
+   "ac": 3.1011555200000034,
+   "K": 0.00814613287105243,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Anfimov",
+   "ac": 3.053027320000011,
+   "K": 0.09775359445262916,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 0.5
+  }
+ ],
+ "seconds": 28.5
+}

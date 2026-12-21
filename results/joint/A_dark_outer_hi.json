@@ -1,0 +1,223 @@
+{
+ "name": "A_dark_outer_hi",
+ "N": 7729,
+ "status": "done",
+ "N_spin": 2148,
+ "thr": {
+  "X": 14.876963128908928,
+  "XV": 7.843946672562629,
+  "XS": 7.843946672562629
+ },
+ "recovery": [
+  {
+   "name": "Tirela",
+   "ac": 3.133739260000016,
+   "K": 0.4679597060478338,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Ursula",
+   "ac": 3.1488071800000226,
+   "K": 0.339922857000562,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": false,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Theobalda",
+   "ac": 3.17648270000001,
+   "K": 0.06239462747304451,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Alauda",
+   "ac": 3.172300400000032,
+   "K": 0.9359194120956676,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Luthera",
+   "ac": 3.213906000000012,
+   "K": 0.12478925494608901,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": true,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Elfriede",
+   "ac": 3.1742624000000124,
+   "K": 0.1050469451613674,
+   "X": false,
+   "X_shift": 0.5,
+   "XV": false,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Wratislavia",
+   "ac": 3.1534629000000036,
+   "K": 0.031197313736522254,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Ornamenta",
+   "ac": 3.125236100000014,
+   "K": 0.31197313736522253,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Takehiro",
+   "ac": 3.13597820000001,
+   "K": 0.12478925494608901,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": false,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Imhilde",
+   "ac": 2.9895970000000074,
+   "K": 0.09359194120956675,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Interamnia",
+   "ac": 3.0457075200000046,
+   "K": 0.09359194120956675,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Tugela",
+   "ac": 3.2094977000000084,
+   "K": 0.0499157019784356,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Armenia",
+   "ac": 3.109198760000009,
+   "K": 0.09359194120956675,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": false,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Juliana",
+   "ac": 2.9982848800000115,
+   "K": 0.24957850989217803,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Aegle",
+   "ac": 3.0523655600000055,
+   "K": 0.24957850989217803,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Joensuu",
+   "ac": 3.0955110000000037,
+   "K": 0.09359194120956675,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": false,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Jean-Jacques",
+   "ac": 3.129201480000002,
+   "K": 0.0249578509892178,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Iclea",
+   "ac": 3.196444960000003,
+   "K": 0.0249578509892178,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "1986QN1",
+   "ac": 2.988985560000009,
+   "K": 0.12478925494608901,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  }
+ ],
+ "seconds": 32.2
+}

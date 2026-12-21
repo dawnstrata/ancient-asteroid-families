@@ -559,3 +559,21 @@
   - The spin-step *location* is not unique once edge sorting is modelled. With major edges only it
     is borderline (p ≈ 0.05).
   - **Stated as "supported, with caveats", not "confirmed".**
+
+## 2026-12-21 — idea 5: joint V-shape + spin-step detector (`src/joint_detector.py`, pre-registered) — NULL
+- Fisher combination of local permutation p-values (100 size permutations for the V term, 100 spin-sign
+  permutations for the spin term). Same samples as run_scan. Injected families carry simulated spins
+  (inward 66% retrograde, outward 34%, at the sample's spin fraction).
+- Pre-registered usefulness rule (4 Gyr, N = 60, belt average): joint excess efficiency +0.07 against
+  the best single term +0.07 (V-shape alone). **NOT useful.** Other cells: N = 120, 4 Gyr: X +0.09,
+  XV +0.09, XS +0.01. The spin term alone is ~0 because spin fractions are ~30% and the injected
+  contrast is only 0.66/0.34.
+- Stage A: the joint statistic recovers 0.29 of 308 census families against 0.25 at shifted
+  positions (V alone 0.38/0.34; spin alone 0.37/0.36). No discrimination.
+- Stage B: 65 "significant" joint peaks, but the statistic is **saturated**. Most cells reach the
+  ceiling X = 18.46 (= 2 × 2 ln 101), because real belt structure beats every permutation. The same
+  lesson as the C1 size-permutation threshold. **The peaks are not interpreted** (logged in
+  `results/joint_candidates.csv` for the record only).
+- Lesson: combining two permutation-null statistics does not escape the structured-background
+  problem. A useful joint detector would need structured nulls (contrast criterion or an edge-sorting
+  spin null) for both terms, and many more spins per body. Not pursued further now.

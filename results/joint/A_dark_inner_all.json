@@ -1,0 +1,311 @@
+{
+ "name": "A_dark_inner_all",
+ "N": 1835,
+ "status": "done",
+ "N_spin": 619,
+ "thr": {
+  "X": 14.876963128908928,
+  "XV": 7.843946672562629,
+  "XS": 7.843946672562629
+ },
+ "recovery": [
+  {
+   "name": "Nysa-Polana",
+   "ac": 2.3893735800000293,
+   "K": 0.18419699114899435,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Vesta",
+   "ac": 2.3485462000000363,
+   "K": 0.6239462747304451,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Flora",
+   "ac": 2.274184080000029,
+   "K": 0.8111301571495787,
+   "X": false,
+   "X_shift": 0.5,
+   "XV": false,
+   "XV_shift": 0.5,
+   "XS": false,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Massalia",
+   "ac": 2.4035731200000274,
+   "K": 0.1123103294514801,
+   "X": false,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": false,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Baptistina",
+   "ac": 2.2701216800000283,
+   "K": 0.2280334846385883,
+   "X": false,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Erigone",
+   "ac": 2.3690730000000206,
+   "K": 0.09366901055193201,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Lucienne",
+   "ac": 2.4531401200000196,
+   "K": 0.0706084861401936,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Hertha",
+   "ac": 2.4425707600000055,
+   "K": 0.06239462747304451,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Sulamitis",
+   "ac": 2.443376920000028,
+   "K": 0.16635722868265765,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Clarissa",
+   "ac": 2.40491936000001,
+   "K": 0.029251865726522563,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Chaldaea",
+   "ac": 2.3809984000000046,
+   "K": 0.018718388241913353,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Asia",
+   "ac": 2.4105170000000165,
+   "K": 0.10607086670417566,
+   "X": false,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": false,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Chimaera",
+   "ac": 2.4350598400000187,
+   "K": 0.17470495692452465,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Euterpe",
+   "ac": 2.368063360000014,
+   "K": 0.1871838824191335,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Svea",
+   "ac": 2.446123100000014,
+   "K": 0.1871838824191335,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Tercidina",
+   "ac": 2.3225265200000194,
+   "K": 0.15598656868261127,
+   "X": false,
+   "X_shift": 0.5,
+   "XV": false,
+   "XV_shift": 1.0,
+   "XS": false,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Velleda",
+   "ac": 2.3871363400000156,
+   "K": 0.1871838824191335,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "VandenBos",
+   "ac": 2.2402314400000045,
+   "K": 0.025608894080335214,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Robeson",
+   "ac": 2.3411409600000033,
+   "K": 0.007709635419970878,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Harmonia",
+   "ac": 2.2682257800000096,
+   "K": 0.025675561234750812,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Katsurahama",
+   "ac": 2.274040460000005,
+   "K": 0.06239462747304451,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "vanderLaan",
+   "ac": 2.4407915000000115,
+   "K": 0.0642431512551181,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Principia",
+   "ac": 2.4335578000000075,
+   "K": 0.03939391737159618,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Paloque",
+   "ac": 2.3350440000000052,
+   "K": 0.06239462747304451,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Hawke",
+   "ac": 2.2437117000000173,
+   "K": 0.1871838824191335,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Tantawi",
+   "ac": 2.459793240000002,
+   "K": 0.006667339158153421,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Hebe",
+   "ac": 2.4240984200000057,
+   "K": 0.05072416116515415,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  }
+ ],
+ "seconds": 103.6
+}

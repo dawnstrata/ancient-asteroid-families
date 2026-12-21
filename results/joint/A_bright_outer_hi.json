@@ -1,0 +1,223 @@
+{
+ "name": "A_bright_outer_hi",
+ "N": 1986,
+ "status": "done",
+ "N_spin": 634,
+ "thr": {
+  "X": 15.687893345125257,
+  "XV": 7.843946672562629,
+  "XS": 7.843946672562629
+ },
+ "recovery": [
+  {
+   "name": "Tirela",
+   "ac": 3.133739260000016,
+   "K": 0.2443839861315729,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Ursula",
+   "ac": 3.1488071800000226,
+   "K": 0.1775189224572651,
+   "X": true,
+   "X_shift": 0.5,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Theobalda",
+   "ac": 3.17648270000001,
+   "K": 0.03258453148420972,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Alauda",
+   "ac": 3.172300400000032,
+   "K": 0.4887679722631458,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Luthera",
+   "ac": 3.213906000000012,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Elfriede",
+   "ac": 3.1742624000000124,
+   "K": 0.05485897793699271,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Wratislavia",
+   "ac": 3.1534629000000036,
+   "K": 0.01629226574210486,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Ornamenta",
+   "ac": 3.125236100000014,
+   "K": 0.16292265742104858,
+   "X": true,
+   "X_shift": 0.0,
+   "XV": true,
+   "XV_shift": 0.5,
+   "XS": true,
+   "XS_shift": 0.5
+  },
+  {
+   "name": "Takehiro",
+   "ac": 3.13597820000001,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Imhilde",
+   "ac": 2.9895970000000074,
+   "K": 0.04887679722631458,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Interamnia",
+   "ac": 3.0457075200000046,
+   "K": 0.04887679722631458,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Tugela",
+   "ac": 3.2094977000000084,
+   "K": 0.026067625187367775,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Armenia",
+   "ac": 3.109198760000009,
+   "K": 0.04887679722631458,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Juliana",
+   "ac": 2.9982848800000115,
+   "K": 0.13033812593683888,
+   "X": false,
+   "X_shift": 1.0,
+   "XV": false,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Aegle",
+   "ac": 3.0523655600000055,
+   "K": 0.13033812593683888,
+   "X": true,
+   "X_shift": 1.0,
+   "XV": true,
+   "XV_shift": 1.0,
+   "XS": true,
+   "XS_shift": 1.0
+  },
+  {
+   "name": "Joensuu",
+   "ac": 3.0955110000000037,
+   "K": 0.04887679722631458,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Jean-Jacques",
+   "ac": 3.129201480000002,
+   "K": 0.013033812593683887,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "Iclea",
+   "ac": 3.196444960000003,
+   "K": 0.013033812593683887,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  },
+  {
+   "name": "1986QN1",
+   "ac": 2.988985560000009,
+   "K": 0.06516906296841944,
+   "X": false,
+   "X_shift": 0.0,
+   "XV": false,
+   "XV_shift": 0.0,
+   "XS": false,
+   "XS_shift": 0.0
+  }
+ ],
+ "seconds": 14.9
+}

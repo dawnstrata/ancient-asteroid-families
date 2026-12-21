@@ -184,6 +184,13 @@ docstring, all point the same way:
       better, so the acceleration probably blunts the sorting.
     - **Most likely resonance-edge sorting, with residual tension. Not a family candidate.**
 
+**Joint detector (null)** ([`src/joint_detector.py`](src/joint_detector.py))
+- Combining the V-shape and spin-step statistics, each against its own permutation null, does not
+  improve sensitivity. At 4 Gyr with 60 members it reaches +0.07 excess efficiency, the same as the
+  V-shape alone.
+- On real data, both terms beat every permutation almost everywhere, so a useful joint detector would
+  need structured nulls.
+
 **Q1: born big or born small?** ([`src/q1_primordial.py`](src/q1_primordial.py))
 
 ![Q1](results/fig_q1_primordial.png)
