@@ -533,3 +533,29 @@
   a family candidate.
 - A decisive run needs near-real drift speeds (≥ 10× longer), more particles near 3.35–3.50 and YORP
   sense reversals.
+
+## 2026-12-21 — blind spin-step scan rerun with a resonance-edge-sorting null (`src/spin_scan_edge.py`, pre-registered)
+- Each zone between resonances is fitted with a free edge-sorting model. A step must beat that model
+  (parametric bootstrap, 100 replicas). Combined spins, non-family, sin i < 0.3, dark and bright.
+- **MAJOR edges** (ν6, 3:1, 5:2, 7:3, 2:1):
+  - 36 steps with p < 0.05: 13 unattributed against 13.3 expected by chance (p = 0.57); halos 21
+    against 19.1.
+  - **No new family.**
+- **ALL edges** (adding 7:2, 10:3, 8:3, 9:4, 11:5): 8 unattributed against 9.1 expected (p = 0.69).
+  **No new family.**
+- **Delbo verdict (pre-registered rule): WEAKENED.**
+  - ALL edges: a dark step at 2.359 (dlnL 10.1, p < 0.01).
+  - MAJOR edges: the profile at 2.367 has dlnL 8.8 against a null 95% of 8.53, so p ≈ 0.05, just
+    failing. The 7:2-adjacent step at 2.275 and the 3:1-side step at 2.475 compete.
+- **Erigone check** (`src/erigone_check.py`, exploratory; this label was present in the earlier
+  attributions too and I had under-weighted it).
+  - Erigone is a young dark family with its vertex at 2.369 and K = 0.094. The dark step's label is
+    halo:Erigone.
+  - Inward-leg retrograde share: 0.77 (82/107) within 3 K_Erigone. Beyond that it is 0.69 (73/106,
+    p = 6e-5), out to 18 K_Erigone (u ≤ 1.69).
+  - A young family's halo cannot reach that far, so Erigone explains at most the inner part.
+- **Net Delbo status:**
+  - Supported by spin sense outside Erigone's reach (p = 6e-5) and by the targeted void.
+  - The spin-step *location* is not unique once edge sorting is modelled. With major edges only it
+    is borderline (p ≈ 0.05).
+  - **Stated as "supported, with caveats", not "confirmed".**

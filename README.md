@@ -110,8 +110,9 @@ docstring, all point the same way:
     Ďurech poles alone it was 23/27.
   - Step model: the spin data alone place the retrograde-to-prograde switch at **a = 2.358 au**
     (1σ 2.354–2.372; global p < 0.003). That is Delbo's 2.366 au, not the neighbouring Polana (2.42)
-    or Eulalia (2.49). Caveat: with resonance-edge sorting modelled, a step near 2.47 au competes (see
-    "Quiet regions" below).
+    or Eulalia (2.49). Caveat: with resonance-edge sorting modelled, a step near 2.47 au competes, and with major
+    resonances only the 2.36 step is borderline (p ≈ 0.05; see the blind spin-step search). Overall:
+    **supported, with caveats, not confirmed**.
   - This independently re-tests Athanasopoulos et al. (2022, 31/46 retrograde); the spin samples partly
     overlap.
 - **Targeted void** ([`src/delbo_targeted.py`](src/delbo_targeted.py)), 5–50 km: 0 bodies against 4.4
@@ -132,6 +133,15 @@ docstring, all point the same way:
   (30 against 26.6, p = 0.28). Most steps sit at known-family halos.
 - **No new ancient family is found.** Steps at mean-motion resonances are *rarer* than chance
   (7 against 15.6).
+- **Rerun with a resonance-edge null** ([`src/spin_scan_edge.py`](src/spin_scan_edge.py)): each step
+  must beat a fitted edge-sorting model in its resonance-bounded zone.
+  - Unattributed steps are still at the chance level (13 against 13.3 with major resonances; 8 against
+    9.1 with all), so **still no new family**.
+  - Delbo's step survives with all resonances as edges (p < 0.01) but is borderline with major ones
+    only (p ≈ 0.05).
+- Erigone check ([`src/erigone_check.py`](src/erigone_check.py)): the young dark Erigone family has its
+  vertex at 2.369 au. But the inward-leg dark bodies are still 69% retrograde (p = 6 × 10⁻⁵) at up to
+  18× Erigone's V-width, beyond the reach of a young family's halo.
 - Nysa-Polana check ([`src/np_spin_vertex.py`](src/np_spin_vertex.py)): with the larger sample, the
   complex's bright (Nysa) members flip at 2.398 au (68% bootstrap 2.398–2.414) and its dark members at
   ~2.43 au (weak, 108 spins). Neither matches the dark non-family flip at 2.358, so the Delbo step is

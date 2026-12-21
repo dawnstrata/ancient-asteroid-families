@@ -1,0 +1,7 @@
+Erigone envelope: a_c 2.369, K = 0.094 au km (pV 0.06); Delbo K = 1.69
+   inward leg u in (0.00, 0.28] = (   0-   3) x K_Erigone: retro 0.77 (82/107)  binomial p(>0.5) 1.45e-08
+   inward leg u in (0.28, 0.60] = (   3-   6) x K_Erigone: retro 0.66 (54/82)  binomial p(>0.5) 0.00272
+   inward leg u in (0.60, 1.00] = (   6-  11) x K_Erigone: retro 0.77 (10/13)  binomial p(>0.5) 0.0461
+   inward leg u in (1.00, 1.69] = (  11-  18) x K_Erigone: retro 0.82 (9/11)  binomial p(>0.5) 0.0327
+   inward leg u in (1.69, 3.00] = (  18-  32) x K_Erigone: retro n/a  binomial p(>0.5) nan
+   ALL of the leg beyond 3 x K_Erigone (u in (0.28, 1.69]): retro 0.69 (73/106), p = 6.41e-05

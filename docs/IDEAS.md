@@ -53,7 +53,10 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   (≥ 10× longer, more particles, YORP reversals) — PARKED.
 - **Edge sorting for the main-belt spin scan:** rerun the blind spin-step attribution with an
   edge-sorting null per resonance-bounded zone. The Delbo location competes with 2.474 after edge
-  modelling. — TODO
+  modelling.
+  — DONE 2026-12-21 (`src/spin_scan_edge.py`): still no new family (unattributed at chance in both
+  edge sets). Delbo WEAKENED: p < 0.01 with all edges, p ≈ 0.05 with major edges. Erigone's halo
+  cannot explain the retrograde excess beyond 3 K_Erigone (0.69, p = 6e-5).
 
 ## Big swings
 

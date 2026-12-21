@@ -1,0 +1,100 @@
+
+===== edge set MAJOR: [2.1, 2.502, 2.824, 2.957, 3.278]
+   2.100-2.502 dark   N= 607: 2 steps p<0.05 (null 95% 8.53); dlnL at 2.366 = 8.83
+   2.100-2.502 bright N=1861: 11 steps p<0.05 (null 95% 6.48); dlnL at 2.366 = 20.66
+   2.502-2.824 dark   N=1632: 2 steps p<0.05 (null 95% 6.96)
+   2.502-2.824 bright N=3275: 7 steps p<0.05 (null 95% 5.61)
+   2.824-2.957 dark   N= 249: 1 steps p<0.05 (null 95% 7.62)
+   2.824-2.957 bright N= 491: 2 steps p<0.05 (null 95% 5.50)
+   2.957-3.278 dark   N=2624: 6 steps p<0.05 (null 95% 6.49)
+   2.957-3.278 bright N=1261: 5 steps p<0.05 (null 95% 7.22)
+       zone    cls    N    ac  dlnL    p                      label
+2.100-2.502   dark  607 2.275 10.77 0.00              resonance:7:2
+2.100-2.502   dark  607 2.475 10.73 0.00             halo:Sulamitis
+2.100-2.502 bright 1861 2.391 30.49 0.00           halo:Nysa-Polana
+2.100-2.502 bright 1861 2.207 30.01 0.00      halo:Baptistina;Flora
+2.100-2.502 bright 1861 2.455 28.08 0.00               UNATTRIBUTED
+2.100-2.502 bright 1861 2.355 26.58 0.00                 halo:Vesta
+2.100-2.502 bright 1861 2.175 25.02 0.00      halo:Baptistina;Flora
+2.100-2.502 bright 1861 2.315 23.02 0.00                 halo:Vesta
+2.100-2.502 bright 1861 2.423 22.42 0.00  halo:Nysa-Polana;Massalia
+2.100-2.502 bright 1861 2.487 17.07 0.00              resonance:3:1
+2.100-2.502 bright 1861 2.143 16.91 0.00               UNATTRIBUTED
+2.100-2.502 bright 1861 2.283 14.31 0.00               UNATTRIBUTED
+2.100-2.502 bright 1861 2.251  8.57 0.02      halo:Baptistina;Flora
+2.502-2.824   dark 1632 2.661 10.26 0.00           halo:Adeona;Misa
+2.502-2.824   dark 1632 2.621  7.82 0.02               UNATTRIBUTED
+2.502-2.824 bright 3275 2.541 37.06 0.00  halo:Rafita;Maria;Illyria
+2.502-2.824 bright 3275 2.793 25.77 0.00 halo:Gefion;Agnia;Watsonia
+2.502-2.824 bright 3275 2.637 25.15 0.00          halo:Eunomia;Juno
+2.502-2.824 bright 3275 2.681 22.19 0.00               UNATTRIBUTED
+2.502-2.824 bright 3275 2.749 21.76 0.00           halo:Merxia;Witt
+2.502-2.824 bright 3275 2.589 20.46 0.00        halo:Rafita;Illyria
+2.502-2.824 bright 3275 2.713 10.39 0.00                  halo:Witt
+2.824-2.957   dark  249 2.899  8.89 0.03               UNATTRIBUTED
+2.824-2.957 bright  491 2.891 14.24 0.00               UNATTRIBUTED
+2.824-2.957 bright  491 2.923  6.42 0.02               UNATTRIBUTED
+2.957-3.278   dark 2624 3.120 45.27 0.00         halo:Hygiea;Tirela
+2.957-3.278   dark 2624 3.164 44.58 0.00                halo:Ursula
+2.957-3.278   dark 2624 3.216 34.08 0.00        halo:Ursula;Luthera
+2.957-3.278   dark 2624 3.248 27.64 0.00                halo:Ursula
+2.957-3.278   dark 2624 3.060 25.93 0.00                 halo:Aegle
+2.957-3.278   dark 2624 3.000 17.67 0.00               UNATTRIBUTED
+2.957-3.278 bright 1261 3.204 19.97 0.00               UNATTRIBUTED
+2.957-3.278 bright 1261 3.124 16.63 0.00               UNATTRIBUTED
+2.957-3.278 bright 1261 3.024 14.46 0.00                   halo:Eos
+2.957-3.278 bright 1261 3.168  8.50 0.02               UNATTRIBUTED
+2.957-3.278 bright 1261 3.240  7.99 0.02               UNATTRIBUTED
+   UNATTRIBUTED  observed  13  expected by chance  13.3  P(>=obs) 0.57
+   halo          observed  21  expected by chance  19.1  P(>=obs) 0.366
+   Delbo (dark peak within 0.02 au of 2.366, p<0.05): NO
+
+===== edge set ALL: [2.1, 2.256, 2.332, 2.502, 2.705, 2.824, 2.957, 3.03, 3.075, 3.278]
+   2.100-2.256 dark   N=  26: too few
+   2.100-2.256 bright N= 469: 2 steps p<0.05 (null 95% 5.51)
+   2.256-2.332 dark   N= 116: 0 steps p<0.05 (null 95% 4.07)
+   2.256-2.332 bright N= 408: 0 steps p<0.05 (null 95% 4.14)
+   2.332-2.502 dark   N= 465: 3 steps p<0.05 (null 95% 6.84); dlnL at 2.366 = 8.98
+   2.332-2.502 bright N= 984: 3 steps p<0.05 (null 95% 6.18); dlnL at 2.366 = 6.53
+   2.502-2.705 dark   N= 990: 2 steps p<0.05 (null 95% 7.59)
+   2.502-2.705 bright N=2428: 3 steps p<0.05 (null 95% 5.65)
+   2.705-2.824 dark   N= 642: 1 steps p<0.05 (null 95% 7.46)
+   2.705-2.824 bright N= 847: 0 steps p<0.05 (null 95% 7.56)
+   2.824-2.957 dark   N= 249: 1 steps p<0.05 (null 95% 6.77)
+   2.824-2.957 bright N= 491: 1 steps p<0.05 (null 95% 6.83)
+   2.957-3.030 dark   N= 274: 1 steps p<0.05 (null 95% 6.03)
+   2.957-3.030 bright N= 438: 1 steps p<0.05 (null 95% 5.19)
+   3.030-3.075 dark   N= 337: 0 steps p<0.05 (null 95% 5.84)
+   3.030-3.075 bright N= 270: 0 steps p<0.05 (null 95% 4.42)
+   3.075-3.278 dark   N=2013: 4 steps p<0.05 (null 95% 6.66)
+   3.075-3.278 bright N= 553: 2 steps p<0.05 (null 95% 7.98)
+       zone    cls    N    ac  dlnL    p                      label
+2.100-2.256 bright  469 2.179 16.90 0.00      halo:Baptistina;Flora
+2.100-2.256 bright  469 2.211  6.82 0.03      halo:Baptistina;Flora
+2.332-2.502   dark  465 2.359 10.07 0.00               halo:Erigone
+2.332-2.502   dark  465 2.475  9.72 0.00             halo:Sulamitis
+2.332-2.502   dark  465 2.403  9.40 0.00           halo:Nysa-Polana
+2.332-2.502 bright  984 2.355 10.20 0.00                 halo:Vesta
+2.332-2.502 bright  984 2.455 10.04 0.00               UNATTRIBUTED
+2.332-2.502 bright  984 2.411  9.94 0.00  halo:Nysa-Polana;Massalia
+2.502-2.705   dark  990 2.637  9.75 0.00               UNATTRIBUTED
+2.502-2.705   dark  990 2.669  8.01 0.03           halo:Adeona;Misa
+2.502-2.705 bright 2428 2.541 11.48 0.00  halo:Rafita;Maria;Illyria
+2.502-2.705 bright 2428 2.613 11.44 0.00               UNATTRIBUTED
+2.502-2.705 bright 2428 2.657  6.91 0.01                  halo:Juno
+2.705-2.824   dark  642 2.728  8.93 0.02 halo:Padua;Chloris;Nemesis
+2.824-2.957   dark  249 2.899  8.89 0.02               UNATTRIBUTED
+2.824-2.957 bright  491 2.891 14.24 0.00               UNATTRIBUTED
+2.957-3.030   dark  274 3.008  6.80 0.03               UNATTRIBUTED
+2.957-3.030 bright  438 3.004 11.20 0.01                   halo:Eos
+3.075-3.278   dark 2013 3.118 35.58 0.00         halo:Hygiea;Tirela
+3.075-3.278   dark 2013 3.166 30.44 0.00                halo:Ursula
+3.075-3.278   dark 2013 3.218 23.97 0.00        halo:Ursula;Luthera
+3.075-3.278   dark 2013 3.250 13.61 0.00                halo:Ursula
+3.075-3.278 bright  553 3.182 11.53 0.00               UNATTRIBUTED
+3.075-3.278 bright  553 3.146  8.74 0.02               UNATTRIBUTED
+   UNATTRIBUTED  observed   8  expected by chance   9.1  P(>=obs) 0.693
+   halo          observed  16  expected by chance  13.7  P(>=obs) 0.3
+   Delbo (dark peak within 0.02 au of 2.366, p<0.05): YES at 2.359 (dlnL 10.07, p 0.00)
+
+DELBO VERDICT: WEAKENED ({'MAJOR': False, 'ALL': True})
