@@ -6,7 +6,7 @@ Public repo: https://github.com/dawnstrata/ancient-asteroid-families (pushed).
 M1–M4, Delbo tests 1–4, figures (`src/figures.py` → `results/fig_*.png`), follow-up of the 3.117 au
 feature (Themis halo), Q1 primordial-fraction limits (`src/q1_primordial.py`). See LOG.md.
 
-## Next: see docs/IDEAS.md (ideas roadmap). Ideas 1 (null) and 2 (weak clock; Delbo ≥ 1.9 Gyr) done. Idea 4 done (all spin analyses rerun with DR4; clock retracted; Delbo much stronger). Idea 3 done (Cybele spin anomaly open; edge-sorting caveat on Delbo). Cybele anomaly: N-body reproduces the step location and sense, so it is probably dynamical (residual tension; near-real-speed run PARKED). Edge-null spin rerun done (no new family; Delbo weakened but supported; Erigone halo ruled out beyond 3 K). Idea 5 done (null). Next: idea 6 (forward model), 7 (SPHEREx), or a write-up.
+## Next: see docs/IDEAS.md (ideas roadmap). Ideas 1 (null) and 2 (weak clock; Delbo ≥ 1.9 Gyr) done. Idea 4 done (all spin analyses rerun with DR4; clock retracted; Delbo much stronger). Idea 3 done (Cybele spin anomaly open; edge-sorting caveat on Delbo). Cybele anomaly: N-body reproduces the step location and sense, so it is probably dynamical (residual tension; near-real-speed run PARKED). Edge-null spin rerun done (no new family; Delbo weakened but supported; Erigone halo ruled out beyond 3 K). Ideas 5 (null) and 6 (forward-model limits; pristine < 2–3 ghosts) done. Next: idea 7 (SPHEREx), a halo-aware forward model, or a write-up.
 ## Older next-step list
 1. Spin-step attribution of the other unexplained features (inner 2.41, bright inner 2.17–2.24,
    middle 2.743 S): parent-family halos, or new?

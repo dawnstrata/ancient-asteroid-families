@@ -184,6 +184,18 @@ docstring, all point the same way:
       better, so the acceleration probably blunts the sorting.
     - **Most likely resonance-edge sorting, with residual tension. Not a family candidate.**
 
+**Forward model of ghost families** ([`src/forward_ghosts.py`](src/forward_ghosts.py))
+- Rather than detecting families one at a time, I compare the whole-map V-shape and spin-step
+  structure of each sample with simulated belts that contain k planted 2.5–4.5 Gyr families.
+  Validated on mocks: 91% coverage.
+- Real maps have more structure than ghost-free belts in 12 of 14 samples (known-family halos,
+  dynamics), so most limits are loose. Where it constrains:
+  - **pristine zone (2.82–2.96 au): fewer than 2–3 ancient families of 120 members per inclination
+    slab**, and fewer than 5–8 of 60 members;
+  - dark middle-high-i and bright outer-high-i: fewer than 8 of 120 members.
+- These are the first 4 Gyr limits in the albedo-split samples, where counting candidates had given
+  none.
+
 **Joint detector (null)** ([`src/joint_detector.py`](src/joint_detector.py))
 - Combining the V-shape and spin-step statistics, each against its own permutation null, does not
   improve sensitivity. At 4 Gyr with 60 members it reaches +0.07 excess efficiency, the same as the

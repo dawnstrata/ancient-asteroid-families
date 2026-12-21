@@ -577,3 +577,25 @@
 - Lesson: combining two permutation-null statistics does not escape the structured-background
   problem. A useful joint detector would need structured nulls (contrast criterion or an edge-sorting
   spin null) for both terms, and many more spins per body. Not pursued further now.
+
+## 2026-12-21 — idea 6: map-level forward model of ghost families (`src/forward_ghosts.py`, pre-registered)
+- Simplified from the planned hierarchical deconvolution. Whole-map statistic T = standardised (mean
+  max-V z) + (mean positive spin-step dlnL) for the real stage-B samples, compared with simulated
+  ghost-free belts plus k planted 2.5–4.5 Gyr families.
+  - Ghost-free belts: sizes permuted; spins drawn from the fitted edge-sorting model.
+  - Planted families carry sizes and spins.
+  - 40 simulations per (k, n); k ∈ {0, 1, 2, 3, 5, 8}, n ∈ {60, 120}.
+- **Validation passed:** 3-ghost mocks give UL ≥ 3 in 91% (needed 80%); ghost-free mocks give
+  UL ≤ 2 in 66% (needed 50%).
+- **Real data have more structure than the ghost-free model in 12 of 14 samples** (p_excess < 0.05).
+  This comes from known-family halos and unmodelled dynamics (or ghosts), and it loosens the limits.
+- **90% upper limits on 2.5–4.5 Gyr ghost families** (members with D ≥ Dmin):
+  - pristine zone: dark lo < 3 (n = 120) and < 8 (n = 60); dark hi < 2 and < 5; bright hi < 2 and < 5;
+    bright lo < 8 (n = 120).
+  - dark middle hi < 8 (n = 120); bright outer hi < 8 (n = 120).
+  - Inner belt (dark and bright), middle lo, and outer lo and dark outer hi: unconstrained (> 8).
+- The earlier candidate-counting limits (`limits_B.csv`) gave no 4 Gyr limit in any of these
+  albedo-split samples. **The forward model adds the first constraints there (6 of 14 samples).**
+- Q2 reading: the dynamically quiet pristine zone (2.82–2.96) can hide at most ~2–3 large (120-member)
+  ancient families per slab. Elsewhere, known-family halos and resonance structure dominate the maps,
+  and the current data cannot count ghost families.

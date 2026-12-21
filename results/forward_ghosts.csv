@@ -1,0 +1,15 @@
+sample,N,N_spin,T_real,p_excess,UL_n60,UL_n120,dT_per_ghost120,mock3_UL_ge3,mock0_UL_le2
+bright_inner_all,4190,1473,13.12,0.0,inf,inf,0.42,1.0,0.3
+bright_middle_hi,3405,1282,7.78,0.0,inf,inf,1.46,0.9,0.5
+bright_middle_lo,4042,1540,6.79,0.0,inf,inf,0.06,0.7,0.5
+bright_outer_hi,1325,436,5.12,0.0,inf,8.0,1.09,0.8,0.8
+bright_outer_lo,2188,833,11.38,0.0,inf,inf,1.58,0.9,0.7
+bright_pristine_hi,269,109,1.64,0.1,5.0,2.0,3.28,1.0,1.0
+bright_pristine_lo,893,374,4.92,0.025,inf,8.0,1.09,0.9,0.8
+dark_inner_all,1228,448,4.98,0.0,inf,inf,1.4,0.8,0.6
+dark_middle_hi,1261,441,6.49,0.0,inf,8.0,1.9,0.9,0.9
+dark_middle_lo,2307,877,7.53,0.0,inf,inf,1.17,0.9,0.4
+dark_outer_hi,4662,1371,16.94,0.0,inf,inf,0.26,1.0,0.6
+dark_outer_lo,4828,1402,20.04,0.0,inf,inf,0.7,1.0,0.3
+dark_pristine_hi,280,98,2.5,0.05,5.0,2.0,2.99,0.9,0.9
+dark_pristine_lo,347,136,3.2,0.0,8.0,3.0,3.42,1.0,0.9

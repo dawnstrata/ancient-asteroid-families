@@ -77,10 +77,14 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   recovered against 0.25 shifted. Stage-B maps saturate at the permutation ceiling. Would need
   structured nulls for both terms; PARKED.
 
-### 6. Whole-belt forward model (hierarchical Bayesian "ghost-family deconvolution")  — TODO
+### 6. Whole-belt forward model (hierarchical Bayesian "ghost-family deconvolution")  — DONE 2026-12-21 (simplified map-level version): first limits in 6 of 14 albedo samples; pristine zone < 2–3 ghosts of 120
 - Mixture of families (age, size distribution, Yarkovsky/YORP) plus primordial background, through
   the measured selection function → posteriors on the number of ancient families and the primordial
   fraction (real answers to Q1/Q2, not limits). The efficiency maps and selection function exist.
+
+- Script `src/forward_ghosts.py`. Validated (91% coverage, 66% sensitivity). Real maps exceed the ghost-free
+  model in 12 of 14 samples (halos and dynamics), so most samples stay unconstrained. A full version would model
+  the known-family halos explicitly (that would be the next step).
 
 ### 7. Hydrated vs anhydrous ghost families with SPHEREx 3-µm spectra  — TODO
 - Splits dark families by hydration; links to meteorite groups and to Bennu/Ryugu source families
