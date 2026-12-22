@@ -130,12 +130,13 @@ def run(target):
     day = horizons(target, *SPAN, "1 d")
     days = [d for d in day if 80 <= d["elong"] <= 100]
     print(target, f"{len(days)} days near quadrature (V {np.nanmedian([d['V'] for d in days]):.1f})", flush=True)
-    ex = []
-    for d in days:
+    def q(d):
         mjd = d["jd"] - 2400000.5
         Q = (f"SELECT obs_id, energy_bandpassname, t_min FROM spherex.obscore WHERE t_min BETWEEN {mjd - 0.5} AND {mjd + 0.5} "
              f"AND CONTAINS(POINT('ICRS',{d['ra']},{d['dec']}),poly)=1")
-        ex += list(csv.DictReader(io.StringIO(get(TAP, params=dict(QUERY=Q, FORMAT="csv"), timeout=900).text)))
+        return list(csv.DictReader(io.StringIO(get(TAP, params=dict(QUERY=Q, FORMAT="csv"), timeout=900).text)))
+    with ThreadPoolExecutor(6) as pool:            # per-day TAP queries in parallel (was the bottleneck: ~11 s each)
+        ex = [r for rows in pool.map(q, days) for r in rows]
     print(target, len(ex), "candidate exposures", flush=True)
     if not ex:
         open(fo, "w").write("none\n"); return
@@ -199,7 +200,23 @@ def plot(targets, out=ROOT / "docs" / "spherex_asteroids.png"):
     fig.tight_layout(); fig.savefig(out, dpi=130)
 
 
+def _batch_one(t):
+    try:
+        run(t); return t, "ok"
+    except Exception as e:
+        return t, "FAILED " + repr(e)[:150]
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "batch":          # batch TARGETFILE NPROC : resumable (a target is done when its CSV exists)
+        from multiprocessing import Pool
+        ts = [l.split()[0] for l in open(sys.argv[2]) if l.strip() and not l.startswith("#")]
+        ts = [t for t in ts if not (OUT / f"{t}.csv").exists()]
+        print(len(ts), "targets to do", flush=True)
+        with Pool(int(sys.argv[3])) as pool:
+            for t, st in pool.imap_unordered(_batch_one, ts):
+                print(time.strftime("%F %T"), t, st, flush=True)
+        print("ALL DONE", flush=True); sys.exit()
     if sys.argv[1] == "plot":
         plot(sys.argv[2:]); sys.exit()
     if sys.argv[1] == "summary":

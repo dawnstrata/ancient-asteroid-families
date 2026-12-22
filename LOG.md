@@ -624,3 +624,15 @@
   - It is **not feasible at V ≈ 18**, the ghost-family member regime, without star subtraction
     (static-sky templates from other SPHEREx visits) plus a thermal (NEATM) correction and stacking
     of members. That is a project in itself, as IDEAS.md anticipated. PARKED.
+
+## 2026-12-22 — idea 7b pre-registered: SPHEREx 3-µm hydration of 431 dark D ≥ 50 km asteroids (`src/spherex_bigbodies.py`)
+- Tests fixed before any big-body photometry:
+  - **V (validation):** SPHEREx 3-µm depth vs the Gaia DR4 0.7-µm band (must pass before anything is
+    interpreted).
+  - **S1:** hydrated fraction by zone.
+  - **S2:** Delbo-leg bodies.
+  - **S3 (exploratory):** prograde vs retrograde for D ≥ 100 km.
+- The 0.7-µm metric checks out: Ch types 51, 13, 19 give 0.031–0.035; Ceres, Pallas, Hygiea and Themis
+  give ≈ 0.
+- Photometry batch launched 2026-12-22 23:12: 3 workers, resumable (a CSV per body is the ledger),
+  `logs/spherex_big.log`. The pilot CSVs were renamed *_pilot.csv so every body runs through the same code.
