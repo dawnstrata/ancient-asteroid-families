@@ -86,9 +86,12 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   model in 12 of 14 samples (halos and dynamics), so most samples stay unconstrained. A full version would model
   the known-family halos explicitly (that would be the next step).
 
-### 7. Hydrated vs anhydrous ghost families with SPHEREx 3-µm spectra  — TODO
+### 7. Hydrated vs anhydrous ghost families with SPHEREx 3-µm spectra  — PILOT DONE 2026-12-22, PARKED: works for V ≲ 13 (Nemausa's 3-µm band clear), fails at V ≈ 18 (star confusion)
 - Splits dark families by hydration; links to meteorite groups and to Bennu/Ryugu source families
   (Delbo vs Polana/Eulalia). Asteroid extraction from SPHEREx is a project in itself.
+- Pilot `src/spherex_asteroid.py`: systematic −0.25 px pointing offset found and corrected. Family members (V ~ 18) need
+  star subtraction with static-sky templates, a thermal correction and member stacking. The large-body version
+  (D ≳ 50 km dark bodies, V ≲ 14) is possible now and would test the prograde-planetesimal hint for hydration.
 
 ## Smaller follow-ups noted along the way
 - Spin-step attribution of the remaining unexplained V-features (inner 2.41, bright inner 2.17–2.24,

@@ -599,3 +599,28 @@
 - Q2 reading: the dynamically quiet pristine zone (2.82–2.96) can hide at most ~2–3 large (120-member)
   ancient families per slab. Elsewhere, known-family halos and resonance structure dominate the maps,
   and the current data cannot count ghost families.
+
+## 2026-12-22 — idea 7 pilot: SPHEREx DR1 spectrophotometry of asteroids (`src/spherex_asteroid.py`)
+- Method: Horizons ephemeris → SPHEREx DR1 exposures near quadrature (IRSA TAP) → streamed cutouts →
+  ePSF forced photometry along the track (photometry core adapted from the author's
+  cold_neighbours_tdwarfs `spherex_sed.py`). No cutouts stored; outputs are CSVs in `results/spherex/`.
+- **Pointing systematic:** predicted positions are offset by (dx, dy) ≈ (−0.05, −0.25) px
+  (≈ 1.5″), consistently across 51, 24, 10 and 142. The PSF is badly undersampled (σ ≈ 0.45 px),
+  so fixed-position photometry was 29% low with 30% scatter. A free centroid cuts the scatter to 9%.
+  The final code searches ±0.4 px around the systematic offset; the ±1.2 px version locked onto
+  neighbours for faint targets. Kept for comparison: `51_fixedpos.csv`, `2322_wideoffset.csv`.
+- **Results** (one DR1 year; 0.75–5 µm):
+  - **(51) Nemausa** (Ch, V 12.5): clear 3-µm band, R ≈ 0.55–0.75 at 2.8–3.0 µm against 1.3 continuum.
+  - (24) Themis and (10) Hygiea: shallow or flat in the 2.85–3.05 µm window (depth ≈ 0.07–0.12);
+    the window is sparsely sampled (5–7 points) and the thermal tail starts near 3.3 µm.
+  - (142) Polana (V 14.8): clean photometry (flux matches V, χ²ᵣ ≈ 2), but only 40 of 163 exposures
+    usable and none in the band.
+  - (25) Phocaea (S, negative control): 57 of 364 usable; scattered; inconclusive.
+  - **(2322), a 15 km Delbo-leg body (V 17.9): fails.** Field stars confuse the 6″ pixels (negative
+    fluxes, χ²ᵣ ≈ 340).
+- **Verdict:**
+  - Single-object 3-µm work is feasible for bright dark asteroids (V ≲ 13; Nemausa works).
+  - It is marginal at V ≈ 15 (sparse band coverage, low usable fraction).
+  - It is **not feasible at V ≈ 18**, the ghost-family member regime, without star subtraction
+    (static-sky templates from other SPHEREx visits) plus a thermal (NEATM) correction and stacking
+    of members. That is a project in itself, as IDEAS.md anticipated. PARKED.

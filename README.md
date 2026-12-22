@@ -184,6 +184,12 @@ docstring, all point the same way:
       better, so the acceleration probably blunts the sorting.
     - **Most likely resonance-edge sorting, with residual tension. Not a family candidate.**
 
+**SPHEREx 3-µm pilot** ([`src/spherex_asteroid.py`](src/spherex_asteroid.py), [`docs/spherex_asteroids.png`](docs/spherex_asteroids.png))
+- Forced photometry along asteroid tracks in public SPHEREx DR1 images.
+- It recovers a clear 3-µm hydration band in (51) Nemausa.
+- It fails at V ≈ 18, the brightness of ghost-family members: there the 6″ pixels are confused by
+  field stars. Parked until star subtraction is added.
+
 **Forward model of ghost families** ([`src/forward_ghosts.py`](src/forward_ghosts.py))
 - Rather than detecting families one at a time, I compare the whole-map V-shape and spin-step
   structure of each sample with simulated belts that contain k planted 2.5–4.5 Gyr families.
