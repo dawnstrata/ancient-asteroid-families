@@ -24,6 +24,20 @@ Tests:
      dark bodies; one parent predicts a common hydration state on the leg.
   S3 (exploratory; follows the post-hoc D >= 100 km prograde hint): hydrated fraction of prograde vs
      retrograde bodies with D >= 100 km and a pole (|beta| >= 15); Fisher two-sided.  No prediction.
+AMENDMENT (2026-12-23, after launch but BEFORE any photometry was analysed; requested via the coordinating
+session for the user):
+  C  (controls; must pass with V): negatives = the 40 largest S-class bodies (pV > 0.15, D >= 50 km,
+     2.1-3.3 au; (2) Pallas excluded: misclassified B type with a known strong 3-um band), measured with the
+     same code.  Positives = known hydrated Ch types (51) Nemausa, (13) Egeria, (19) Fortuna (13 is added as a
+     target; 51 and 19 are in the main sample).  PASS if the S-type hydrated fraction is <= 0.15 AND at
+     least 2 of the 3 positives are hydrated.
+  H3 (replaces S3; pre-registered hypothesis): the prograde lean of D >= 100 km bodies (38/59, found post hoc)
+     is primordial spin, not a compositional subpopulation.  Prediction: hydrated fraction does NOT differ
+     between prograde and retrograde D >= 100 km bodies (Fisher two-sided p >= 0.05).  Control: the same
+     comparison for D = 50-100 km bodies (no lean there), plus a spin-label permutation null (2000) for
+     the difference in hydrated fraction.  A difference at D >= 100 km (p < 0.05) that is absent in the
+     control would point to a compositional subpopulation behind the lean.
+  Data yield: usable images per object (ok photometry points / candidate exposures) is reported.
 Output: results/spherex_bigbodies.csv, results/spherex_bigbodies.txt
 Usage: .venv/bin/python src/spherex_bigbodies.py targets   # writes ledger/spherex_targets.txt
        caffeinate -i .venv/bin/python src/spherex_asteroid.py batch ledger/spherex_targets.txt 3
@@ -118,12 +132,45 @@ def report():
     P(f"\nS2 Delbo leg: N = {int(leg.sum())}; depth3 = {', '.join(f'{int(n)}:{d:.2f}±{e:.2f}' for n, d, e in zip(M.number[leg], M.depth3[leg], M.e_depth3[leg]))}")
     P(f"   other inner-belt dark (N = {int(inn.sum())}): hydrated {M.hyd[inn].mean():.2f}, median depth3 {M.depth3[inn].median():.3f}")
     sp = DS.load_spins(); sp = sp[np.abs(sp.beta) >= 15].set_index("number").beta
-    B = M[(M.D >= 100) & M.number.isin(sp.index)].copy(); B["pro"] = sp.loc[B.number].values > 0
-    tab = [[int((B.pro & B.hyd).sum()), int((B.pro & ~B.hyd).sum())], [int((~B.pro & B.hyd).sum()), int((~B.pro & ~B.hyd).sum())]]
-    P(f"\nS3 (exploratory) D>=100 with poles: prograde hydrated {tab[0][0]}/{sum(tab[0])}, retrograde {tab[1][0]}/{sum(tab[1])}; "
-      f"Fisher p = {stats.fisher_exact(tab)[1]:.3g}")
+    def h3(sel, label):
+        B = M[sel & M.number.isin(sp.index)].copy(); B["pro"] = sp.loc[B.number].values > 0
+        tab = [[int((B.pro & B.hyd).sum()), int((B.pro & ~B.hyd).sum())], [int((~B.pro & B.hyd).sum()), int((~B.pro & ~B.hyd).sum())]]
+        pf = stats.fisher_exact(tab)[1] if min(map(sum, tab)) > 0 else np.nan
+        diff = B.hyd[B.pro].mean() - B.hyd[~B.pro].mean()
+        null = [(lambda pr: B.hyd.values[pr].mean() - B.hyd.values[~pr].mean())(rng.permutation(B.pro.values)) for _ in range(2000)]
+        pp = float(np.mean(np.abs(null) >= abs(diff)))
+        P(f"  {label}: prograde {tab[0][0]}/{sum(tab[0])} hydrated, retrograde {tab[1][0]}/{sum(tab[1])}; "
+          f"diff {diff:+.2f}; Fisher p = {pf:.3g}; permutation p = {pp:.3g}")
+        return pf
+    P("\nH3 (pre-registered: no hydration difference by spin sense at D >= 100 km)")
+    p100 = h3(M.D >= 100, "D >= 100 km  ")
+    pctl = h3((M.D >= 50) & (M.D < 100), "D 50-100 (control)")
+    P(f"  -> {'prediction holds (no difference)' if (np.isnan(p100) or p100 >= 0.05) else 'DIFFERENCE at D >= 100 km' + (' (absent in control)' if (np.isnan(pctl) or pctl >= 0.05) else ' (also in control)')}")
+    # controls
+    neg = [l.split()[0] for l in open(ROOT / "ledger" / "spherex_controls.txt") if l.strip() and not l.startswith("#") and l.split()[0] != "13"]
+    cr = [depth(t, rng) for t in neg]; cr = [r for r in cr if r and "depth3" in r]
+    hn = [(r["depth3"] >= 0.10) and (r["depth3"] > 2 * r["e_depth3"]) for r in cr]
+    pos = {}
+    for t in ("51", "13", "19"):
+        r = depth(t, rng); pos[t] = (r["depth3"], r["e_depth3"], (r["depth3"] >= 0.10) and (r["depth3"] > 2 * r["e_depth3"])) if r and "depth3" in r else None
+    npos = sum(1 for v in pos.values() if v and v[2]); fneg = np.mean(hn) if hn else np.nan
+    C = (len(hn) > 0) and (fneg <= 0.15) and (npos >= 2)
+    P(f"\nC: S-type negatives measurable {len(hn)} of {len(neg)}; hydrated {sum(hn)} (fraction {fneg:.2f}; need <= 0.15); median depth3 "
+      f"{np.median([r['depth3'] for r in cr]) if cr else np.nan:.3f}")
+    P("   positives: " + ", ".join(f"{t}: " + (f"{v[0]:.2f}±{v[1]:.2f} {'hydrated' if v[2] else 'not'}" if v else "not measurable") for t, v in pos.items())
+      + f"  -> {'PASS' if C else 'FAIL'}")
+    # yield
+    import re
+    cand = {}
+    for lf in (ROOT / "logs").glob("spherex_*.log"):
+        for m_ in re.finditer(r"^(\d+) (\d+) candidate exposures", lf.read_text(errors="ignore"), re.M):
+            cand[m_.group(1)] = int(m_.group(2))
+    T["n_cand"] = T.number.astype(str).map(cand); T["yield"] = T.n / T.n_cand
+    P(f"\nData yield (main sample): candidate exposures per body median {T.n_cand.median():.0f}; usable points median {T.n.median():.0f} "
+      f"(yield {T['yield'].median():.2f}, 10-90%: {T['yield'].quantile(.1):.2f}-{T['yield'].quantile(.9):.2f}); points in 2.75-3.0 um median {T.n_band.median():.0f}")
+    V = V and C
     if not V:
-        P("\nValidation FAILED: S1-S3 are not interpretable as hydration measurements.")
+        P("\nValidation/controls FAILED: S1, S2 and H3 are not interpretable as hydration measurements.")
     T.to_csv(ROOT / "results" / "spherex_bigbodies.csv", index=False)
     (ROOT / "results" / "spherex_bigbodies.txt").write_text("\n".join(out) + "\n")
 

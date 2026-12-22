@@ -288,6 +288,26 @@ So C1 is necessary but not sufficient.
 **Vetting columns, recorded but not used for selection:** the number of configs passing on their own,
 the age, and the Gaia class mix in the interior lobe.
 
+## 9d. Phase 7b — SPHEREx 3-µm hydration of large dark asteroids (pre-registered 2026-12-22, amended 2026-12-23 before analysis)
+- Sample: 431 numbered bodies with pV < 0.10, D ≥ 50 km, 2.1–3.3 au (`ledger/spherex_targets.txt`).
+- Controls (`ledger/spherex_controls.txt`):
+  - negatives: the 40 largest S-class bodies, with (2) Pallas excluded;
+  - positives: the Ch types (51) Nemausa, (13) Egeria and (19) Fortuna.
+- Photometry: `src/spherex_asteroid.py` (forced ePSF fit along the Horizons track; pointing offset −0.25 px
+  corrected). Resumable batch: one CSV per body is the ledger. Run under caffeinate; nothing large stored
+  (~15 kB per body, about 7 MB in all).
+- Tests, all fixed in the `src/spherex_bigbodies.py` docstring:
+  - **V:** 3-µm depth vs the Gaia DR4 0.7-µm band.
+  - **C:** S-type false-positive rate ≤ 0.15, and ≥ 2 of 3 positives hydrated.
+  - **S1:** hydrated fraction by zone.
+  - **S2:** Delbo leg.
+  - **H3:** the D ≥ 100 km prograde lean (38/59, found post hoc) is pre-registered with the prediction
+    *no hydration difference by spin sense*. Control: D = 50–100 km bodies plus a spin-label permutation
+    null.
+  - S1, S2 and H3 are interpreted only if V and C pass. The usable-image yield per object is reported.
+- Known limits: 3–7 points in the band per body; thermal emission makes the depths lower bounds;
+  bodies fainter than V ≈ 15 are sparse or confused.
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |

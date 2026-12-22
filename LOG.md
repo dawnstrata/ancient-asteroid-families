@@ -636,3 +636,12 @@
   give ≈ 0.
 - Photometry batch launched 2026-12-22 23:12: 3 workers, resumable (a CSV per body is the ledger),
   `logs/spherex_big.log`. The pilot CSVs were renamed *_pilot.csv so every body runs through the same code.
+- 2026-12-23 amendment, made before any big-body photometry was analysed (requested via the
+  coordinating session on the user's behalf):
+  - Control test C added: 40 largest S types as negatives (Pallas excluded as a misclassified B type);
+    Nemausa, Egeria and Fortuna as positives.
+  - The exploratory S3 is replaced by pre-registered hypothesis H3: no hydration difference by spin sense
+    at D ≥ 100 km, with a D 50–100 km control and a permutation null.
+  - Usable-image yield is reported per object.
+  - Controls batch launched (PID 98905). CLAUDE.md is unchanged: phase details are in PLAN.md §9d and
+    STATUS.md.
