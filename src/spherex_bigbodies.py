@@ -163,7 +163,7 @@ def report():
     import re
     cand = {}
     for lf in (ROOT / "logs").glob("spherex_*.log"):
-        for m_ in re.finditer(r"^(\d+) (\d+) candidate exposures", lf.read_text(errors="ignore"), re.M):
+        for m_ in re.finditer(r"(?:^|\| )(\d+) (\d+) candidate exposures", lf.read_text(errors="ignore"), re.M):
             cand[m_.group(1)] = int(m_.group(2))
     T["n_cand"] = T.number.astype(str).map(cand); T["yield"] = T.n / T.n_cand
     P(f"\nData yield (main sample): candidate exposures per body median {T.n_cand.median():.0f}; usable points median {T.n.median():.0f} "

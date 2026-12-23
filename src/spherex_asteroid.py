@@ -123,6 +123,49 @@ def photometry(row, track):
                 dx=round(best[1], 2), dy=round(best[2], 2), r=track["r"][i], delta=track["delta"][i], phase=track["phase"][i], ok=1)
 
 
+def _inside(region, ra, de):
+    """Point-in-footprint test in a gnomonic projection about the point. region: 'POLYGON ICRS ra dec ...'."""
+    from matplotlib.path import Path as MPath
+    v = np.array([float(x) for x in region.replace("POLYGON", "").replace("ICRS", "").split()]).reshape(-1, 2)
+    r0, d0 = np.radians(ra), np.radians(de); r, d = np.radians(v[:, 0]), np.radians(v[:, 1])
+    c = np.sin(d0) * np.sin(d) + np.cos(d0) * np.cos(d) * np.cos(r - r0)
+    if (c <= 0).any():
+        return False
+    x = np.cos(d) * np.sin(r - r0) / c; y = (np.cos(d0) * np.sin(d) - np.sin(d0) * np.cos(d) * np.cos(r - r0)) / c
+    return bool(MPath(np.c_[x, y]).contains_point((0.0, 0.0)))
+
+
+def candidates(days, alltrack):
+    """Exposures containing the asteroid: one TAP query per block of <= 4 consecutive days (exposure centres
+    within the block's track span + 2.8 deg, i.e. the detector half-diagonal plus margin), then an exact local
+    footprint test at the asteroid position interpolated to each exposure's start time.  Replaces one query
+    per day (2026-12-23: IRSA TAP queries took 6-20 s each under load)."""
+    blocks, cur = [], []
+    for d in sorted(days, key=lambda d: d["jd"]):
+        if cur and (d["jd"] - cur[-1]["jd"] > 1.5 or d["jd"] - cur[0]["jd"] > 3.5):
+            blocks.append(cur); cur = []
+        cur.append(d)
+    if cur:
+        blocks.append(cur)
+    jd = np.array([p["jd"] for p in alltrack]); ra = np.unwrap(np.radians([p["ra"] for p in alltrack])); de = np.array([p["dec"] for p in alltrack])
+    def q(b):
+        v = np.array([[np.cos(np.radians(x["dec"])) * np.cos(np.radians(x["ra"])), np.cos(np.radians(x["dec"])) * np.sin(np.radians(x["ra"])), np.sin(np.radians(x["dec"]))] for x in b])
+        c = v.mean(0); c /= np.linalg.norm(c); rc = np.degrees(np.arctan2(c[1], c[0])) % 360; dc = np.degrees(np.arcsin(c[2]))
+        rad = np.degrees(np.arccos(np.clip(v @ c, -1, 1))).max() + 2.8
+        m0, m1 = b[0]["jd"] - 2400000.5 - 0.5, b[-1]["jd"] - 2400000.5 + 0.5
+        Q = (f"SELECT obs_id, energy_bandpassname, t_min, s_region FROM spherex.obscore WHERE t_min BETWEEN {m0} AND {m1} "
+             f"AND CONTAINS(POINT('ICRS',s_ra,s_dec),CIRCLE('ICRS',{rc},{dc},{rad}))=1")
+        rows = list(csv.DictReader(io.StringIO(get(TAP, params=dict(QUERY=Q, FORMAT="csv"), timeout=900).text)))
+        out = []
+        for r in rows:
+            t = float(r["t_min"]) + 2400000.5
+            if _inside(r["s_region"], float(np.degrees(np.interp(t, jd, ra)) % 360), float(np.interp(t, jd, de))):
+                out.append(r)
+        return out
+    with ThreadPoolExecutor(3) as pool:
+        return [r for rows in pool.map(q, blocks) for r in rows]
+
+
 def run(target):
     fo = OUT / f"{target}.csv"
     if fo.exists():
@@ -130,13 +173,7 @@ def run(target):
     day = horizons(target, *SPAN, "1 d")
     days = [d for d in day if 80 <= d["elong"] <= 100]
     print(target, f"{len(days)} days near quadrature (V {np.nanmedian([d['V'] for d in days]):.1f})", flush=True)
-    def q(d):
-        mjd = d["jd"] - 2400000.5
-        Q = (f"SELECT obs_id, energy_bandpassname, t_min FROM spherex.obscore WHERE t_min BETWEEN {mjd - 0.5} AND {mjd + 0.5} "
-             f"AND CONTAINS(POINT('ICRS',{d['ra']},{d['dec']}),poly)=1")
-        return list(csv.DictReader(io.StringIO(get(TAP, params=dict(QUERY=Q, FORMAT="csv"), timeout=900).text)))
-    with ThreadPoolExecutor(6) as pool:            # per-day TAP queries in parallel (was the bottleneck: ~11 s each)
-        ex = [r for rows in pool.map(q, days) for r in rows]
+    ex = candidates(days, day)
     print(target, len(ex), "candidate exposures", flush=True)
     if not ex:
         open(fo, "w").write("none\n"); return
@@ -209,13 +246,28 @@ def _batch_one(t):
 
 if __name__ == "__main__":
     if sys.argv[1] == "batch":          # batch TARGETFILE NPROC : resumable (a target is done when its CSV exists)
-        from multiprocessing import Pool
+        # each target runs in its own subprocess with a hard time limit: a hung connection on 2026-12-23
+        # stalled the thread-pool version for 10 h; a timed-out target is retried at the end of the list once
+        import subprocess
+        from concurrent.futures import ThreadPoolExecutor as TPE
         ts = [l.split()[0] for l in open(sys.argv[2]) if l.strip() and not l.startswith("#")]
         ts = [t for t in ts if not (OUT / f"{t}.csv").exists()]
         print(len(ts), "targets to do", flush=True)
-        with Pool(int(sys.argv[3])) as pool:
-            for t, st in pool.imap_unordered(_batch_one, ts):
+        def sub(t):
+            try:
+                r = subprocess.run([sys.executable, "-W", "ignore", __file__, t], capture_output=True, text=True, timeout=1800)
+                keep = [l for l in r.stdout.splitlines() if l.startswith(t + " ")]
+                return t, ("ok" if (OUT / f"{t}.csv").exists() else "FAILED") + " | " + " | ".join(keep)
+            except subprocess.TimeoutExpired:
+                return t, "TIMEOUT"
+        retry = []
+        with TPE(int(sys.argv[3])) as pool:
+            for t, st in pool.map(sub, ts):
                 print(time.strftime("%F %T"), t, st, flush=True)
+                if st == "TIMEOUT":
+                    retry.append(t)
+        for t in retry:
+            print(time.strftime("%F %T"), t, "retry", sub(t)[1], flush=True)
         print("ALL DONE", flush=True); sys.exit()
     if sys.argv[1] == "plot":
         plot(sys.argv[2:]); sys.exit()

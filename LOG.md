@@ -645,3 +645,12 @@
   - Usable-image yield is reported per object.
   - Controls batch launched (PID 98905). CLAUDE.md is unchanged: phase details are in PLAN.md §9d and
     STATUS.md.
+- 2026-12-23: the first batch stalled for 10 h at 27 bodies (a hung connection inside the thread pool).
+  Fixes:
+  - each body now runs in its own subprocess with a 30-min hard limit, and timed-out bodies are retried
+    once;
+  - the per-day TAP queries (6–20 s each under IRSA load) are replaced by one query per ≤ 4-day block
+    plus a local footprint test. On Nemausa this finds all exposures the pilot used, plus 6 more, in 69 s
+    instead of ~11 min.
+  - Relaunched with 4 + 1 workers; ~3.6 min per body overall, so about a day for the full sample.
+  - Usable-image yield is low for many bodies (e.g. 423: 36 of 447; 259: 5 of 142); it will be reported.
