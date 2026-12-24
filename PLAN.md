@@ -314,6 +314,26 @@ the age, and the Gaia class mix in the interior lobe.
   as run is DR1-only. QR3 is processed afterwards into `results/spherex/<n>_qr3.csv` and reported as a labelled
   post-hoc supplement (DR1+QR3), with a check that the 1.0–1.3 µm-normalised continua of the two releases agree.
 
+## 9e. Phase 7c — SPHEREx QR3 supplement (pre-registered 2026-12-24, before any QR3 photometry)
+The DR1 run (§9d) failed control C: a ~17% calibration step at the detector-3/4 boundary (2.42 µm) sat inside the
+continuum window, and positives (13) and (19) had too few DR1 points. Everything below is fixed before QR3 data exist.
+- Data: `spherex_qr3` + `spherex_qr3_deep` exposures (MJD 61174.5–61367) for the same 431 targets, the 40 S-type
+  negatives and the positives 51, 13, 19, written to `results/spherex/<n>_qr3.csv`
+  (`SPHEREX_COLLS=spherex_qr3,spherex_qr3_deep SPHEREX_SUFFIX=_qr3`). Photometry code unchanged except the
+  access_url fix. Span extended to 2026-12-22 to cover QR3's end.
+- Depth: band 2.75–3.00 µm; continuum **2.42–2.65 µm (detector 4 only)**. Each release is normalised separately
+  by its own median R(1.0–1.3 µm) (≥ 3 points needed, else that release is dropped for that body), because the
+  epochs differ in geometry and calibration. Then the points are pooled. Same chi2, point-count, flux-sanity and
+  hydrated (depth ≥ 0.10 and > 2σ) definitions as §9d.
+- Release check: for bodies with ≥ 3 points per release in 1.9–2.4 µm and 2.42–2.65 µm, the median ratio of the
+  two releases' normalised R must be within 0.9–1.1; otherwise the pooled analysis is flagged as unreliable and
+  QR3-alone is primary.
+- Gates and tests as §9d (V, C, then S1, S2, H3 with its 50–100 km control and permutation null), evaluated on
+  (i) pooled DR1+QR3 and (ii) QR3 alone. Because the DR1 H3 numbers have been seen, **QR3-alone is the independent
+  replication of H3**; H3 counts as a finding only if V and C pass in QR3-alone and its D ≥ 100 km Fisher p < 0.05
+  in the same direction (prograde more hydrated), absent in the control.
+- Reported: usable points per body and per release, points in the band.
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |

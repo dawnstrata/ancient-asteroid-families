@@ -677,3 +677,6 @@ interpretable): D>=100 prograde 9/11 vs retro 2/10 (p 0.009); control 50-100 km 
 Post hoc detector-4 continuum (2.42-2.65): negatives 1/10 (pass), positives still unmeasurable -> C FAIL;
 H3 7/10 vs 1/7, Fisher 0.050, perm 0.039; retrogrades concentrated at a > 3.1 au (zone confound). Not claimed.
 Yield: median 161 DR1 exposures processed per body, 47 usable (0.32), median 2 points in 2.75-3.0 um.
+
+## 2026-12-24 — 7c QR3 supplement pre-registered (PLAN §9e) before any QR3 photometry
+Detector-4 continuum 2.42-2.65, per-release normalisation, release-agreement check, QR3-alone = independent H3 replication.

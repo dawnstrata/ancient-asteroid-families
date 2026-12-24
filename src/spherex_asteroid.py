@@ -34,7 +34,7 @@ HOR = "https://ssd.jpl.nasa.gov/api/horizons.api"
 PIXSR = (6.15 / 206264.806) ** 2
 BAD = 1 | 2 | 4 | 64 | 512 | 1024 | 2048 | 32768 | 131072 | 524288 | 33554432 | 67108864 | 134217728
 DX0, DY0 = -0.05, -0.25
-SPAN = ("2025-05-01", "2026-12-01")   # DR1: MJD 60789.75-61367.0
+SPAN = ("2025-05-01", "2026-12-22")   # obscore: DR1 MJD 60789.75-61174.5, QR3 61174.5-61367.0 (span extended 2026-12-24 for QR3)
 UA = {"User-Agent": "ancient-families-research/1.0"}
 
 
