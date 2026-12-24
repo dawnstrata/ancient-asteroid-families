@@ -79,31 +79,72 @@ CONT = (2.2, 2.6)
 TAG = ""
 
 
-def depth(t, rng):
-    f = SX / f"{t}.csv"
+RELEASES = [""]   # file suffixes pooled: "" = DR1 (<n>.csv), "_qr3" = QR3 supplement (<n>_qr3.csv); §9e
+
+
+def _release(t, suf):
+    """One release's photometry: (nrows, filtered frame) or None if the file is absent/empty."""
+    f = SX / f"{t}{suf}.csv"
     if not f.exists() or f.stat().st_size == 0 or f.read_text().startswith("none"):
         return None
     d = pd.read_csv(f); nrow = len(d)
     if "flux_uJy" not in d:  # every exposure flagged (no fit at all)
-        return dict(n=0, n_rows=nrow)
+        return nrow, d.iloc[0:0]
     d = d[(d.ok == 1) & (d.flux_uJy > 0)]
-    if len(d) < 20:
-        return dict(n=len(d), n_rows=nrow)
+    return nrow, d
+
+
+def _norm(d):
+    """Reflectance proxy normalised by this release's own median R(1.0-1.3 um); None if < 3 points there."""
     d = d[d.chi2r < 5 * d.chi2r.median()]
     lam = d.lam_um.values; bb = lam ** -3 / (np.exp(14388 / (lam * 5778)) - 1); R = d.flux_uJy.values / bb
-    nrm = (lam > 1.0) & (lam < 1.3); kb = (lam >= 2.75) & (lam <= 3.0); kc = (lam >= CONT[0]) & (lam <= CONT[1])
-    res = dict(n=len(d), n_rows=nrow, n_band=int(kb.sum()), n_cont=int(kc.sum()), flux09=float(np.median(d.flux_uJy[(lam > 0.75) & (lam < 1.0)])) if ((lam > 0.75) & (lam < 1.0)).any() else np.nan,
-               r_band=float(d.r[kb].median()) if kb.any() else np.nan)
-    if kb.sum() < 3 or kc.sum() < 3 or nrm.sum() < 3:
+    nrm = (lam > 1.0) & (lam < 1.3)
+    return (d, lam, R / np.median(R[nrm])) if nrm.sum() >= 3 else (d, lam, None)
+
+
+def depth(t, rng):
+    rel = [r for r in (_release(t, s) for s in RELEASES) if r is not None]
+    if not rel:
+        return None
+    nrow = sum(r[0] for r in rel); n = sum(len(r[1]) for r in rel)
+    if n < 20:
+        return dict(n=n, n_rows=nrow)
+    parts = [_norm(r[1]) for r in rel if len(r[1])]
+    d = pd.concat([p[0] for p in parts]); lam_all = d.lam_um.values
+    good = [p for p in parts if p[2] is not None]
+    lam = np.concatenate([p[1] for p in good]) if good else np.array([]); R = np.concatenate([p[2] for p in good]) if good else np.array([])
+    kb = (lam >= 2.75) & (lam <= 3.0); kc = (lam >= CONT[0]) & (lam <= CONT[1])
+    k09 = (lam_all > 0.75) & (lam_all < 1.0); kb_all = (lam_all >= 2.75) & (lam_all <= 3.0)
+    res = dict(n=len(d), n_rows=nrow, n_band=int(kb_all.sum()), n_cont=int(((lam_all >= CONT[0]) & (lam_all <= CONT[1])).sum()),
+               flux09=float(np.median(d.flux_uJy[k09])) if k09.any() else np.nan,
+               r_band=float(d.r[kb_all].median()) if kb_all.any() else np.nan)
+    if not good or kb.sum() < 3 or kc.sum() < 3:
         return res
-    R = R / np.median(R[nrm]); res["depth3"] = float(1 - np.median(R[kb]) / np.median(R[kc]))
+    res["depth3"] = float(1 - np.median(R[kb]) / np.median(R[kc]))
     bs = [1 - np.median(rng.choice(R[kb], kb.sum())) / np.median(rng.choice(R[kc], kc.sum())) for _ in range(500)]
     res["e_depth3"] = float(np.std(bs)); return res
 
 
-def report():
+def release_check(ts):
+    """§9e: median QR3/DR1 ratio of normalised R in 1.9-2.4 and 2.42-2.65 um over bodies with >= 3 points per window per release."""
+    rat = {w: [] for w in ((1.9, 2.4), (2.42, 2.65))}
+    for t in ts:
+        a, b = _release(t, ""), _release(t, "_qr3")
+        if not a or not b or len(a[1]) == 0 or len(b[1]) == 0:
+            continue
+        A, B = _norm(a[1]), _norm(b[1])
+        if A[2] is None or B[2] is None:
+            continue
+        for (lo, hi) in rat:
+            ka, kb = (A[1] >= lo) & (A[1] <= hi), (B[1] >= lo) & (B[1] <= hi)
+            if ka.sum() >= 3 and kb.sum() >= 3:
+                rat[(lo, hi)].append(np.median(B[2][kb]) / np.median(A[2][ka]))
+    return {w: (float(np.median(v)) if v else np.nan, len(v)) for w, v in rat.items()}
+
+
+def report(extra=()):
     import spherex_asteroid as S, delbo_spin as DS
-    rng = np.random.default_rng(7); s = sample(); b7 = band07(); out = []
+    rng = np.random.default_rng(7); s = sample(); b7 = band07(); out = list(extra)
     def P(*x):
         t = " ".join(map(str, x)); print(t); out.append(t)
     rows = []
@@ -173,6 +214,8 @@ def report():
     import re
     cand = {}
     for lf in (ROOT / "logs").glob("spherex_*.log"):
+        if ("qr3" in lf.name) != (RELEASES == ["_qr3"]):   # candidate counts of the release(s) analysed
+            continue
         for m_ in re.finditer(r"(?:^|\| )(\d+) (\d+) candidate exposures", lf.read_text(errors="ignore"), re.M):
             cand[m_.group(1)] = int(m_.group(2))
     # n_cand (from logs) counts DR1 + QR3 candidates for most bodies; the DR1 analysis processed n_rows of them
@@ -192,6 +235,15 @@ if __name__ == "__main__":
         s = sample(); f = ROOT / "ledger" / "spherex_targets.txt"
         f.write_text("# number D pV a (dark D>=50 km, 2.1-3.3 au)\n" + "\n".join(f"{int(n)} {d:.0f} {p:.3f} {a:.3f}" for n, d, p, a in zip(s.number, s.D, s.pV, s.a)) + "\n")
         print(len(s), "targets ->", f)
+    elif sys.argv[1] in ("report_qr3", "report_pooled"):
+        CONT = (2.42, 2.65)   # §9e, pre-registered for the QR3 supplement
+        RELEASES = ["_qr3"] if sys.argv[1] == "report_qr3" else ["", "_qr3"]
+        TAG = "_qr3" if sys.argv[1] == "report_qr3" else "_pooled"
+        print(f"§9e QR3 supplement: releases {RELEASES}, continuum 2.42-2.65 um")
+        rc = release_check([str(int(x)) for x in sample().number])
+        for (lo, hi), (m, k) in rc.items():
+            print(f"release check {lo}-{hi} um: median QR3/DR1 = {m:.3f} over {k} bodies -> {'ok' if 0.9 <= m <= 1.1 else 'DISAGREE'}")
+        report(extra=[f"release check {lo}-{hi} um: median QR3/DR1 = {m:.3f} over {k} bodies" for (lo, hi), (m, k) in rc.items()])
     elif sys.argv[1] == "report_posthoc_d4":
         CONT = (2.42, 2.65); TAG = "_posthoc_d4"
         print("POST HOC: detector-4-only continuum 2.42-2.65 um (not pre-registered)")
