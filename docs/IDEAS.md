@@ -92,6 +92,14 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
 - Pilot `src/spherex_asteroid.py`: systematic −0.25 px pointing offset found and corrected. Family members (V ~ 18) need
   star subtraction with static-sky templates, a thermal correction and member stacking. The large-body version
   (D ≳ 50 km dark bodies, V ≲ 14) is possible now and would test the prograde-planetesimal hint for hydration.
+- 7b large-body survey (pre-registered PLAN §9d) — DONE 2026-12-24, CONTROLS FAILED (honest null; data-limited):
+  431 dark D ≥ 50 km bodies + 41 controls, DR1 only. 118 measurable. Gaia 0.7-µm cross-check passes (ρ = +0.36,
+  p = 3e-5), but S-type negatives come out 38% "hydrated": a ~17% calibration step at the detector-3/4 boundary
+  (2.42 µm) inside the pre-registered continuum window. Positives 13, 19 unmeasurable in DR1. So S1/S2/H3 are not
+  interpretable. Post hoc (detector-4 continuum): negatives pass (0.10), positives still unmeasurable; H3 hint
+  prograde 7/10 vs retrograde 1/7 hydrated (p ≈ 0.04–0.05, N = 17, retrogrades mostly outer belt): NOT a result.
+  Next: (a) QR3 supplement (most bodies' images are QR3; skipped by a bug), with the detector-4 window
+  pre-registered; (b) a pre-registered Gaia-band07 version of H3 (no SPHEREx needed, larger N).  — TODO
 
 ## Smaller follow-ups noted along the way
 - Spin-step attribution of the remaining unexplained V-features (inner 2.41, bright inner 2.17–2.24,

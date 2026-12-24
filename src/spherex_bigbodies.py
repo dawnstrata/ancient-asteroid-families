@@ -72,17 +72,27 @@ def band07():
     return out
 
 
+# continuum window. Pre-registered: 2.2-2.6 um. POST HOC (2026-12-24, after control C failed): the S-type median
+# spectrum steps down ~17% at the detector-3/4 boundary (2.42 um), so the pre-registered window straddles a
+# cross-detector calibration step; the post-hoc variant uses a detector-4-only continuum, 2.42-2.65 um.
+CONT = (2.2, 2.6)
+TAG = ""
+
+
 def depth(t, rng):
     f = SX / f"{t}.csv"
-    if not f.exists() or f.read_text().startswith("none"):
+    if not f.exists() or f.stat().st_size == 0 or f.read_text().startswith("none"):
         return None
-    d = pd.read_csv(f); d = d[(d.ok == 1) & (d.flux_uJy > 0)]
+    d = pd.read_csv(f); nrow = len(d)
+    if "flux_uJy" not in d:  # every exposure flagged (no fit at all)
+        return dict(n=0, n_rows=nrow)
+    d = d[(d.ok == 1) & (d.flux_uJy > 0)]
     if len(d) < 20:
-        return dict(n=len(d))
+        return dict(n=len(d), n_rows=nrow)
     d = d[d.chi2r < 5 * d.chi2r.median()]
     lam = d.lam_um.values; bb = lam ** -3 / (np.exp(14388 / (lam * 5778)) - 1); R = d.flux_uJy.values / bb
-    nrm = (lam > 1.0) & (lam < 1.3); kb = (lam >= 2.75) & (lam <= 3.0); kc = (lam >= 2.2) & (lam <= 2.6)
-    res = dict(n=len(d), n_band=int(kb.sum()), n_cont=int(kc.sum()), flux09=float(np.median(d.flux_uJy[(lam > 0.75) & (lam < 1.0)])) if ((lam > 0.75) & (lam < 1.0)).any() else np.nan,
+    nrm = (lam > 1.0) & (lam < 1.3); kb = (lam >= 2.75) & (lam <= 3.0); kc = (lam >= CONT[0]) & (lam <= CONT[1])
+    res = dict(n=len(d), n_rows=nrow, n_band=int(kb.sum()), n_cont=int(kc.sum()), flux09=float(np.median(d.flux_uJy[(lam > 0.75) & (lam < 1.0)])) if ((lam > 0.75) & (lam < 1.0)).any() else np.nan,
                r_band=float(d.r[kb].median()) if kb.any() else np.nan)
     if kb.sum() < 3 or kc.sum() < 3 or nrm.sum() < 3:
         return res
@@ -98,7 +108,7 @@ def report():
         t = " ".join(map(str, x)); print(t); out.append(t)
     rows = []
     for _, o in s.iterrows():
-        r = depth(str(o.number), rng)
+        r = depth(str(int(o.number)), rng)
         if r is None:
             continue
         r.update(number=int(o.number), a=o.a, sini=o.sini, D=o.D, pV=o.pV, H=o.H, kv=int(o.kv), band07=b7.get(int(o.number), np.nan))
@@ -165,14 +175,16 @@ def report():
     for lf in (ROOT / "logs").glob("spherex_*.log"):
         for m_ in re.finditer(r"(?:^|\| )(\d+) (\d+) candidate exposures", lf.read_text(errors="ignore"), re.M):
             cand[m_.group(1)] = int(m_.group(2))
-    T["n_cand"] = T.number.astype(str).map(cand); T["yield"] = T.n / T.n_cand
-    P(f"\nData yield (main sample): candidate exposures per body median {T.n_cand.median():.0f}; usable points median {T.n.median():.0f} "
+    # n_cand (from logs) counts DR1 + QR3 candidates for most bodies; the DR1 analysis processed n_rows of them
+    T["n_cand"] = T.number.astype(str).map(cand); T["yield"] = T.n / T.n_rows
+    P(f"\nData yield (main sample, DR1): candidate exposures (all releases) per body median {T.n_cand.median():.0f}; "
+      f"DR1 exposures processed median {T.n_rows.median():.0f}; usable points median {T.n.median():.0f} "
       f"(yield {T['yield'].median():.2f}, 10-90%: {T['yield'].quantile(.1):.2f}-{T['yield'].quantile(.9):.2f}); points in 2.75-3.0 um median {T.n_band.median():.0f}")
     V = V and C
     if not V:
         P("\nValidation/controls FAILED: S1, S2 and H3 are not interpretable as hydration measurements.")
-    T.to_csv(ROOT / "results" / "spherex_bigbodies.csv", index=False)
-    (ROOT / "results" / "spherex_bigbodies.txt").write_text("\n".join(out) + "\n")
+    T.to_csv(ROOT / "results" / f"spherex_bigbodies{TAG}.csv", index=False)
+    (ROOT / "results" / f"spherex_bigbodies{TAG}.txt").write_text("\n".join(out) + "\n")
 
 
 if __name__ == "__main__":
@@ -180,5 +192,9 @@ if __name__ == "__main__":
         s = sample(); f = ROOT / "ledger" / "spherex_targets.txt"
         f.write_text("# number D pV a (dark D>=50 km, 2.1-3.3 au)\n" + "\n".join(f"{int(n)} {d:.0f} {p:.3f} {a:.3f}" for n, d, p, a in zip(s.number, s.D, s.pV, s.a)) + "\n")
         print(len(s), "targets ->", f)
+    elif sys.argv[1] == "report_posthoc_d4":
+        CONT = (2.42, 2.65); TAG = "_posthoc_d4"
+        print("POST HOC: detector-4-only continuum 2.42-2.65 um (not pre-registered)")
+        report()
     else:
         report()

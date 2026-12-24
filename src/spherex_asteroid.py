@@ -25,6 +25,7 @@ from astropy.time import Time
 from astropy.wcs import WCS, FITSFixedWarning
 from scipy.ndimage import map_coordinates
 from scipy.interpolate import RegularGridInterpolator
+from matplotlib.path import Path as MPath  # top-level: lazy import raced in threads
 
 warnings.simplefilter("ignore", FITSFixedWarning)
 ROOT = Path(__file__).resolve().parents[1]; OUT = ROOT / "results" / "spherex"; OUT.mkdir(parents=True, exist_ok=True)
@@ -61,9 +62,11 @@ def horizons(target, start, stop, step):
     return out
 
 
-def l2path(obs_id, band):
+def l2path(obs_id, band, url=None):
+    # url: obscore access_url (needed for quick-release collections such as spherex_qr3; the DR1-only
+    # datalink ID used before 2026-12-24 returned an empty table for them, so those exposures were skipped)
     det = band.split("-D")[-1]
-    u = f"https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?{obs_id}/D{det}"
+    u = url or f"https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?{obs_id}/D{det}"
     t = get(u, timeout=120).text; i = t.find("spherex/dr1/level2/")
     return t[i:t.find(".fits", i) + 5] if i >= 0 else None
 
@@ -75,7 +78,7 @@ def psf_native(epsf, fx, fy, n=7):
 
 
 def photometry(row, track):
-    path = l2path(row["obs_id"], row["energy_bandpassname"])
+    path = l2path(row["obs_id"], row["energy_bandpassname"], row.get("access_url"))
     if not path:
         return None
     jd0 = float(row["t_min"]) + 2400000.5
@@ -100,7 +103,7 @@ def photometry(row, track):
     F = fl[iy - hw:iy + hw + 1, ix - hw:ix + hw + 1]
     good = np.isfinite(D) & np.isfinite(V) & (V > 0) & ((F & BAD) == 0)
     if good.sum() < 25 or good[hw - 1:hw + 2, hw - 1:hw + 2].sum() < 8:
-        return dict(obs_id=row["obs_id"], jd=jd, lam_um=lam, ok=0)
+        return dict(obs_id=row["obs_id"], coll=row.get("obs_collection", ""), jd=jd, lam_um=lam, ok=0)
     wgt = 1 / V[good]; E = np.array(e["EPSF"][k]).reshape(33, 33)
     def fit(dx, dy):
         Pm = psf_native(E, fx + dx, fy + dy, n)
@@ -118,14 +121,13 @@ def photometry(row, track):
     f = amp * norm * 1e12 * PIXSR; ef = np.sqrt(cov[0, 0]) * norm * 1e12 * PIXSR
     chi2 = chi / max(good.sum() - 4, 1)
     i = int(np.argmin(np.abs(np.array(track["jd"]) - jd)))
-    return dict(obs_id=row["obs_id"], jd=round(jd, 5), lam_um=round(lam, 4), flux_uJy=round(f, 3), eflux_uJy=round(ef, 3),
+    return dict(obs_id=row["obs_id"], coll=row.get("obs_collection", ""), jd=round(jd, 5), lam_um=round(lam, 4), flux_uJy=round(f, 3), eflux_uJy=round(ef, 3),
                 chi2r=round(chi2, 2), chi2r_fixed=round(c0 / max(good.sum() - 2, 1), 2), flux_fixed_uJy=round(p0[0] * norm * 1e12 * PIXSR, 3),
                 dx=round(best[1], 2), dy=round(best[2], 2), r=track["r"][i], delta=track["delta"][i], phase=track["phase"][i], ok=1)
 
 
 def _inside(region, ra, de):
     """Point-in-footprint test in a gnomonic projection about the point. region: 'POLYGON ICRS ra dec ...'."""
-    from matplotlib.path import Path as MPath
     v = np.array([float(x) for x in region.replace("POLYGON", "").replace("ICRS", "").split()]).reshape(-1, 2)
     r0, d0 = np.radians(ra), np.radians(de); r, d = np.radians(v[:, 0]), np.radians(v[:, 1])
     c = np.sin(d0) * np.sin(d) + np.cos(d0) * np.cos(d) * np.cos(r - r0)
@@ -153,7 +155,7 @@ def candidates(days, alltrack):
         c = v.mean(0); c /= np.linalg.norm(c); rc = np.degrees(np.arctan2(c[1], c[0])) % 360; dc = np.degrees(np.arcsin(c[2]))
         rad = np.degrees(np.arccos(np.clip(v @ c, -1, 1))).max() + 2.8
         m0, m1 = b[0]["jd"] - 2400000.5 - 0.5, b[-1]["jd"] - 2400000.5 + 0.5
-        Q = (f"SELECT obs_id, energy_bandpassname, t_min, s_region FROM spherex.obscore WHERE t_min BETWEEN {m0} AND {m1} "
+        Q = (f"SELECT obs_id, energy_bandpassname, t_min, s_region, obs_collection, access_url FROM spherex.obscore WHERE t_min BETWEEN {m0} AND {m1} "
              f"AND CONTAINS(POINT('ICRS',s_ra,s_dec),CIRCLE('ICRS',{rc},{dc},{rad}))=1")
         rows = list(csv.DictReader(io.StringIO(get(TAP, params=dict(QUERY=Q, FORMAT="csv"), timeout=900).text)))
         out = []
@@ -166,14 +168,22 @@ def candidates(days, alltrack):
         return [r for rows in pool.map(q, blocks) for r in rows]
 
 
+# optional restriction to some collections (e.g. SPHEREX_COLLS=spherex_qr3,spherex_qr3_deep) with an output suffix,
+# so a later release can be added as a supplement without redoing DR1
+COLLS = [c for c in os.environ.get("SPHEREX_COLLS", "").split(",") if c]
+SUFFIX = os.environ.get("SPHEREX_SUFFIX", "")
+
+
 def run(target):
-    fo = OUT / f"{target}.csv"
+    fo = OUT / f"{target}{SUFFIX}.csv"
     if fo.exists():
         print(target, "done already"); return
     day = horizons(target, *SPAN, "1 d")
     days = [d for d in day if 80 <= d["elong"] <= 100]
     print(target, f"{len(days)} days near quadrature (V {np.nanmedian([d['V'] for d in days]):.1f})", flush=True)
     ex = candidates(days, day)
+    if COLLS:
+        ex = [r for r in ex if r["obs_collection"] in COLLS]
     print(target, len(ex), "candidate exposures", flush=True)
     if not ex:
         open(fo, "w").write("none\n"); return
@@ -191,6 +201,8 @@ def run(target):
             return None
     with ThreadPoolExecutor(8) as pool:
         res = [r for r in pool.map(safe, ex) if r]
+    if len(res) < 0.5 * len(ex):  # mostly failed cutouts (archive trouble): leave no file so it is retried
+        raise RuntimeError(f"only {len(res)} of {len(ex)} exposures processed")
     with open(fo, "w", newline="") as fh:
         w = csv.DictWriter(fh, list(dict.fromkeys(k for r in res for k in r))); w.writeheader(); w.writerows(res)
     print(target, sum(r["ok"] for r in res), "good photometry points", flush=True)
@@ -251,13 +263,13 @@ if __name__ == "__main__":
         import subprocess
         from concurrent.futures import ThreadPoolExecutor as TPE
         ts = [l.split()[0] for l in open(sys.argv[2]) if l.strip() and not l.startswith("#")]
-        ts = [t for t in ts if not (OUT / f"{t}.csv").exists()]
+        ts = [t for t in ts if not (OUT / f"{t}{SUFFIX}.csv").exists()]
         print(len(ts), "targets to do", flush=True)
         def sub(t):
             try:
                 r = subprocess.run([sys.executable, "-W", "ignore", __file__, t], capture_output=True, text=True, timeout=1800)
                 keep = [l for l in r.stdout.splitlines() if l.startswith(t + " ")]
-                return t, ("ok" if (OUT / f"{t}.csv").exists() else "FAILED") + " | " + " | ".join(keep)
+                return t, ("ok" if (OUT / f"{t}{SUFFIX}.csv").exists() else "FAILED") + " | " + " | ".join(keep)
             except subprocess.TimeoutExpired:
                 return t, "TIMEOUT"
         retry = []

@@ -1,4 +1,4 @@
-# STATUS — 2026-12-19 late — all planned analyses done; nothing running
+# STATUS — 2026-12-24 — idea 7b SPHEREx survey done (controls failed); nothing running
 
 Public repo: https://github.com/dawnstrata/ancient-asteroid-families (pushed).
 
@@ -6,7 +6,7 @@ Public repo: https://github.com/dawnstrata/ancient-asteroid-families (pushed).
 M1–M4, Delbo tests 1–4, figures (`src/figures.py` → `results/fig_*.png`), follow-up of the 3.117 au
 feature (Themis halo), Q1 primordial-fraction limits (`src/q1_primordial.py`). See LOG.md.
 
-## Next: see docs/IDEAS.md (ideas roadmap). Ideas 1 (null) and 2 (weak clock; Delbo ≥ 1.9 Gyr) done. Idea 4 done (all spin analyses rerun with DR4; clock retracted; Delbo much stronger). Idea 3 done (Cybele spin anomaly open; edge-sorting caveat on Delbo). Cybele anomaly: N-body reproduces the step location and sense, so it is probably dynamical (residual tension; near-real-speed run PARKED). Edge-null spin rerun done (no new family; Delbo weakened but supported; Erigone halo ruled out beyond 3 K). Ideas 5 (null) and 6 (forward-model limits; pristine < 2–3 ghosts) done. Idea 7 piloted (SPHEREx works for V ≲ 13; fails at V ≈ 18). RUNNING: idea 7b, SPHEREx photometry of 431 dark D ≥ 50 km bodies + 41 controls (main PID 10653, logs/spherex_big3.log; controls PID 10654, logs/spherex_controls_big3.log; ~3.6 min per body overall, so ~1 day). Resumable: rerun `src/spherex_asteroid.py batch ledger/spherex_targets.txt 4` and `... ledger/spherex_controls.txt 1`; then `src/spherex_bigbodies.py report`. Pre-registration: PLAN.md §9d. Next: a write-up, a halo-aware forward model, or SPHEREx star subtraction.
+## Next: see docs/IDEAS.md (ideas roadmap). Ideas 1 (null) and 2 (weak clock; Delbo ≥ 1.9 Gyr) done. Idea 4 done (all spin analyses rerun with DR4; clock retracted; Delbo much stronger). Idea 3 done (Cybele spin anomaly open; edge-sorting caveat on Delbo). Cybele anomaly: N-body reproduces the step location and sense, so it is probably dynamical (residual tension; near-real-speed run PARKED). Edge-null spin rerun done (no new family; Delbo weakened but supported; Erigone halo ruled out beyond 3 K). Ideas 5 (null) and 6 (forward-model limits; pristine < 2–3 ghosts) done. Idea 7 piloted (SPHEREx works for V ≲ 13; fails at V ≈ 18). DONE 2026-12-24 (was running): idea 7b, SPHEREx photometry of 431 dark D ≥ 50 km bodies + 41 controls (main PID 10653, logs/spherex_big3.log; controls PID 10654, logs/spherex_controls_big3.log; ~3.6 min per body overall, so ~1 day). Resumable: rerun `src/spherex_asteroid.py batch ledger/spherex_targets.txt 4` and `... ledger/spherex_controls.txt 1`; then `src/spherex_bigbodies.py report`. Pre-registration: PLAN.md §9d. Next: a write-up, a halo-aware forward model, or SPHEREx star subtraction.
 ## Older next-step list
 1. Spin-step attribution of the other unexplained features (inner 2.41, bright inner 2.17–2.24,
    middle 2.743 S): parent-family halos, or new?
@@ -16,3 +16,12 @@ feature (Themis halo), Q1 primordial-fraction limits (`src/q1_primordial.py`). S
 
 ## Open questions for the user
 - None.
+
+- 2026-12-23 21:40: 239/431 targets + all controls done. 17 targets FAILED on a matplotlib lazy-import race in threads (no CSV written); fixed by moving the MPath import to module top. A background waiter reruns both batches (resumable) once PID 10653 exits; logs/spherex_big3_rerun.log, logs/spherex_controls_rerun.log.
+
+- 2026-12-24: 7b finished and reported (results/spherex_bigbodies*.txt). Pre-registered gate: V PASS, C FAIL
+  (detector-3/4 calibration step; positives unmeasurable in DR1) -> S1/S2/H3 not interpretable. Post hoc
+  detector-4 variant: negatives pass, positives still unmeasurable. QR3 images were skipped by a bug (fixed;
+  supplement mode SPHEREX_COLLS=spherex_qr3,spherex_qr3_deep SPHEREX_SUFFIX=_qr3). 16 bodies have no DR1
+  coverage; their 1-byte empty outputs were renamed results/spherex/<n>.blank (not deleted, not committed).
+  Next options: QR3 supplement run (~1 day) with pre-registered detector-4 window; Gaia-band07 H3 test.

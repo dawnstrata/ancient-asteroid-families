@@ -308,6 +308,12 @@ the age, and the Gaia class mix in the interior lobe.
 - Known limits: 3–7 points in the band per body; thermal emission makes the depths lower bounds;
   bodies fainter than V ≈ 15 are sparse or confused.
 
+- Data release (declared 2026-12-24, before any test statistic was computed): the primary analysis uses SPHEREx
+  DR1 (`spherex_dr1`, MJD 60789.75–61174.49), the release the pilot validated. A bug skipped the quick-release
+  exposures (`spherex_qr3`, MJD 61174.5–61367; the DR1-only datalink ID returns nothing for them), so the survey
+  as run is DR1-only. QR3 is processed afterwards into `results/spherex/<n>_qr3.csv` and reported as a labelled
+  post-hoc supplement (DR1+QR3), with a check that the 1.0–1.3 µm-normalised continua of the two releases agree.
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |

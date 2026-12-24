@@ -190,6 +190,19 @@ docstring, all point the same way:
 - It fails at V ≈ 18, the brightness of ghost-family members: there the 6″ pixels are confused by
   field stars. Parked until star subtraction is added.
 
+
+**SPHEREx 3-µm survey of large dark asteroids (pre-registered; controls failed)** ([`src/spherex_bigbodies.py`](src/spherex_bigbodies.py), [`results/spherex_bigbodies.txt`](results/spherex_bigbodies.txt))
+- 431 dark asteroids (pV < 0.10, D ≥ 50 km) plus 41 controls, photometered in SPHEREx DR1; 118 have enough points
+  for a 3-µm depth (median 2 points inside 2.75–3.0 µm).
+- The 3-µm depth correlates with Gaia's independent 0.7-µm hydration band (ρ = +0.36, p = 3×10⁻⁵).
+- But the pre-registered controls fail: S-type (anhydrous) bodies show a fake depth from a ~17% calibration step at
+  the 2.42 µm detector boundary, and two of three hydrated positives have too few DR1 points. By the
+  pre-registration, no hydration-by-zone, Delbo or spin-sense result is claimed.
+- A post-hoc variant avoiding the detector boundary fixes the negatives ([`results/spherex_bigbodies_posthoc_d4.txt`](results/spherex_bigbodies_posthoc_d4.txt));
+  a prograde-more-hydrated hint among D ≥ 100 km bodies (7/10 vs 1/7) is too small and post hoc to count.
+- Later SPHEREx quick-release images (QR3), which hold most images for many bodies, were skipped by a bug and are
+  the planned next step.
+
 **Forward model of ghost families** ([`src/forward_ghosts.py`](src/forward_ghosts.py))
 - Rather than detecting families one at a time, I compare the whole-map V-shape and spin-step
   structure of each sample with simulated belts that contain k planted 2.5–4.5 Gyr families.

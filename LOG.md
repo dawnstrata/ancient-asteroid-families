@@ -654,3 +654,26 @@
     instead of ~11 min.
   - Relaunched with 4 + 1 workers; ~3.6 min per body overall, so about a day for the full sample.
   - Usable-image yield is low for many bodies (e.g. 423: 36 of 447; 259: 5 of 142); it will be reported.
+
+## 2026-12-23 21:40 — SPHEREx batch: import-race fix
+17 targets failed with AttributeError (matplotlib partially initialised; lazy import of matplotlib.path inside threaded _inside()). Moved import to module top; failed targets rerun after main batch (done = CSV exists).
+
+## 2026-12-24 — SPHEREx survey: DR1-only by accident; declared DR1 primary
+Batch finished 07:22 (431/431, 41/41). Before running tests, found that 176 bodies had <80% of candidate exposures
+processed. Cause: l2path built a DR1 datalink ID, which returns an empty table for exposures in spherex_qr3
+(obscore holds dr1, dr1_deep, qr3, qr3_deep). E.g. (46): 2 DR1 + 161 QR3 candidates -> 2 rows; (10): 239 DR1 -> 235 rows.
+So DR1 photometry is complete. Fix: use obscore access_url; new SPHEREX_COLLS/SPHEREX_SUFFIX env options.
+Declared (PLAN 9d) before any statistic: DR1 primary; QR3 a labelled post-hoc supplement.
+Also: 16 blank CSVs (all candidates QR3, zero rows written) set aside as *.blank and rerun on DR1, plus (51) Nemausa,
+which was missing (its catalogue pV puts it outside the target cut but it is a pre-registered positive control).
+Report fixes: float target numbers in filenames; empty files. run() now raises if < 50% of exposures process.
+
+## 2026-12-24 — 7b verdict: controls FAILED (pre-registered), honest null
+results/spherex_bigbodies.txt: 417/431 with output, 118 measurable. V PASS (rho +0.36, p 2.6e-5; Fisher 0.0013).
+C FAIL: S-type negatives 5/13 hydrated (0.38 > 0.15), median depth 0.105; positives 51 0.49±0.09 hydrated, 13 & 19
+not measurable (DR1: 13 has 1 point in 2.75-3.0 um). Diagnosis (post hoc): S-type median R drops 1.355 -> 1.12 between
+2.3-2.4 and 2.4-2.5 um = detector 3/4 boundary inside the 2.2-2.6 continuum window. Pre-registered H3 numbers (not
+interpretable): D>=100 prograde 9/11 vs retro 2/10 (p 0.009); control 50-100 km no difference.
+Post hoc detector-4 continuum (2.42-2.65): negatives 1/10 (pass), positives still unmeasurable -> C FAIL;
+H3 7/10 vs 1/7, Fisher 0.050, perm 0.039; retrogrades concentrated at a > 3.1 au (zone confound). Not claimed.
+Yield: median 161 DR1 exposures processed per body, 47 usable (0.32), median 2 points in 2.75-3.0 um.
