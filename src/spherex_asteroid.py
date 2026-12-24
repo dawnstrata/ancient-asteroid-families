@@ -16,7 +16,7 @@ Method:
 Cutouts are streamed, never stored.  Output: results/spherex/<target>.csv (one row per exposure).
 Usage: .venv/bin/python src/spherex_asteroid.py TARGET [TARGET ...]     (Horizons designations, e.g. 51 142)
 """
-import csv, io, os, sys, time, warnings
+import csv, io, os, re, sys, time, warnings
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, requests
@@ -67,8 +67,9 @@ def l2path(obs_id, band, url=None):
     # datalink ID used before 2026-12-24 returned an empty table for them, so those exposures were skipped)
     det = band.split("-D")[-1]
     u = url or f"https://irsa.ipac.caltech.edu/datalink/links/spherex?ID=ivo://irsa.ipac/spherex_dr1?{obs_id}/D{det}"
-    t = get(u, timeout=120).text; i = t.find("spherex/dr1/level2/")
-    return t[i:t.find(".fits", i) + 5] if i >= 0 else None
+    t = get(u, timeout=120).text
+    m = re.search(r"spherex/[a-z0-9_]+/level2/[^\s<\"']+?\.fits", t)   # dr1, qr3, ... release directories
+    return m.group(0) if m else None
 
 
 def psf_native(epsf, fx, fy, n=7):
