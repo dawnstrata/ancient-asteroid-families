@@ -106,7 +106,12 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   (N = 5 at D >= 100 km). Pooled DR1+QR3 (releases agree to 2-4%): V passes (rho +0.42, p 3e-7), S-type negatives
   pass (1/13), but (13) and (19) remain unmeasurable -> C FAIL. Pooled H3 8/13 vs 1/10 (p 0.03) rests mostly on the
   already-seen DR1 data: not a finding. SPHEREx public data cannot settle H3 for now. Remaining route: (b), or a
-  later SPHEREx release with more 2.75-3.0 um coverage.  — (a) DONE; (b) TODO
+  later SPHEREx release with more 2.75-3.0 um coverage.  — (a) DONE; (b) DONE, see 7d
+- 7d Gaia 0.7-µm H3 test (pre-registered PLAN §9f) — DONE 2026-12-25, NULL (H3 "no difference" stands):
+  46 unseen dark D ≥ 100 km bodies: median band07 prograde +0.0077 vs retrograde +0.0069, zone-stratified p = 0.84.
+  Controls flat (dark 50-100 km p = 0.96, N = 178; bright p = 0.08). No difference at 20-50 or 10-20 km either
+  (N = 632, 2415). Power (post hoc): the SPHEREx-hint effect would be detected 89% of the time. The prograde
+  hydration hint lived only in the already-seen bodies: a chance pattern. Idea 7 line CLOSED.
 
 ## Smaller follow-ups noted along the way
 - Spin-step attribution of the remaining unexplained V-features (inner 2.41, bright inner 2.17–2.24,

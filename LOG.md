@@ -690,3 +690,9 @@ measurable -> C FAIL. H3 pooled D>=100 8/13 vs 1/10 (Fisher 0.029), control none
 QR3-alone replication, which the data cannot provide). Yield label in the report now names the release(s).
 
 ## 2026-12-25 — 7d Gaia-band07 H3 test pre-registered (PLAN §9f) before computing the comparison
+
+## 2026-12-25 — 7d verdict: Gaia 0.7-um H3 test null
+results/gaia_h3.txt. Primary (dark D>=100, 22 seen bodies excluded): N 46 (26 pro/20 retro), median band07 diff
++0.0009, zone-stratified perm p 0.843, MW 0.528. Controls: dark 50-100 p 0.961 (N 178); bright D>=50 p 0.082 (N 48).
+Exploratory: all D>=100 incl. seen diff +0.0044 p 0.19 (the hint is carried by seen bodies); 20-50 and 10-20 km flat.
+Post-hoc power: 60% vs 10% with +0.03 detected 266/300 = 0.89. H3 no-difference prediction stands; idea 7 closed.

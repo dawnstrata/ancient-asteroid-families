@@ -1,4 +1,4 @@
-# STATUS — 2026-12-25 — idea 7c (QR3) done: controls failed again; nothing running
+# STATUS — 2026-12-25 — idea 7 line closed (7d Gaia H3: null); nothing running
 
 Public repo: https://github.com/dawnstrata/ancient-asteroid-families (pushed).
 
@@ -31,3 +31,4 @@ feature (Themis halo), Q1 primordial-fraction limits (`src/q1_primordial.py`). S
 - 2026-12-25 03:00: QR3 run complete (430/431; 895 has 1 exposure, failed). report_qr3: 25 measurable, V FAIL, C FAIL.
   report_pooled: V PASS, negatives pass, positives 13/19 unmeasurable -> C FAIL. H3 replication impossible. Pushed.
   Next options: Gaia-band07 H3 test (pre-register first); write-up; other roadmap items.
+- 2026-12-25: 7d Gaia-band07 H3 test (PLAN §9f) null, 89% power; results/gaia_h3.txt. Next: write-up or other roadmap items (C5 mocks, spin-step attribution).

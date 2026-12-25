@@ -206,6 +206,12 @@ docstring, all point the same way:
   fail again. QR3 alone is too thin (25 measurable bodies) to replicate the spin-sense hint. Verdict: public
   SPHEREx data do not yet allow a controlled hydration survey of large asteroids.
 
+**Gaia test of the spin-sense hydration hint (pre-registered; null)** ([`src/gaia_h3.py`](src/gaia_h3.py), [`results/gaia_h3.txt`](results/gaia_h3.txt))
+- Gaia DR4's 0.7-µm aqueous-alteration band, for 46 large dark asteroids not looked at before, shows no difference
+  between prograde and retrograde rotators (p = 0.84, permuting spin labels within belt zones). Controls and
+  smaller size bins are also flat.
+- The test would have caught the SPHEREx-sized effect 89% of the time, so the earlier hint was most likely chance.
+
 **Forward model of ghost families** ([`src/forward_ghosts.py`](src/forward_ghosts.py))
 - Rather than detecting families one at a time, I compare the whole-map V-shape and spin-step
   structure of each sample with simulated belts that contain k planted 2.5–4.5 Gyr families.

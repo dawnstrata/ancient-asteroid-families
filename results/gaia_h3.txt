@@ -1,0 +1,18 @@
+Phase 7d (PLAN §9f): Gaia DR4 0.7-um band depth vs spin sense
+
+PRIMARY: dark, D >= 100 km, excluding bodies already seen
+  primary: N = 46 (pro 26, retro 20); median band07 pro +0.0077, retro +0.0069; diff +0.0009; zone-stratified permutation p = 0.843; Mann-Whitney p = 0.528
+
+Controls
+  dark D 50-100 km: N = 178 (pro 82, retro 96); median band07 pro +0.0040, retro +0.0041; diff -0.0002; zone-stratified permutation p = 0.961; Mann-Whitney p = 0.658
+  bright pV>0.15 D >= 50 km: N = 48 (pro 26, retro 22); median band07 pro -0.0880, retro -0.0948; diff +0.0068; zone-stratified permutation p = 0.0817; Mann-Whitney p = 0.0958
+
+VERDICT: no finding - H3 no-difference prediction stands [primary p 0.843, diff +0.0009; control p 0.961; bright p 0.0817]
+
+Secondary / exploratory (not tested)
+  all dark D >= 100 km (incl. seen): N = 68 (pro 38, retro 30); median band07 pro +0.0099, retro +0.0054; diff +0.0044; zone-stratified permutation p = 0.193; Mann-Whitney p = 0.0596
+  dark D 20-50 km: N = 632 (pro 335, retro 297); median band07 pro +0.0045, retro +0.0043; diff +0.0001; zone-stratified permutation p = 0.913; Mann-Whitney p = 0.646
+  dark D 10-20 km: N = 2415 (pro 1225, retro 1190); median band07 pro +0.0114, retro +0.0113; diff +0.0000; zone-stratified permutation p = 0.956; Mann-Whitney p = 0.666
+  positives band07: 51: 0.031, 13: 0.031, 19: 0.035
+
+Sensitivity (post hoc): planted 60% prograde vs 10% retrograde with +0.03 -> detected in 266/300 = 0.89
