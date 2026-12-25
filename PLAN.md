@@ -408,6 +408,29 @@ plus major-resonance edges; NOT a 4-Gyr N-body integration (infeasible). Weak-re
   variant. The bracket and diffusion runs are reported as robustness; a verdict that flips across them is
   stated as τ0-dependent.
 
+## 9i. Membership-selection model for the V-blurring calibration (pre-registered 2026-12-25, before any run)
+Why: in §9h real old families (median y 0.36) were more centrally concentrated than every ageing model (0.57–0.74),
+so τ0 was chosen at the grid edge without any model fitting. Three biases were suspected: (1) HCM membership cuts
+wide Yarkovsky wings; (2) interlopers; (3) a larger ejection core for big parents. This forward-models all three
+in the mock families and re-chooses τ0.
+- Mock family (per real family, 20 mocks per setting), built in `src/v_blur.py check_sel`:
+  1. **Ejection core:** V_t ~ N(0, V_EJ·(5 km/D)/√3) with V_EJ = the parent's escape speed,
+     v_esc = 1.18e-3 s⁻¹ × R_parent (ρ = 2.5 g/cm³), R_parent from the catalogue D_pb (100 km if missing);
+     floor at 15 m/s.
+  2. **Interlopers:** the real non-member bodies (no census family) with 3 ≤ D ≤ 20 km inside the family's
+     a-window and its (e, sin i) box (catalogue envelope e0 ± 3·se, s0 ± 3·ss) are added as they are (real a, D).
+     The model members are N_data − N_int (at least 30% of N_data), with D resampled from the real members.
+  3. **Truncation:** model members outside the a-window [0.5th, 99.5th percentile of the real HCM members' a,
+     all sizes] are dropped.
+- Settings: τ0 ∈ {2, 5, 15, 50} Myr (2 added because 5 was at the grid edge) × interlopers on/off × core on/off.
+  The primary setting is everything on. The others show which bias matters.
+- Same statistic and choice rule as §9h (median of y ≤ 1; τ0 minimising the median |data − model| over the
+  families), applied to the primary setting. Also reported: whether any τ0 brings the median deviation below 0.05
+  ("the model fits" — otherwise the calibration is still not a fit).
+- **C5 consequence:** if the newly chosen τ0 differs from 5 Myr, rerun C5 `--phys` with it plus the big-parent core
+  (V_EJ = 118 m/s, a 100-km parent) and the same verdict rules as §9h. If it is 5 Myr, rerun only with the core
+  added. Either way, this rerun is the updated primary C5 statement, and §9h's run becomes superseded (kept).
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |
