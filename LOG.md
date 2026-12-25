@@ -705,3 +705,4 @@ disfavoured (P(T_BB <= T_real) <= 0.10) in 7-10/14: bright inner/middle(hi,lo), 
 dark pristine(hi,lo), plus bright_outer_hi or bright_pristine_hi in some variants; never dark/bright outer_lo,
 dark_outer_hi. Post hoc --blur (conc 1, lognormal K sigma 0.5): median T_BB ~ -4..+4, power 0/14 in every variant.
 Conclusion: Q1 via V statistics is limited by unknown V sharpness at 4 Gyr; not a born-small result.
+- 2026-12-25: Pre-registered V-blurring calibration (PLAN §9h): YORP-cycle ageing model, empirical check on 18 old families picks tau0, C5 rerun with physical Vs.

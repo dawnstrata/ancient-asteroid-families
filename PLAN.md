@@ -373,6 +373,41 @@ parents (born big) from one where they are a primordial background (born small)?
   ghost-free model (idea 6: halos/unmodelled structure), an exclusion of BS is NOT evidence for born big; only
   the BB side is interpreted.
 
+## 9h. V-blurring calibration — YORP-cycle ageing of synthetic families (pre-registered 2026-12-25, before any simulation)
+Why: C5 (§9g) discriminates born big from born small only if 4-Gyr Vs stay sharp (edge-piled, one K per family);
+with ad-hoc blur (uniform fill, ×/÷1.65 K scatter) it discriminates nowhere. This replaces the ad-hoc blur with
+physics, checks it against real old families, and reruns C5.
+Honest scope: a 1-D Monte Carlo of Yarkovsky drift with YORP spin cycles (the standard family-ageing approach),
+plus major-resonance edges; NOT a 4-Gyr N-body integration (infeasible). Weak-resonance diffusion is a bracket.
+- **A. Ageing model** (`src/v_blur.py`). Each fragment: da/dt = (K1/D)·cos γ(t), where K1/D is the maximum drift
+  of the V convention used throughout (K = C_to_K(1e-4·age_Gyr·(2.5/a)², pV)), so |Δa| ≤ K/D by construction.
+  YORP (averaged, Čapek–Vokrouhlický-type shape): dω/dt = s·(3cos²γ − 1)/(2τ_Y), dγ/dt = −sin(2γ)/(2ωτ_Y),
+  with ω in units of the initial typical rate, s = ±1 at random per cycle, τ_Y = τ0·(D/1 km)²·(a/2.5 au)².
+  Start: cos γ uniform in [−1, 1], ω log-uniform in [0.5, 2]. A cycle ends (new random cos γ, ω, s) when
+  ω < 0.05 or ω > 10. Ejection: δa0 = 2a·V_t/v_orb, V_t ~ N(0, (30 m/s)·(5 km/D)/√3). Members drifting out
+  of the sample region are redrawn (as §9g). Because the dynamics are self-similar, the model is tabulated once in
+  θ = age/τ_Y (final x = Δa_Yark/(K/D) and final sign of cos γ).
+  τ0 grid (YORP timescale of a 1-km body at 2.5 au): 5, 15, 50 Myr (bracketing literature values; centre 15).
+  Diffusion variant: an extra Gaussian a-random walk with σ = 0.01 au at 4 Gyr (∝ √t). Primary: none.
+- **B. Empirical check against real old families** (sets τ0). Families in the census with age ≥ 1 Gyr and
+  ≥ 500 members (18 families: Eos, Vesta, Flora, Euphrosyne, Tirela, Themis, Eunomia, Hygiea, Koronis, Witt,
+  Alauda, Welzenbach, Sylvia, Chloris, Ornamenta, Illyria, 1999 XT17, Pallas). Members with 3 ≤ D ≤ 20 km (WISE D, else H with the family pV). Vertex
+  a_c and envelope K95 from `families.fit_vertex` in D space; y = |a − a_c|·D/K95. Statistic: the median of y over
+  members with y ≤ 1 (0.79 for the old sharp model, U^0.35; 0.50 for uniform fill). The same statistic is
+  computed for each family's mock (model at the family's catalogue age, a_c, pV and real member D's; envelope
+  re-fitted the same way). Chosen τ0 = the grid value minimising the median |data − model| over the 18 families.
+  Caveats stated in advance: HCM membership truncates wide wings and adds interlopers; several catalogue ages
+  come from V slopes. So B decides τ0 only within the grid; it is not a measurement.
+- **C. C5 rerun with physical Vs.** `src/c5_mock_belts.py --phys TAU0 [--diff]`: born-big members placed by
+  model A (x and the spin sign from the final cos γ; retrograde = cos γ < 0), everything else exactly as §9g
+  (same samples, BS sims, n ∈ {60, 120, 240}, BB-old and BB-wide, 40 sims, same verdict rules).
+  Runs: chosen τ0 (primary), the other two τ0 (bracket), chosen τ0 + diffusion.
+- **Verdict on Q1 via V statistics:** primary run: born big disfavoured in ≥ 3 samples (discriminating and
+  P(T_BB ≤ T_real) ≤ 0.10) for ALL six BB variants → "born-big belts are disfavoured (given the ageing model)";
+  discriminating in ≤ 2 samples in all variants → "V statistics cannot test Q1"; otherwise mixed, reported per
+  variant. The bracket and diffusion runs are reported as robustness; a verdict that flips across them is
+  stated as τ0-dependent.
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |
