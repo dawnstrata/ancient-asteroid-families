@@ -353,6 +353,26 @@ D ≥ 100 km prograde 8/13 vs retrograde 1/10 "hydrated"; not replicable in SPHE
   Otherwise H3's "no difference" prediction stands for Gaia.
 - Exploratory (not tested): the same difference in D 20–50 and 10–20 km bins; band07 of positives 13, 19, 51.
 
+## 9g. C5 — born-big vs born-small mock belts (pre-registered 2026-12-25, before any mock was built)
+Question: can the pipeline tell a belt whose non-family small bodies are ALL fragments of ancient families of big
+parents (born big) from one where they are a primordial background (born small)?
+- Samples, statistic T (T_V + T_S, standardised by the born-small sims) and spin model: exactly idea 6
+  (`src/forward_ghosts.py`, the 14 stage-B samples).
+- Born small (BS): idea 6's ghost-free belt: real a, sizes permuted, spins from the edge-sorting model.
+- Born big (BB): every one of the sample's N bodies is replaced by a fragment of one of k ghost families with n
+  in-sample members each (k = N / n rounded up; n ∈ {60, 120, 240}). Fragment sizes are the sample's real sizes
+  permuted (same SFD as BS, so only the a–D structure differs). Family centres uniform in the region; members at
+  |a − a_c| = (K/D)·U^0.35, as `vshape.inject_family`; members falling outside the region are discarded and
+  redrawn. Spins as idea 6 (retrograde 0.66 inside a_c, 0.34 outside). Two age variants:
+  BB-old 3.5–4.5 Gyr (all families from the early belt) and BB-wide 2.0–4.5 Gyr.
+- 40 simulations per scenario per sample.
+- Outputs per sample: power = P(T_BB > 90th percentile of T_BS); P(T_BB ≤ T_real) (BB excluded at 90% if
+  ≤ 0.10) and P(T_BS ≥ T_real) (BS excluded if ≤ 0.10).
+- Interpretation rules: a sample discriminates if power ≥ 0.8 for that BB variant. Born big is disfavoured for a
+  sample only if it is excluded there AND the sample discriminates. Because 12/14 real samples already exceed the
+  ghost-free model (idea 6: halos/unmodelled structure), an exclusion of BS is NOT evidence for born big; only
+  the BB side is interpreted.
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |
