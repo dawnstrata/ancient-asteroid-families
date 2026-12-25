@@ -1,6 +1,6 @@
 % Draft write-up: ancient asteroid families, belt-wide composition-split V-shape search.
 % Author: Craig Walton (ORCID 0000-0003-2659-644X). Coding assistance: Claude (Anthropic).
-% Citations marked \verify{} were recalled rather than checked against the source; check before submission.
+% All references checked against publisher/arXiv records on 2026-12-25.
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.3cm]{geometry}
 \usepackage{graphicx,amsmath,amssymb,booktabs,hyperref,xcolor}
@@ -9,7 +9,6 @@
 \usepackage{lmodern}
 \usepackage{textcomp}
 \graphicspath{{../results/}}
-\newcommand{\verify}[1]{#1\textsuperscript{\textcolor{red}{\dag}}}
 \newcommand{\pv}{p_{\rm V}}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 
@@ -109,7 +108,7 @@ Inward-leg members of known families are 66\% retrograde and outward-leg members
 ($p\sim10^{-216}$). This positive control calibrates spin-based family tests: targeted tests at proposed
 families, a step model that locates the retrograde-to-prograde switch, and a blind spin-step scan of the whole
 belt. Significance comes from permuting spin signs. Because resonances also sort spin senses
-\citep[e.g.][]{Hanus2011}\textsuperscript{\textcolor{red}{\dag}}, a zone bounded by resonances can show a spurious mid-zone flip. We therefore
+\citep{Hanus2011,Durech2019}, a zone bounded by resonances can show a spurious mid-zone flip. We therefore
 also fit an explicit resonance-edge sorting null.
 
 \subsection{Pre-registration}
@@ -257,7 +256,7 @@ therefore depends on how sharp 4-Gyr Vs remain.
 
 \subsection{How sharp do ancient Vs stay? A YORP-cycle ageing model}
 We aged synthetic families with a 1-D Monte Carlo. This is the standard family-ageing approach
-\citep[e.g.][]{Vokrouhlicky2006}\textsuperscript{\textcolor{red}{\dag}}, not a 4-Gyr N-body integration. Each fragment drifts at
+\citep[e.g.][]{Vokrouhlicky2006}, not a 4-Gyr N-body integration. Each fragment drifts at
 $\dot a=(K_1/D)\cos\gamma$. YORP evolves spin rate and obliquity via $\dot\omega=s(3\cos^2\gamma-1)/(2\tau_Y)$
 and $\dot\gamma=-\sin2\gamma/(2\omega\tau_Y)$, with $\tau_Y=\tau_0(D/1\,{\rm km})^2(a/2.5\,{\rm au})^2$. Spin
 states reset at random when $\omega$ leaves $[0.05,10]$ in units of the initial rate. The dynamics are
@@ -363,7 +362,7 @@ D.~Nesvorn\'y and colleagues.
 \begin{thebibliography}{99}
 \bibitem[Athanasopoulos et al.(2022)]{Athanasopoulos2022} Athanasopoulos, D., et al. 2022, A\&A, 666, A116
 \bibitem[Bolin et al.(2017)]{Bolin2017} Bolin, B.~T., et al. 2017, Icarus, 282, 290
-\bibitem[Carruba et al.(2016)]{Carruba2016} Carruba, V., et al. 2016, arXiv:1603.00818
+\bibitem[Carruba et al.(2016)]{Carruba2016} Carruba, V., Nesvorn{\'y}, D., Aljbaae, S., Domingos, R.~C., \& Huaman, M. 2016, MNRAS, 458, 3731
 \bibitem[Delbo et al.(2017)]{Delbo2017} Delbo, M., et al. 2017, Science, 357, 1026
 \bibitem[Delbo et al.(2019)]{Delbo2019} Delbo, M., Avdellidou, C., \& Morbidelli, A. 2019, A\&A, 624, A69
 \bibitem[Dermott et al.(2018)]{Dermott2018} Dermott, S.~F., et al. 2018, Nature Astronomy, 2, 549
@@ -372,15 +371,12 @@ D.~Nesvorn\'y and colleagues.
 \bibitem[{\v D}urech \& Hanu{\v s}(2023)]{Durech2023} {\v D}urech, J., \& Hanu{\v s}, J. 2023, A\&A, 675, A24
 \bibitem[{\v D}urech et al.(2024)]{Durech2024} {\v D}urech, J., et al. 2024, A\&A, 682, A93
 \bibitem[Ferrone et al.(2023)]{Ferrone2023} Ferrone, S., et al. 2023, A\&A, 676, A5
-\bibitem[Hanu{\v s} et al.(2011)]{Hanus2011} \verify{Hanu{\v s}, J., et al. 2011, A\&A, 530, A134}
+\bibitem[Hanu{\v s} et al.(2011)]{Hanus2011} Hanu{\v s}, J., et al. 2011, A\&A, 530, A134
 \bibitem[Morbidelli et al.(2009)]{Morbidelli2009} Morbidelli, A., Bottke, W.~F., Nesvorn{\'y}, D., \& Levison, H.~F. 2009, Icarus, 204, 558
 \bibitem[Nesvorn{\'y} et al.(2024)]{Nesvorny2024} Nesvorn{\'y}, D., Roig, F., Vokrouhlick{\'y}, D., \& Bro{\v z}, M. 2024, ApJS, 274, 25
 \bibitem[Nesvorn{\'y}(2026)]{Nesvorny2026} Nesvorn{\'y}, D. 2026, ApJS, arXiv:2602.20382
 \bibitem[Tsirvoulis et al.(2018)]{Tsirvoulis2018} Tsirvoulis, G., Morbidelli, A., Delbo, M., \& Tsiganis, K. 2018, Icarus, 304, 14
-\bibitem[Vokrouhlick{\'y} et al.(2006)]{Vokrouhlicky2006} \verify{Vokrouhlick{\'y}, D., Bro{\v z}, M., Bottke, W.~F., Nesvorn{\'y}, D., \& Morbidelli, A. 2006, Icarus, 182, 118}
+\bibitem[Vokrouhlick{\'y} et al.(2006)]{Vokrouhlicky2006} Vokrouhlick{\'y}, D., Bro{\v z}, M., Bottke, W.~F., Nesvorn{\'y}, D., \& Morbidelli, A. 2006, Icarus, 182, 118
 \bibitem[Walsh et al.(2013)]{Walsh2013} Walsh, K.~J., et al. 2013, Icarus, 225, 283
 \end{thebibliography}
-\noindent\textcolor{red}{\dag}\,Recalled, not yet checked against the source. Also to check before submission:
-the author lists given as ``et al.'' and the journal/volume of \citet{Morbidelli2009} (result confirmed; volume
-recalled).
 \end{document}

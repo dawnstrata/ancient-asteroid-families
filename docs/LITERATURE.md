@@ -90,3 +90,12 @@ belt-wide search by them may appear soon. Speed and transparent nulls matter.
 | Ďurech & Hanuš 2023, A&A 675, A24 | ~8600 spin solutions from Gaia DR3 sparse photometry; our main spin source | [confirmed: VizieR] |
 | Ďurech et al. 2019 (A&A 631, A2, Lowell) and 2020 (A&A 643, A59, ATLAS) | additional spin models | [confirmed: VizieR] |
 → Our spin test (src/delbo_spin.py) is an independent re-test with Gaia DR3, Lowell and ATLAS poles. It is NOT the first spin test; samples partly overlap with Athanasopoulos+ 2022.
+
+### Checked for the paper draft (2026-12-25)
+| Ref | Finding | Tag |
+|---|---|---|
+| Hanuš et al. 2011, A&A 530, A134 (arXiv 1104.4114) | Pole latitudes of small (< 30 km) asteroids clustered toward ecliptic poles (YORP); larger ones show a prograde excess. Ďurech et al. 2019 (A&A 631, A2) credit it with the resonance-side spin-sense sorting. | [confirmed] |
+| Vokrouhlický, Brož, Bottke, Nesvorný, Morbidelli 2006, Icarus 182, 118–142 | Yarkovsky/YORP chronology of asteroid families (YORP-cycle family ageing). | [confirmed] |
+| Morbidelli, Bottke, Nesvorný, Levison 2009, Icarus 204, 558–573 | "Asteroids were born big" (volume/pages now confirmed). | [confirmed] |
+| Carruba, Nesvorný, Aljbaae, Domingos, Huaman 2016, MNRAS 458, 3731 | On the oldest asteroid families (journal now confirmed). | [confirmed] |
+| Ďurech et al. 2024, A&A 682, A93, Table 1 | 12 reliable YORP detections (used for tau0, PLAN §9j). | [confirmed] |

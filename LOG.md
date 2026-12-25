@@ -712,3 +712,4 @@ Conclusion: Q1 via V statistics is limited by unknown V sharpness at 4 Gyr; not 
 - 2026-12-25: Pre-registered §9j: tau0 from the 12 reliable YORP detections (Durech et al. 2024 Table 1).
 - 2026-12-25: §9j done. tau0 (P0 6 h) median 8.0 Myr (bootstrap 68% 4.9-18.9), range 1.8-87; P0 4 h: 12.0; 10 h: 4.8. C5 +core: yorp6h (primary) disfavoured 0,0,1,0,1,3 -> MIXED; phys8 3,4,3,5,6,4 (dark only); yorp4h 4,5,4,2,2,4; yorp10h all 0. Verdict: mixed; born big not excluded with realistic YORP diversity.
 - 2026-12-25: First full paper draft (paper/ancient_families_paper.tex, 10 pp; new fig results/fig_vblur.png via src/figures.py vblur). Refs marked with a dagger are recalled, to verify.
+- 2026-12-25: Paper references verified (Hanus 2011, Vokrouhlicky 2006, Morbidelli 2009 Icarus 204 558, Carruba 2016 MNRAS 458 3731); daggers removed.
