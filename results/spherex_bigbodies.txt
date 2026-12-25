@@ -21,6 +21,6 @@ H3 (pre-registered: no hydration difference by spin sense at D >= 100 km)
 C: S-type negatives measurable 13 of 40; hydrated 5 (fraction 0.38; need <= 0.15); median depth3 0.105
    positives: 51: 0.49±0.09 hydrated, 13: not measurable, 19: not measurable  -> FAIL
 
-Data yield (main sample, DR1): candidate exposures (all releases) per body median 190; DR1 exposures processed median 161; usable points median 47 (yield 0.32, 10-90%: 0.15-0.73); points in 2.75-3.0 um median 2
+Data yield (main sample, DR1): candidate exposures (from logs) per body median 190; DR1 exposures processed median 161; usable points median 47 (yield 0.32, 10-90%: 0.15-0.73); points in 2.75-3.0 um median 2
 
 Validation/controls FAILED: S1, S2 and H3 are not interpretable as hydration measurements.

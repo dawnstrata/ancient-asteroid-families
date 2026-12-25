@@ -1,0 +1,28 @@
+release check 1.9-2.4 um: median QR3/DR1 = 1.037 over 15 bodies
+release check 2.42-2.65 um: median QR3/DR1 = 1.024 over 12 bodies
+bodies with SPHEREx output: 329 of 431
+measurable (>= 3 points in band and continuum, flux sane): 25; dropped as confused: 0
+hydrated (depth3 >= 0.10 and > 2 sigma): 9 of 25 = 0.36; median depth3 0.120
+
+V: Spearman rho(depth3, band07) = +0.19 (one-sided p = 0.179, N = 25); hydrated fraction band07>=0.03: 0.33 (N=3) vs band07<0.01: 0.25 (N=16), Fisher p = 0.624  -> FAIL
+
+S1 hydrated fraction by zone:
+  inner       0/  1 = 0.00  median depth3 0.047
+  middle      3/  8 = 0.38  median depth3 0.102
+  pristine    1/  1 = 1.00  median depth3 0.237
+  outer       5/ 15 = 0.33  median depth3 0.143
+
+S2 Delbo leg: N = 0; depth3 = 
+   other inner-belt dark (N = 1): hydrated 0.00, median depth3 0.047
+
+H3 (pre-registered: no hydration difference by spin sense at D >= 100 km)
+  D >= 100 km  : prograde 1/3 hydrated, retrograde 0/2; diff +0.33; Fisher p = 1; permutation p = 1
+  D 50-100 (control): prograde 4/7 hydrated, retrograde 1/5; diff +0.37; Fisher p = 0.293; permutation p = 0.294
+  -> prediction holds (no difference)
+
+C: S-type negatives measurable 2 of 40; hydrated 0 (fraction 0.00; need <= 0.15); median depth3 -0.086
+   positives: 51: not measurable, 13: not measurable, 19: not measurable  -> FAIL
+
+Data yield (main sample, QR3): candidate exposures (from logs) per body median 111; QR3 exposures processed median 108; usable points median 18 (yield 0.30, 10-90%: 0.10-0.88); points in 2.75-3.0 um median 2
+
+Validation/controls FAILED: S1, S2 and H3 are not interpretable as hydration measurements.

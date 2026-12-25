@@ -220,8 +220,9 @@ def report(extra=()):
             cand[m_.group(1)] = int(m_.group(2))
     # n_cand (from logs) counts DR1 + QR3 candidates for most bodies; the DR1 analysis processed n_rows of them
     T["n_cand"] = T.number.astype(str).map(cand); T["yield"] = T.n / T.n_rows
-    P(f"\nData yield (main sample, DR1): candidate exposures (all releases) per body median {T.n_cand.median():.0f}; "
-      f"DR1 exposures processed median {T.n_rows.median():.0f}; usable points median {T.n.median():.0f} "
+    rl = "+".join("DR1" if r == "" else r.strip("_").upper() for r in RELEASES)
+    P(f"\nData yield (main sample, {rl}): candidate exposures (from logs) per body median {T.n_cand.median():.0f}; "
+      f"{rl} exposures processed median {T.n_rows.median():.0f}; usable points median {T.n.median():.0f} "
       f"(yield {T['yield'].median():.2f}, 10-90%: {T['yield'].quantile(.1):.2f}-{T['yield'].quantile(.9):.2f}); points in 2.75-3.0 um median {T.n_band.median():.0f}")
     V = V and C
     if not V:

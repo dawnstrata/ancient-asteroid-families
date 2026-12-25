@@ -680,3 +680,11 @@ Yield: median 161 DR1 exposures processed per body, 47 usable (0.32), median 2 p
 
 ## 2026-12-24 — 7c QR3 supplement pre-registered (PLAN §9e) before any QR3 photometry
 Detector-4 continuum 2.42-2.65, per-release normalisation, release-agreement check, QR3-alone = independent H3 replication.
+
+## 2026-12-25 — 7c verdict (PLAN §9e): controls FAILED again; H3 not replicable
+QR3 batch: 430/431 (stopped once at session teardown, relaunched; 2 disk-full failures at 15:00 from outside the
+project, retried). Release check ok (QR3/DR1 1.037 at 1.9-2.4 um, 1.024 at 2.42-2.65 um; 15/12 bodies).
+QR3 alone: 25 measurable; V rho +0.19 p 0.18 FAIL; negatives 0/2; positives none measurable -> C FAIL; H3 N=5.
+Pooled: 130 measurable; V rho +0.42 p 2.7e-7 PASS; negatives 1/13 (0.08) ok; 51 0.45±0.10 hydrated, 13 & 19 not
+measurable -> C FAIL. H3 pooled D>=100 8/13 vs 1/10 (Fisher 0.029), control none: by §9e not a finding (needs
+QR3-alone replication, which the data cannot provide). Yield label in the report now names the release(s).

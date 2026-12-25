@@ -200,8 +200,11 @@ docstring, all point the same way:
   pre-registration, no hydration-by-zone, Delbo or spin-sense result is claimed.
 - A post-hoc variant avoiding the detector boundary fixes the negatives ([`results/spherex_bigbodies_posthoc_d4.txt`](results/spherex_bigbodies_posthoc_d4.txt));
   a prograde-more-hydrated hint among D ≥ 100 km bodies (7/10 vs 1/7) is too small and post hoc to count.
-- Later SPHEREx quick-release images (QR3), which hold most images for many bodies, were skipped by a bug and are
-  the planned next step.
+- A pre-registered supplement with the later quick-release images (QR3) and a detector-safe continuum
+  ([`results/spherex_bigbodies_pooled.txt`](results/spherex_bigbodies_pooled.txt), [`results/spherex_bigbodies_qr3.txt`](results/spherex_bigbodies_qr3.txt))
+  fixes the S-type false positives, but two of three hydrated controls still have too few points, so the controls
+  fail again. QR3 alone is too thin (25 measurable bodies) to replicate the spin-sense hint. Verdict: public
+  SPHEREx data do not yet allow a controlled hydration survey of large asteroids.
 
 **Forward model of ghost families** ([`src/forward_ghosts.py`](src/forward_ghosts.py))
 - Rather than detecting families one at a time, I compare the whole-map V-shape and spin-step

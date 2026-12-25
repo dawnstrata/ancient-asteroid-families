@@ -1,4 +1,4 @@
-# STATUS — 2026-12-24 — idea 7b SPHEREx survey done (controls failed); nothing running
+# STATUS — 2026-12-25 — idea 7c (QR3) done: controls failed again; nothing running
 
 Public repo: https://github.com/dawnstrata/ancient-asteroid-families (pushed).
 
@@ -25,3 +25,9 @@ feature (Themis halo), Q1 primordial-fraction limits (`src/q1_primordial.py`). S
   supplement mode SPHEREX_COLLS=spherex_qr3,spherex_qr3_deep SPHEREX_SUFFIX=_qr3). 16 bodies have no DR1
   coverage; their 1-byte empty outputs were renamed results/spherex/<n>.blank (not deleted, not committed).
   Next options: QR3 supplement run (~1 day) with pre-registered detector-4 window; Gaia-band07 H3 test.
+
+- 2026-12-24 ~09:00: 7c QR3 batches launched: targets PID 22676 then relaunched (logs/spherex_qr3_part1.log, spherex_qr3.log), controls+51 PID 22677 (logs/spherex_controls_qr3.log). Env SPHEREX_COLLS=spherex_qr3,spherex_qr3_deep SPHEREX_SUFFIX=_qr3 must be set to resume. Then: src/spherex_bigbodies.py report_qr3 and report_pooled.
+- 2026-12-25 00:00: QR3 main batch had stopped at 370/431 (session teardown); relaunched, PID in ps.
+- 2026-12-25 03:00: QR3 run complete (430/431; 895 has 1 exposure, failed). report_qr3: 25 measurable, V FAIL, C FAIL.
+  report_pooled: V PASS, negatives pass, positives 13/19 unmeasurable -> C FAIL. H3 replication impossible. Pushed.
+  Next options: Gaia-band07 H3 test (pre-register first); write-up; other roadmap items.

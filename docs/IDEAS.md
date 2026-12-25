@@ -99,7 +99,14 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   interpretable. Post hoc (detector-4 continuum): negatives pass (0.10), positives still unmeasurable; H3 hint
   prograde 7/10 vs retrograde 1/7 hydrated (p ≈ 0.04–0.05, N = 17, retrogrades mostly outer belt): NOT a result.
   Next: (a) QR3 supplement (most bodies' images are QR3; skipped by a bug), with the detector-4 window
-  pre-registered; (b) a pre-registered Gaia-band07 version of H3 (no SPHEREx needed, larger N).  — TODO
+  pre-registered; (b) a pre-registered Gaia-band07 version of H3 (no SPHEREx needed, larger N).
+- 7c QR3 supplement (pre-registered PLAN §9e) — DONE 2026-12-25, CONTROLS FAILED AGAIN (data-limited null):
+  QR3 adds few exposures for most bodies (median 111 candidates, 18 usable; 2 in the band). QR3 alone: 25 measurable,
+  V fails (rho +0.19, p 0.18), positives unmeasurable -> the pre-registered independent H3 replication is impossible
+  (N = 5 at D >= 100 km). Pooled DR1+QR3 (releases agree to 2-4%): V passes (rho +0.42, p 3e-7), S-type negatives
+  pass (1/13), but (13) and (19) remain unmeasurable -> C FAIL. Pooled H3 8/13 vs 1/10 (p 0.03) rests mostly on the
+  already-seen DR1 data: not a finding. SPHEREx public data cannot settle H3 for now. Remaining route: (b), or a
+  later SPHEREx release with more 2.75-3.0 um coverage.  — (a) DONE; (b) TODO
 
 ## Smaller follow-ups noted along the way
 - Spin-step attribution of the remaining unexplained V-features (inner 2.41, bright inner 2.17–2.24,
