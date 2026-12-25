@@ -179,4 +179,30 @@ def check_sel():
 
 
 if __name__ == "__main__":
-    {"table": build_table, "check": check, "check_sel": check_sel}[sys.argv[1]]()
+    if sys.argv[1] != "yorp":
+        {"table": build_table, "check": check, "check_sel": check_sel}[sys.argv[1]]()
+
+
+# ---- PLAN §9j: tau0 from measured YORP accelerations (Durech et al. 2024 Table 1; orbits from JPL SBDB) ----
+def tau0_emp(P0_h=6.0):
+    d = pd.read_csv(ROOT / "data" / "yorp_detections.csv")
+    w0 = 2 * np.pi / (P0_h / 24.0)                                   # rad/day
+    c = np.cos(np.radians(d.obliquity_deg))
+    tauY = w0 * np.abs(3 * c ** 2 - 1) / (2 * d.upsilon_1e8_rad_d2 * 1e-8) / 365.25e6   # Myr
+    return d.assign(tau0=tauY / (d.D_km ** 2 * (d.a / 2.5) ** 2 * np.sqrt(1 - d.e ** 2)))
+
+
+def yorp_report():
+    rng = np.random.default_rng(5); out = []
+    for P0 in (6.0, 4.0, 10.0):
+        d = tau0_emp(P0); t = d.tau0.values
+        bs = [np.median(rng.choice(t, len(t))) for _ in range(10000)]
+        if P0 == 6.0:
+            out.append(d[["name", "D_km", "a", "e", "obliquity_deg", "upsilon_1e8_rad_d2", "tau0"]].round(3).to_string(index=False))
+        out.append(f"P0 = {P0:g} h: median tau0 = {np.median(t):.2f} Myr (68% bootstrap {np.quantile(bs, .16):.2f}-{np.quantile(bs, .84):.2f}); "
+                   f"range {t.min():.2f}-{t.max():.2f}; geometric mean {np.exp(np.mean(np.log(t))):.2f}")
+    print("\n".join(out)); (ROOT / "results" / "v_blur_yorp.txt").write_text("\n".join(out) + "\n")
+
+
+if __name__ == "__main__" and sys.argv[1] == "yorp":
+    yorp_report()

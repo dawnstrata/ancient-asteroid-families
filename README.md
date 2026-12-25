@@ -321,3 +321,15 @@ Prior work is reviewed in [`docs/LITERATURE.md`](docs/LITERATURE.md).
   belts disfavoured, given the ageing model".
 - Post-hoc robustness at the equally good τ0 = 5 and 2 Myr: mixed (0–5 samples) and none (0 samples). So the
   Q1 answer is set by the YORP timescale of km-sized bodies, which these data cannot fix. Q1 remains open.
+
+**τ0 from measured YORP spin-ups (pre-registered)** ([`results/v_blur_yorp.txt`](results/v_blur_yorp.txt), [`results/c5_mock_belts_yorp6h_core.txt`](results/c5_mock_belts_yorp6h_core.txt))
+- The 12 reliable YORP detections (Ďurech et al. 2024, A&A 682, A93, Table 1; orbits from JPL SBDB), scaled
+  to a 1-km body at 2.5 au, give τ0 = 8 Myr (median; 68% interval 5–19 Myr; individual values 1.8–87 Myr),
+  right in the range where the C5 verdict flips.
+- Primary run (each fragment gets its own τ0 from the 12 measured values): **mixed**. Born big is disfavoured in
+  0–1 samples for five of the six variants and in 3 dark samples for the largest, widest-age one.
+- With one τ0 = 8 Myr for every fragment: born big disfavoured in 3–6 dark samples in all variants. Brackets
+  (rotation scale 4 h / 10 h): mixed / none.
+- So with realistic YORP diversity, belts made only of ancient big-parent fragments are not excluded by
+  V-shape statistics. Q1 stays open; the strongest hint against born big comes from the dark inner and middle
+  belt. Caveat: YORP detections favour strong YORP, and NEAs are smaller than the sample bodies.

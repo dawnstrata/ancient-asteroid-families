@@ -28,12 +28,17 @@ if BLUR:
 # PLAN §9h (pre-registered 2026-12-25): physical Vs from the YORP-cycle ageing model (src/v_blur.py).
 # --phys TAU0 [--diff]; output in results/c5_phys<TAU0>[_diff]/.
 PHYS = float(sys.argv[sys.argv.index("--phys") + 1]) if "--phys" in sys.argv else None
+# PLAN §9j: --yorp P0 -> each fragment draws its own tau0 from the 12 measured-YORP values (rotation scale P0 hours)
+YORP = float(sys.argv[sys.argv.index("--yorp") + 1]) if "--yorp" in sys.argv else None
+if YORP is not None:
+    PHYS = 0.0
 DIFF = "--diff" in sys.argv
 CORE = "--core" in sys.argv   # PLAN §9i: big-parent ejection core, V_EJ = 118 m/s (100-km parent)
 TAG = ""
 if PHYS is not None:
     import v_blur as VB
-    TAG = f"_phys{int(PHYS)}{'_diff' if DIFF else ''}{'_core' if CORE else ''}"
+    TAG = (f"_yorp{YORP:g}h" if YORP is not None else f"_phys{int(PHYS)}") + f"{'_diff' if DIFF else ''}{'_core' if CORE else ''}"
+    TAU_EMP = VB.tau0_emp(YORP).tau0.values if YORP is not None else None
     OUT = ROOT / "results" / f"c5{TAG}"; OUT.mkdir(parents=True, exist_ok=True)
 elif BLUR:
     TAG = "_blur"
@@ -69,12 +74,12 @@ def run(job):
             acT = rng.uniform(a0, a1); gyr = rng.uniform(*ages)
             K = float(vs.C_to_K(gyr * 1e-4 * (2.5 / acT) ** 2, pV))
             if PHYS is not None:
-                ai, rr = VB.displace(rng, acT, Dp[idx], gyr, pV, PHYS, DIFF, vej=118.0 if CORE else VB.VEJ)
+                ai, rr = VB.displace(rng, acT, Dp[idx], gyr, pV, rng.choice(TAU_EMP, len(idx)) if YORP is not None else PHYS, DIFF, vej=118.0 if CORE else VB.VEJ)
                 for _ in range(1000):   # redraw members that land outside the region (as §9g)
                     bad = ~((ai > a0) & (ai < a1))
                     if not bad.any():
                         break
-                    ai[bad], rr[bad] = VB.displace(rng, acT, Dp[idx][bad], gyr, pV, PHYS, DIFF, vej=118.0 if CORE else VB.VEJ)
+                    ai[bad], rr[bad] = VB.displace(rng, acT, Dp[idx][bad], gyr, pV, rng.choice(TAU_EMP, int(bad.sum())) if YORP is not None else PHYS, DIFF, vej=118.0 if CORE else VB.VEJ)
                 else:
                     ai[bad] = rng.uniform(a0, a1, bad.sum())
                 A[idx] = ai; R_[idx] = rr.astype(float)
@@ -137,7 +142,7 @@ if __name__ == "__main__":
     if "--report" in sys.argv:
         report(); sys.exit()
     jobs = [(c, r, s) for c in ("dark", "bright") for r in R.SLABS for s in R.SLABS[r]]
-    np_ = [x for i, x in enumerate(sys.argv[1:], 1) if x.isdigit() and sys.argv[i - 1] != "--phys"]
+    np_ = [x for i, x in enumerate(sys.argv[1:], 1) if x.isdigit() and sys.argv[i - 1] not in ("--phys", "--yorp")]
     with Pool(int(np_[0]) if np_ else 6) as pool:
         for r in pool.imap_unordered(run, jobs):
             print(time.strftime("%F %T"), *r, flush=True)

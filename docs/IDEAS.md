@@ -136,4 +136,7 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   "disfavoured given the ageing model"). Post hoc tau0 5: mixed; tau0 2: no discrimination. Q1 hinges on tau0.
   Possible follow-up: constrain tau0 from measured YORP accelerations of km-sized NEAs (rough recalled values
   suggest ~3-30 Myr in this model's units; needs care with the model's normalisation).
+  — DONE 2026-12-25 (PLAN §9j): 12 Durech+2024 YORP detections -> tau0 median 8 Myr (68% 5-19; spread 1.8-87).
+  C5 primary (per-fragment tau0 draws): MIXED (disfavoured 0,0,1,0,1,3); single 8 Myr: disfavoured 3-6 dark samples
+  in all variants; P0 brackets 4 h mixed / 10 h none. Born big not excluded once YORP diversity is included. Q1 open.
 - Write-up (RNAAS-length note or paper).  — TODO

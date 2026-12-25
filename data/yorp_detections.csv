@@ -1,13 +1,13 @@
-number,name,upsilon_1e8_rad_d2,err,P_h,D_km,obliquity_deg,source
-1620,Geographos,1.14,0.03,5.2233360,2.56,154,Durech et al. 2024 A&A 682 A93 Table 1
-1685,Toro,0.33,0.03,10.197826,3.5,160,Durech et al. 2024 A&A 682 A93 Table 1
-1862,Apollo,4.94,0.09,3.0654226,1.55,163,Durech et al. 2024 A&A 682 A93 Table 1
-2100,Ra-Shalom,0.29,0.2,19.820072,2.3,158,Durech et al. 2024 A&A 682 A93 Table 1
-3103,Eger,1.1,0.5,5.710156,1.78,176,Durech et al. 2024 A&A 682 A93 Table 1
-10115,1992 SK,8.3,0.6,7.320232,1.0,161,Durech et al. 2024 A&A 682 A93 Table 1
-25143,Itokawa,3.54,0.38,12.132371,0.32,178,Durech et al. 2024 A&A 682 A93 Table 1
-54509,YORP,350,35,0.20290020,0.114,173,Durech et al. 2024 A&A 682 A93 Table 1
-68346,2001 KZ66,8.43,0.69,4.985997,0.797,159,Durech et al. 2024 A&A 682 A93 Table 1
-101955,Bennu,6.34,0.91,4.296057,0.490,178,Durech et al. 2024 A&A 682 A93 Table 1
-138852,2000 WN10,5.5,0.7,4.4636677,0.3,10,Durech et al. 2024 A&A 682 A93 Table 1
-161989,Cacus,1.86,0.09,3.7550527,1.0,179,Durech et al. 2024 A&A 682 A93 Table 1
+number,name,upsilon_1e8_rad_d2,err,P_h,D_km,obliquity_deg,source,a,e
+1620,Geographos,1.14,0.03,5.223336,2.56,154,Durech et al. 2024 A&A 682 A93 Table 1,1.25,0.336
+1685,Toro,0.33,0.03,10.197826,3.5,160,Durech et al. 2024 A&A 682 A93 Table 1,1.37,0.436
+1862,Apollo,4.94,0.09,3.0654226,1.55,163,Durech et al. 2024 A&A 682 A93 Table 1,1.47,0.56
+2100,Ra-Shalom,0.29,0.2,19.820072,2.3,158,Durech et al. 2024 A&A 682 A93 Table 1,0.832,0.436
+3103,Eger,1.1,0.5,5.710156,1.78,176,Durech et al. 2024 A&A 682 A93 Table 1,1.4,0.354
+10115,1992 SK,8.3,0.6,7.320232,1.0,161,Durech et al. 2024 A&A 682 A93 Table 1,1.25,0.325
+25143,Itokawa,3.54,0.38,12.132371,0.32,178,Durech et al. 2024 A&A 682 A93 Table 1,1.32,0.28
+54509,YORP,350.0,35.0,0.2029002,0.114,173,Durech et al. 2024 A&A 682 A93 Table 1,1.01,0.23
+68346,2001 KZ66,8.43,0.69,4.985997,0.797,159,Durech et al. 2024 A&A 682 A93 Table 1,1.51,0.417
+101955,Bennu,6.34,0.91,4.296057,0.49,178,Durech et al. 2024 A&A 682 A93 Table 1,1.13,0.204
+138852,2000 WN10,5.5,0.7,4.4636677,0.3,10,Durech et al. 2024 A&A 682 A93 Table 1,1.0,0.298
+161989,Cacus,1.86,0.09,3.7550527,1.0,179,Durech et al. 2024 A&A 682 A93 Table 1,1.12,0.214
