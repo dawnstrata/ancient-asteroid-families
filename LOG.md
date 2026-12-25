@@ -698,3 +698,10 @@ Exploratory: all D>=100 incl. seen diff +0.0044 p 0.19 (the hint is carried by s
 Post-hoc power: 60% vs 10% with +0.03 detected 266/300 = 0.89. H3 no-difference prediction stands; idea 7 closed.
 
 ## 2026-12-25 — C5 mock belts pre-registered (PLAN §9g)
+
+## 2026-12-25 — C5 verdict (PLAN §9g)
+Pre-registered (sharp Vs, conc 0.35, no K scatter): power >= 0.8 in 13-14/14 samples per variant; born big
+disfavoured (P(T_BB <= T_real) <= 0.10) in 7-10/14: bright inner/middle(hi,lo), dark inner/middle(hi,lo),
+dark pristine(hi,lo), plus bright_outer_hi or bright_pristine_hi in some variants; never dark/bright outer_lo,
+dark_outer_hi. Post hoc --blur (conc 1, lognormal K sigma 0.5): median T_BB ~ -4..+4, power 0/14 in every variant.
+Conclusion: Q1 via V statistics is limited by unknown V sharpness at 4 Gyr; not a born-small result.

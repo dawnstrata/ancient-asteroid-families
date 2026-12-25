@@ -116,5 +116,11 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
 ## Smaller follow-ups noted along the way
 - Spin-step attribution of the remaining unexplained V-features (inner 2.41, bright inner 2.17–2.24,
   middle 2.743 S).  — TODO
-- C5 synthetic born-big / born-small mock belts through the pipeline (Q1).  — TODO
+- C5 synthetic born-big / born-small mock belts through the pipeline (Q1).  — DONE 2026-12-25 (PLAN §9g):
+  pre-registered result: with V-shapes as sharp as our injection model, born big (all non-family D ≤ 50 km bodies
+  = fragments of 2–4.5 Gyr families) is disfavoured in 7–10/14 samples (all inner and middle, pristine; never the
+  outer belt), with power ≥ 0.8 almost everywhere. Post-hoc robustness: with blurred Vs (uniform fill, ×/÷1.65 K
+  scatter) born-big belts are indistinguishable from born small (0/14 samples discriminate). So V-shape statistics
+  settle Q1 only if ancient Vs stay sharp; that is the open physical question (Delbo's family suggests some do).
+  Possible follow-up: calibrate V blurring with N-body+YORP ageing of a synthetic family to 4 Gyr.
 - Write-up (RNAAS-length note or paper).  — TODO

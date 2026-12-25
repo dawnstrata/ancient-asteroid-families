@@ -290,3 +290,13 @@ src/chain_M3_M5.sh                            # stage A, B, candidates, injectio
 Craig Walton ([ORCID 0000-0003-2659-644X](https://orcid.org/0000-0003-2659-644X)), with Claude (Anthropic) as
 coding assistant. Code: MIT ([`LICENSE`](LICENSE)). Results: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)).
 Prior work is reviewed in [`docs/LITERATURE.md`](docs/LITERATURE.md).
+
+**C5: born-big vs born-small mock belts (pre-registered; result hinges on V sharpness)** ([`src/c5_mock_belts.py`](src/c5_mock_belts.py), [`results/c5_mock_belts.txt`](results/c5_mock_belts.txt), [`results/c5_mock_belts_blur.txt`](results/c5_mock_belts_blur.txt))
+- Mock belts where every small non-family asteroid is a fragment of an ancient (2–4.5 Gyr) family of a big parent
+  ("born big") are compared with a structureless background ("born small"), using the same map statistic as the
+  forward model.
+- If ancient families keep V-shapes as sharp as young ones, born big is disfavoured in 7–10 of 14 samples (inner,
+  middle and pristine belt; not the outer belt).
+- If their Vs are blurred (members spread through the V, scatter in the Yarkovsky width), born-big belts look like
+  born-small ones in every sample. The V-shape method alone therefore cannot answer Q1 until the sharpness of
+  4-Gyr-old Vs is known.
