@@ -431,6 +431,22 @@ in the mock families and re-chooses τ0.
   (V_EJ = 118 m/s, a 100-km parent) and the same verdict rules as §9h. If it is 5 Myr, rerun only with the core
   added. Either way, this rerun is the updated primary C5 statement, and §9h's run becomes superseded (kept).
 
+## 9j. τ0 from measured YORP spin accelerations (pre-registered 2026-12-25, before τ0 was computed)
+Why: §9i showed old-family V profiles cannot pin τ0 (2–50 Myr fit equally), and the C5 verdict flips with τ0.
+- Data: the 12 "highly reliable" YORP detections in Ďurech et al. 2024 (A&A 682, A93), Table 1: υ, P, D, ε
+  (numbers only, stored in `data/yorp_detections.csv` with the reference). Orbits (a, e) from JPL SBDB.
+  The two "possible, weak" cases are excluded.
+- Mapping to the model: |dω/dt| = (ω0/τ_Y)·|3cos²ε − 1|/2, so τ_Y,i = ω0·|3cos²ε_i − 1| / (2|υ_i|), and
+  τ0,i = τ_Y,i / [D_i² (a_i/2.5)² √(1 − e_i²)] (YORP ∝ 1/(D² a² √(1−e²)); density differences ignored).
+  ω0 = 2π/P0 with P0 = 6 h (typical rotation of few-km main-belt asteroids); P0 = 4 and 10 h as brackets.
+- Estimates: the median of τ0,i, with a bootstrap 68% interval.
+- C5 runs (+ core, §9i), same verdict rules as §9h:
+  primary = each fragment draws its own τ0 from the 12 empirical τ0,i (YORP efficiency really varies
+  ~40× between bodies); secondary = the single median τ0; brackets = per-fragment draws at P0 = 4 and 10 h.
+- Stated caveats: YORP detections favour strong YORP (small, fast, near-Earth bodies), which biases τ0 low;
+  NEA sizes (0.1–3.5 km) are below the 3–50 km of the samples, so D² scaling is extrapolated; the averaged YORP
+  shape of the model is a simplification.
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |
