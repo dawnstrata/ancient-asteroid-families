@@ -1,0 +1,368 @@
+%% Ancient asteroid families -- PSJ submission draft (AASTeX v7).
+%% Author: Craig Walton (ORCID 0000-0003-2659-644X). Coding assistance: Claude (Anthropic).
+%% All references checked against publisher/arXiv records on 2026-12-25.
+\documentclass[twocolumn,linenumbers]{aastex701}
+\usepackage{textcomp}
+\graphicspath{{../results/}}
+\newcommand{\pv}{p_{\rm V}}
+
+\shorttitle{Ghost families and the born-big question}
+\shortauthors{Walton}
+
+\begin{document}
+\title{Ghost families and the born-big question: a composition-split, belt-wide Yarkovsky V-shape search of the main asteroid belt}
+
+\author[orcid=0000-0003-2659-644X]{Craig Walton}
+\affiliation{AFFILIATION TO BE ADDED}
+\email{EMAIL TO BE ADDED}
+
+\begin{abstract}
+Old collisional families disperse until they no longer stand out as clusters in orbital elements, but
+Yarkovsky drift leaves a ``V'' in proper semimajor axis $a$ against $1/D$. We searched the whole main belt for
+such ancient (``ghost'') families. The search used 1.25 million proper elements, NEOWISE diameters and Gaia DR4
+reflectance spectra, and was split into seven composition classes and by inclination. Detection thresholds come
+from size-permuted catalogues plus a position-contrast test fixed before the main run. Sensitivity comes from
+27{,}264 injected families, and is reported as the excess over what the real map gives with nothing injected.
+(1) Sensitivity to 3--4~Gyr families is low: belt-averaged excess efficiency is 0.13 for 120-member families at
+4~Gyr, and essentially zero in the inner belt. Candidate V-shapes are dominated by the halos of large old
+families; the strongest new feature (3.117~au, dark) is the outer halo of Themis. (2) A whole-map forward model
+limits the pristine zone (2.82--2.96~au) to fewer than 2--3 ancient 120-member families per inclination slab.
+(3) Spin poles (${\sim}36$k, Gaia DR4 plus light-curve inversion) are the most powerful independent test. Dark
+non-family bodies inside the inward leg of the proposed 4~Gyr \citet{Delbo2017} family are 73\% retrograde
+(146/201; $p=5\times10^{-11}$), with the spin-sense flip at 2.358~au. A blind spin-step scan also recovers this
+step, but resonance-edge sorting weakens its uniqueness. (4) To test whether asteroids were ``born big'', we
+built mock belts in which every small non-family body is a fragment of an ancient big-parent family. We aged
+the families with a Yarkovsky--YORP spin-cycle model, calibrated against 18 known old families once membership
+selection is modelled. We then set the YORP timescale from the 12 published YORP detections
+($\tau_0=8$~Myr, 68\% range 5--19~Myr for a 1-km body at 2.5~au). The test turns out to hinge on that timescale:
+with realistic body-to-body YORP diversity, born-big belts are not excluded. V-shape statistics alone cannot
+yet decide how asteroids were born. Every test was pre-registered, and the nulls are reported in full.
+\end{abstract}
+
+%% UAT keywords: check names and add IDs from https://astrothesaurus.org before submission.
+\keywords{Main belt asteroids --- Asteroid dynamics --- Yarkovsky effect --- Asteroid rotation --- Planetesimals}
+
+\section{Introduction}
+Collisional families record the breakup history of the asteroid belt. Young families are compact clusters in
+proper elements. Old ones are spread by Yarkovsky drift, whose rate scales roughly as $1/D$. Members therefore
+fill a V-shaped region $|a-a_c|\le K/D$ about the parent's semimajor axis $a_c$, with $K$ growing with age.
+\citet{Walsh2013} used V-shapes to split the dark Nysa--Polana complex. \citet{Bolin2017} formalised a V-border
+detector in $(a,1/D)$ that does not need clustering in eccentricity or inclination, and proposed searching for
+$>2$~Gyr families. \citet{Delbo2017} applied it to dark inner-belt asteroids after removing known families. They
+reported a ${\sim}4$~Gyr family with vertex near 2.366~au and argued that bodies outside every V are surviving
+planetesimals, mostly larger than ${\sim}35$~km, as expected if asteroids were ``born big''
+\citep{Morbidelli2009}. Later work found further ancient inner-belt families among X-types \citep{Delbo2019} and
+S-types \citep{Ferrone2023}. \citet{Dermott2018} argued from size--orbit correlations that nearly all inner-belt
+asteroids derive from a few families, known or ghost.
+
+Every published V-shape search for ancient families covers the inner belt only. Ferrone et al. name the
+belt-wide extension as future work. Here we carry out that extension with three features. First, uniform modern
+inputs: proper elements for 1.25~M asteroids \citep{Nesvorny2024}, the 2026 census of 335 families with V-shape
+constants \citep{Nesvorny2026}, NEOWISE diameters, and Gaia DR4 spectra. Second, controls and detection rules
+fixed before the main runs, with sensitivity from injections reported as an excess over the real-map rate.
+Third, spin poles as an independent family test: YORP drives family members to extreme obliquities, so members
+inward of the vertex spin retrograde and members outward spin prograde.
+
+We address two questions. \textbf{Q1:} were asteroids born big or born small, as reflected in the population of
+non-family bodies? \textbf{Q2:} how many ancient families survive, and how old are they? The answer to Q2 is
+mostly a set of upper limits. For Q1 we show that the outcome rests on a single, poorly known physical quantity.
+
+\section{Data}
+\begin{itemize}
+\item \textbf{Proper elements:} synthetic proper $a$, $e$, $\sin i$ and $H$ for 1.25~M asteroids
+  \citep{Nesvorny2024}.
+\item \textbf{Families:} the 335-family census with ages, albedos, parent sizes and V-shape constants
+  $C_0$ \citep{Nesvorny2026}, plus the AstDyS family list.
+\item \textbf{Diameters and albedos:} 135k NEOWISE-dominated values from JPL SBDB.
+\item \textbf{Composition:} Gaia DR4 mean reflectance spectra for 100{,}648 asteroids. Combined with albedo,
+  they define classes C, D, S, X and V, plus broad dark/bright classes split at $\pv\approx0.1$.
+\item \textbf{Spin poles:} light-curve-inversion solutions from Gaia DR3 sparse photometry
+  \citep{Durech2023}, Lowell \citep{Durech2019} and ATLAS \citep{Durech2020}, plus Gaia DR4 poles, about
+  36k asteroids in total. DR4 spin senses agree with Lowell and ATLAS for 95--96\% of common objects. Only
+  poles with $|\beta|\ge15^\circ$ are used.
+\end{itemize}
+
+\section{Method}
+\subsection{V-shape statistic and samples}
+For a trial vertex $a_c$ and width $K$, we compare object densities just inside and just outside the V border
+with an exact binomial test. Four configurations are used: fractional bands, fixed lobes of 0.03 and 0.056~au
+(after \citealt{Bolin2017} and \citealt{Delbo2017}), and a ``void'' statistic for empty space beyond the border.
+Each configuration is run on either leg alone and on both legs. Samples are 7 classes $\times$ 4 regions
+$\times$ inclination slabs, 49 jobs in all. Lower size limits follow the measured WISE completeness (50\% at
+$H\approx15$), and bodies with $D>50$~km are excluded as candidate planetesimals. Stage A scans everything.
+Stage B first removes each known family using its own $H$-based V envelope together with its $(e,\sin i)$
+cloud.
+
+\subsection{Controls, detection rule and injections}
+Two hundred size-permuted catalogues per job set the 95\% global-maximum threshold of each configuration. On
+real belt data that threshold is exceeded almost everywhere: resonances, survey edges and family halos all make
+V-like density drops. A detection therefore also has to pass a \emph{contrast} test, beating 90\% of same-$K$
+boxes at all other vertices. This rule was fixed before stage B was run. Sensitivity comes from 27{,}264
+injected families: ages 1--4~Gyr, 15--120 in-sample members, two size-distribution slopes, and the measured
+selection function. We report the \emph{paired excess}, $P(\mathrm{det}\mid\mathrm{injected}) -
+P(\mathrm{det}\mid\mathrm{real\ map\ only})$ at the same position, because the rule fires at 0--61\% of
+positions even when nothing is injected.
+
+\subsection{Spin sense}
+Inward-leg members of known families are 66\% retrograde and outward-leg members 34\%
+($p\sim10^{-216}$). This positive control calibrates spin-based family tests: targeted tests at proposed
+families, a step model that locates the retrograde-to-prograde switch, and a blind spin-step scan of the whole
+belt. Significance comes from permuting spin signs. Because resonances also sort spin senses
+\citep{Hanus2011,Durech2019}, a zone bounded by resonances can show a spurious mid-zone flip. We therefore
+also fit an explicit resonance-edge sorting null.
+
+\subsection{Pre-registration}
+Every test after the first scan was written into the public plan (\texttt{PLAN.md}) and pushed before it was
+run: hypotheses, statistics, thresholds and interpretation rules. Post-hoc analyses are labelled as such
+throughout.
+
+\section{Results: sensitivity, candidates and limits (Q2)}
+\subsection{Known families and sensitivity}
+In stage A, 30\% of known families with $\ge50$ members and $K>0.1$ are recovered under the contrast rule,
+against a 10\% chance rate (Fig.~\ref{fig:recovery}). Recovery depends mainly on how many members a family has
+in the sample: about 5\% for 30--100 members and 50\% above 300. Belt-averaged paired-excess efficiencies are
+given in Table~\ref{tab:sens} and Fig.~\ref{fig:sens}. Ancient families are detectable only in uncrowded samples:
+S-types in the outer belt (${\approx}0.6$ at 4~Gyr) and D-types in the middle and outer belt (${\approx}0.3$).
+In the inner belt, and for bright and S-type bodies in the middle belt, sensitivity at 3--4~Gyr is essentially
+zero. Purer composition classes did not help: purity costs members, and member count drives detection.
+
+\begin{table}[t]\centering
+\caption{Belt-averaged paired-excess detection efficiency of injected families.}\label{tab:sens}
+\begin{tabular}{lcccc}\toprule
+Members in sample & 1 Gyr & 2 Gyr & 3 Gyr & 4 Gyr\\\midrule
+15 & 0.06 & 0.02 & 0.01 & 0.00\\
+30 & 0.16 & 0.08 & 0.04 & 0.01\\
+60 & 0.36 & 0.21 & 0.11 & 0.06\\
+120 & 0.57 & 0.37 & 0.22 & 0.13\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\textwidth]{fig_recovery_A.png}
+\caption{Blind recovery of known families in stage A under the pre-registered contrast rule, compared with
+the chance rate.}\label{fig:recovery}
+\end{figure}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig_sensitivity.png}
+\caption{Paired-excess sensitivity to injected families. Left: belt average against age. Right: 3--4~Gyr
+families with $\ge60$ members, by sample.}\label{fig:sens}
+\end{figure*}
+
+\subsection{Candidates}
+Stage B gives 75 candidates, against $6.4\pm1.5$ in null catalogues, grouping into 47 features
+(Fig.~\ref{fig:cand}). Twenty-four have mundane explanations: a mean-motion resonance, a region edge, or an
+implied age above 4.6~Gyr. Proximity to a known family vertex fires at the chance rate, so it is not used to
+explain candidates away. Twenty-three features remain unexplained, mostly at implied ages of 0.4--2~Gyr; four
+are at $\ge3$~Gyr. The strongest, a dark/C feature at $a_c\approx3.117$~au detected in all four
+configurations, is a genuine Yarkovsky divergence. Its spin sense flips at ${\sim}3.17$~au (global $p<0.003$),
+consistent with the flip measured the same way on Themis's own members (3.140~au). Its implied age (3.4~Gyr)
+also matches Themis. We attribute it to the extended halo of Themis. The general lesson is that removing known
+families by their V envelopes leaves the halos of old, large families, which then appear as new V-shapes.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig_candidates.png}
+\caption{Stage-B features against vertex position and implied age. Gray: explained (resonance, edge, or age
+above 4.6~Gyr). Colour: unexplained. Vertical lines mark major resonances.}\label{fig:cand}
+\end{figure*}
+
+\subsection{Upper limits}
+Treating every unexplained candidate conservatively as a possible ghost family, 90\% upper limits on hidden
+3--4~Gyr families exist in only 16 of 41 samples. Examples: fewer than ${\sim}3$ families of $\ge120$ members
+per slab among outer-belt S-types, and fewer than ${\sim}3$--8 among middle- and outer-belt D-types. The inner
+belt is unconstrained.
+
+A whole-map forward model does better. It compares the V-shape and spin-step structure of each stage-B sample
+with simulated belts containing $k$ planted 2.5--4.5~Gyr families, on a background with sizes permuted and
+spins drawn from the fitted edge-sorting model. It was validated on mocks (91\% coverage). In 12 of 14 samples
+the real maps carry more structure than ghost-free belts (halos, dynamics), so most limits are loose. In the
+pristine zone (2.82--2.96~au), however, there are fewer than 2--3 ancient families of 120 members per
+inclination slab, and fewer than 5--8 of 60 members. This dynamically quiet region is where paleo-families were
+predicted to remain recognisable \citep{Carruba2016,Tsirvoulis2018}. A joint V-plus-spin detector did not
+improve on the V-shape statistic alone (+0.07 excess efficiency at 4~Gyr with 60 members).
+
+\section{Results: spin-sense tests}
+\subsection{The Delbo et al.\ family}
+The Delbo family is not found blind, as expected from its measured sensitivity (${\sim}10\%$ at 4~Gyr with 60
+members). Targeted tests, each pre-registered, all support it (Fig.~\ref{fig:delbo}):
+\begin{itemize}
+\item \textbf{Spin sense.} Non-family dark bodies inside the inward leg are 73\% retrograde (146/201), against
+  52\% for bright bodies in the same region (Fisher $p=2\times10^{-7}$; binomial against 0.5,
+  $p=5\times10^{-11}$). This independently re-tests \citet{Athanasopoulos2022}, who found 31 of 46 retrograde;
+  the spin samples partly overlap.
+\item \textbf{Location.} A step model fitted to the spins alone puts the switch at 2.358~au (1$\sigma$
+  2.354--2.372; global $p<0.003$). This matches Delbo's 2.366~au, not neighbouring Polana (2.42) or
+  Eulalia (2.49). Separate checks rule out the young Erigone family's halo (the retrograde excess persists out
+  to $18\times$ Erigone's V width) and the Nysa--Polana complex (its members flip at 2.40--2.43~au).
+\item \textbf{Void.} For 5--50~km bodies, none lies beyond the V border where 4.4 are expected
+  (size-permutation $p=0.001$, best of 65 vertex positions).
+\end{itemize}
+The caveat is resonance-edge sorting. With it modelled, a step near 2.47~au fits comparably well, and with major
+resonances only the 2.36~au step is borderline ($p\approx0.05$). We therefore call the family supported, not
+confirmed.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig_delbo_spin.png}
+\caption{Spin sense of non-family asteroids around the Delbo et al.\ (2017) vertex: dark against bright, and the
+fitted step location.}\label{fig:delbo}
+\end{figure*}
+
+\subsection{Blind spin-step scan}
+Without being told where to look, a whole-belt spin-step scan recovers 89\% of the 45 known families with a
+measurable spin vertex (74\% at shifted positions). Among non-family bodies it finds the dark inner-belt step at
+2.372~au, i.e.\ the Delbo family recovered blind. Beyond that, unattributed steps are no more common than chance
+attribution predicts (30 against 26.6, $p=0.28$; with the edge-sorting null, 13 against 13.3). No new ancient
+family is found.
+
+\subsection{Quiet regions and the Cybele spin anomaly}
+In the Hungaria, Phocaea and Cybele zones, every V candidate is a known-family halo or a resonance-edge artefact.
+The dark Cybele sample is sensitive (72--90\% efficiency for 4~Gyr families of 60--120 members) and has no
+candidates. Non-family Cybele bodies show a sharp spin-sense flip near 3.41~au (about 75\% retrograde inward and
+85\% prograde outward). This holds in independent catalogues and at all sizes. A 1-D edge-sorting model fails to
+reproduce its sharpness. An N-body run (REBOUND with Jupiter, Saturn and accelerated Yarkovsky drift) does
+reproduce its location, at the midpoint of the effective zone, and its direction, though not its sharpness. We
+regard it as probably resonance-edge sorting, with residual tension, and not a family candidate.
+
+\section{Q1: born big or born small?}
+\subsection{Primordial fraction}
+A wide V absorbs almost every small body near it, so the raw share of bodies outside all Vs is partly geometry.
+We instead give a 90\% upper limit on the primordial fraction: bodies outside every family envelope, divided by
+what a background uniform in $a$ would leave there. Every non-family body is conservatively counted as
+primordial. With known families only, the fraction is unconstrained above ${\sim}15$--35~km in every class and
+region, and born small is excluded nowhere. Counting the Delbo family, dark inner-belt bodies are $\le8$--23\%
+primordial at 5--10~km and $\le10$--12\% at 10--15~km (Fig.~\ref{fig:q1}). This result rests on Delbo's V.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.8\textwidth]{fig_q1_primordial.png}
+\caption{90\% upper limits on the primordial (non-family) fraction of dark asteroids against size, with and
+without the Delbo et al.\ family.}\label{fig:q1}
+\end{figure}
+
+\subsection{Born-big against born-small mock belts}
+We next asked whether the whole-map statistic of the forward model can tell two kinds of belt apart, in the
+same 14 samples:
+\begin{itemize}
+\item \textbf{Born small (BS):} real $a$ values with sizes permuted.
+\item \textbf{Born big (BB):} every sample body replaced by a fragment of one of $k=\lceil N/n\rceil$ ancient
+  families ($n=60$, 120 or 240 in-sample members). Fragment sizes are the real sizes permuted, so only the
+  $a$--$D$ structure differs. Ages are 3.5--4.5~Gyr (``old'') or 2--4.5~Gyr (``wide'').
+\end{itemize}
+A sample discriminates if the BB statistic exceeds the 90th percentile of BS in at least 80\% of simulations.
+Born big is disfavoured in a sample if that sample discriminates and $P(T_{\rm BB}\le T_{\rm real})\le0.10$.
+Only the BB side is interpreted, because the real maps already exceed the structureless background.
+
+With members piled toward the V edges, as in the injection model, born big is disfavoured in 7--10 of 14
+samples. Those are the inner, middle and pristine samples, never the main outer-belt ones. In a post-hoc test
+with Vs blurred ad hoc (uniform fill, $K$ scattered by $\times/\div1.65$), no sample discriminates. The verdict
+therefore depends on how sharp 4-Gyr Vs remain.
+
+\subsection{How sharp do ancient Vs stay? A YORP-cycle ageing model}
+We aged synthetic families with a 1-D Monte Carlo. This is the standard family-ageing approach
+\citep[e.g.][]{Vokrouhlicky2006}, not a 4-Gyr N-body integration. Each fragment drifts at
+$\dot a=(K_1/D)\cos\gamma$. YORP evolves spin rate and obliquity via $\dot\omega=s(3\cos^2\gamma-1)/(2\tau_Y)$
+and $\dot\gamma=-\sin2\gamma/(2\omega\tau_Y)$, with $\tau_Y=\tau_0(D/1\,{\rm km})^2(a/2.5\,{\rm au})^2$. Spin
+states reset at random when $\omega$ leaves $[0.05,10]$ in units of the initial rate. The dynamics are
+self-similar in $\theta=\mathrm{age}/\tau_Y$ (Fig.~\ref{fig:vblur}a). Fragments fill the V uniformly while
+$\theta\ll1$. They pile up at the edges near $\theta\approx10$, once YORP has driven obliquities to extremes.
+After many cycles their drift becomes a random walk, so the V narrows and fills in.
+
+\textbf{Calibration against real families.} We measured how far toward the V edge the members of 18 known
+families older than 1~Gyr sit. Without selection effects in the mocks, real families are more centrally
+concentrated than any model (median edge statistic 0.36 against 0.57--0.74). Adding to the mocks what real
+membership lists contain resolves this: interlopers drawn from the real local background, wings cut at the
+real members' $a$ range, and an ejection core scaled to the parent's escape speed. Every $\tau_0$ from 2 to
+50~Myr then fits (median deviation 0.039--0.047). The concentrated look of real families is a selection effect,
+but as a result the old families cannot pin $\tau_0$.
+
+\textbf{YORP timescale from measured spin-ups.} The 12 reliable YORP detections compiled by
+\citet{Durech2024}, with orbits from JPL SBDB, scaled to a 1-km body at 2.5~au with a 6~h rotation scale, give
+$\tau_0=8$~Myr (median; bootstrap 68\% range 5--19~Myr). Individual values span 1.8--87~Myr, reflecting the
+${\sim}40\times$ spread in YORP efficiency between bodies. This median lies in the range where the C5 verdict
+flips (Fig.~\ref{fig:vblur}b):
+\begin{itemize}
+\item In the pre-registered primary run, each fragment draws its own $\tau_0$ from the 12 measured values. The
+  result is mixed: born big is disfavoured in 0--1 samples for five of the six variants, and in 3 dark samples
+  for the largest, widest-age variant.
+\item With a single $\tau_0=8$~Myr for every fragment, born big is disfavoured in 3--6 dark samples in all
+  variants.
+\item The rotation-scale brackets (4~h and 10~h) give mixed and null results.
+\end{itemize}
+Variation in YORP strength between bodies blurs ancient Vs enough that belts made entirely of big-parent
+fragments are not excluded. Two caveats cut in opposite directions. YORP detections favour strong YORP, which
+biases $\tau_0$ low. And the measured near-Earth asteroids (0.1--3.5~km) are smaller than the sample bodies
+(3--50~km), so the size scaling is an extrapolation.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig_vblur.png}
+\caption{(a) The YORP-cycle ageing model: fragment displacement as a fraction of the maximum Yarkovsky drift
+against the number of YORP timescales elapsed. (b) Number of samples (of 14) in which born-big belts are
+disfavoured, against the YORP timescale $\tau_0$. Bars show the range over the six family variants; markers show
+the median. The 15~Myr point was run without the ejection core. The shaded band is the 68\% range from measured
+YORP accelerations.}\label{fig:vblur}
+\end{figure*}
+
+\section{Negative results}
+For completeness, several further pre-registered tests gave nulls:
+\begin{itemize}
+\item \textbf{Obliquity clock.} A trend of pole extremity with family age (21 families, $\rho=+0.46$ with
+  light-curve poles only) disappears with Gaia DR4 poles (47 families, $\rho=+0.07$, $p=0.33$).
+\item \textbf{SPHEREx 3-\textmu m hydration of 431 large dark asteroids.} The 3-\textmu m depth correlates
+  with Gaia's 0.7-\textmu m band ($\rho=+0.36$, $p=3\times10^{-5}$). However, the pre-registered controls fail,
+  because of a calibration step at the 2.42~\textmu m detector boundary and too few points on the hydrated
+  control asteroids, both in DR1 and with the later QR3 images added.
+\item \textbf{Gaia 0.7-\textmu m test of a spin-sense hydration hint.} For 46 bodies not examined before, there
+  is no difference between prograde and retrograde rotators ($p=0.84$). The test had 89\% power for the hinted
+  effect.
+\end{itemize}
+
+\section{Discussion}
+\textbf{Q2.} With current surveys, the V-shape method cannot count ancient families belt-wide. The
+3--4~Gyr sensitivity is low wherever the belt is crowded, and candidate lists are dominated by halos of large old
+families. The useful constraints are local: the pristine-zone limit, the S-type and D-type limits, the absence of
+families in the dark Cybele zone, and the spin-supported Delbo family.
+
+\textbf{Q1.} Our mock belts show that a V-shape census can in principle separate born-big from born-small
+belts, but only if ancient Vs stay sharp. Whether they do depends on YORP in km-sized bodies. Measured YORP puts
+the typical timescale right at the transition, and body-to-body diversity tips the balance towards blurred Vs.
+The strongest hints against a purely born-big belt come from the dark inner and middle belt. The strongest hint
+for it is that, if the Delbo family is real, nearly all 5--15~km dark inner-belt bodies are family fragments.
+
+\textbf{Methodological lessons.}
+\begin{enumerate}
+\item A size-permutation null is necessary but not sufficient on real belt data; a position-contrast test is
+  needed.
+\item Raw injection efficiencies overstate sensitivity; report the excess over the real-map rate.
+\item Spin sense is the strongest independent family test, and fitting where the spin sense flips attributes
+  features to parents.
+\item Model membership selection before comparing V profiles of real families with models.
+\end{enumerate}
+
+\textbf{What would settle Q1.} Three things: YORP measurements for multi-km main-belt asteroids, which would
+remove the size extrapolation; spin poles for many more small bodies, from Rubin/LSST and Gaia; and a
+dynamically aged synthetic belt that includes resonance diffusion.
+
+\section{Conclusions}
+\begin{enumerate}
+\item A composition-split, belt-wide V-shape search with calibrated controls finds no new ancient family. Its
+  strongest new feature is the halo of Themis.
+\item The pristine zone hosts fewer than 2--3 ancient 120-member families per inclination slab (90\%).
+\item Spin senses support the 4-Gyr dark inner-belt family of \citet{Delbo2017}: 73\% retrograde on its inward
+  leg, with the flip at 2.358~au and blind recovery. Resonance-edge sorting leaves a caveat.
+\item Whether non-family asteroids are ancient fragments of big parents cannot yet be decided from V-shapes. The
+  answer depends on the YORP timescale of km-sized bodies, which measured YORP places right at the threshold.
+\end{enumerate}
+
+\section*{Data and code availability}
+All inputs are public. Code, pre-registrations (\texttt{PLAN.md}), logs and derived results are at
+\url{https://github.com/dawnstrata/ancient-asteroid-families} (code MIT; results CC~BY~4.0).
+
+\begin{acknowledgments}
+Software development and analysis were assisted by Claude (Anthropic). This work uses data from Gaia (ESA),
+NEOWISE/WISE (NASA/JPL), SPHEREx (NASA/IRSA), JPL SBDB, and the proper elements and family census of
+D.~Nesvorn\'y and colleagues.
+\end{acknowledgments}
+
+\facilities{Gaia, WISE, NEOWISE, SPHEREx}
+\software{REBOUND, REBOUNDx, NumPy, SciPy, pandas, Matplotlib, astropy}
+
+\bibliography{refs}{}
+\bibliographystyle{aasjournalv7}
+\end{document}
