@@ -62,7 +62,7 @@ def table():
     return _T
 
 
-def displace(rng, ac, D, age_gyr, pV, tau0, diff=False):
+def displace(rng, ac, D, age_gyr, pV, tau0, diff=False, vej=VEJ):
     """Physical displacement of fragments of size D (km) from a family at ac after age_gyr.
     Returns (a, retrograde flag)."""
     th_g, X, S = table()
@@ -71,7 +71,7 @@ def displace(rng, ac, D, age_gyr, pV, tau0, diff=False):
     j = np.clip(np.rint(np.interp(np.log10(age_gyr / tauY), np.log10(th_g), np.arange(len(th_g)))).astype(int), 0, len(th_g) - 1)
     r = rng.integers(0, X.shape[1], n); x = X[j, r]; sg = S[j, r]
     K = float(vs.C_to_K(age_gyr * 1e-4 * (2.5 / ac) ** 2, pV))
-    a = ac + x * K / D + 2 * ac * rng.normal(0, VEJ * (5.0 / D) / np.sqrt(3), n) / VORB
+    a = ac + x * K / D + 2 * ac * rng.normal(0, vej * (5.0 / D) / np.sqrt(3), n) / VORB
     if diff:
         a = a + rng.normal(0, SIG_DIFF * np.sqrt(age_gyr / 4.0), n)
     return a, sg < 0
@@ -124,5 +124,59 @@ def check():
     (ROOT / "results" / "v_blur_check.txt").write_text("\n".join(out) + "\n")
 
 
+def check_sel():
+    """PLAN §9i: mocks with ejection core, interlopers and a-window truncation."""
+    from catalog import family_table, load_families
+    out = []
+    def P(*x):
+        t = " ".join(map(str, x)); print(t); out.append(t)
+    ft = family_table(); fams = ft[(ft.age >= 1000) & (ft.nmem >= 500)].sort_values("nmem", ascending=False)
+    env = pd.read_csv(ROOT / "results" / "known_family_envelopes.csv").set_index("fin")
+    m = pd.read_parquet(ROOT / "data" / "merged.parquet", columns=["desig", "a", "e", "sini", "H", "D"])
+    allmem = set(load_families(unique=False).desig)
+    mem = load_families(unique=True).merge(m, on="desig", how="inner")
+    bg = m[~m.desig.isin(allmem)]
+    rng = np.random.default_rng(11); rows = []
+    T0 = (2.0, 5.0, 15.0, 50.0); SET = [(i, c) for i in (1, 0) for c in (1, 0)]
+    for _, f in fams.iterrows():
+        g0 = mem[mem.fin == f.fin]; lo, hi = np.quantile(g0.a, [0.005, 0.995])
+        dx = lambda d: np.where(d.D > 0, d.D, 1329 / np.sqrt(f.pV) * 10 ** (-d.H / 5))
+        g = g0.assign(Dx=dx(g0)); g = g[(g.Dx >= 3) & (g.Dx <= 20)]
+        if len(g) < 50:
+            continue
+        E = env.loc[f.fin]
+        b = bg[(bg.a > lo) & (bg.a < hi) & (np.abs(bg.e - E.e0) < 3 * E.se) & (np.abs(bg.sini - E.s0) < 3 * E.ss)]
+        b = b.assign(Dx=dx(b)); b = b[(b.Dx >= 3) & (b.Dx <= 20)]
+        sd, ac, K = stat(g.a.values, g.Dx.values)
+        Dp = f.Dpb if f.Dpb > 0 else 100.0; vesc = max(15.0, 1.18e-3 * Dp / 2 * 1e3)
+        row = dict(family=f["name"], N=len(g), N_int=len(b), vesc=round(vesc), data=round(sd, 3))
+        for (ii, cc) in SET:
+            nint = len(b) if ii else 0; nmod = max(int(0.3 * len(g)), len(g) - nint)
+            for t0 in T0:
+                sm = []
+                for _ in range(20):
+                    Dm = rng.choice(g.Dx.values, nmod)
+                    am, _r = displace(rng, ac, Dm, f.age / 1e3, f.pV, t0, vej=vesc if cc else VEJ)
+                    k = (am > lo) & (am < hi); am, Dm = am[k], Dm[k]
+                    if ii:
+                        am = np.concatenate([am, b.a.values]); Dm = np.concatenate([Dm, b.Dx.values])
+                    sm.append(stat(am, Dm)[0])
+                row[f"i{ii}c{cc}_{int(t0)}"] = round(float(np.median(sm)), 3)
+        rows.append(row); print(row, flush=True)
+    T = pd.DataFrame(rows); T.to_csv(ROOT / "results" / "v_blur_sel.csv", index=False)
+    P("§9i: old-family V sharpness (median y over y <= 1) with membership selection in the mocks")
+    P("columns iIcC_tau0: I = interlopers on/off, C = big-parent ejection core on/off; primary = i1c1\n")
+    P(T[["family", "N", "N_int", "vesc", "data"] + [f"i1c1_{int(t)}" for t in T0]].to_string(index=False))
+    P("\nmedian |data - model| per setting:")
+    for (ii, cc) in SET:
+        dev = {t: float(np.median(np.abs(T.data - T[f"i{ii}c{cc}_{int(t)}"]))) for t in T0}
+        P(f"  interlopers {'on ' if ii else 'off'} core {'on ' if cc else 'off'}: " + ", ".join(f"{int(k)}: {v:.3f}" for k, v in dev.items())
+          + f"   model medians " + ", ".join(f"{T[f'i{ii}c{cc}_{int(t)}'].median():.3f}" for t in T0))
+    dev = {t: float(np.median(np.abs(T.data - T[f"i1c1_{int(t)}"]))) for t in T0}; best = min(dev, key=dev.get)
+    P(f"\nCHOSEN tau0 (primary setting) = {best:g} Myr; median deviation {dev[best]:.3f} -> "
+      f"{'model FITS (< 0.05)' if dev[best] < 0.05 else 'still NOT a fit (>= 0.05)'}; data median {T.data.median():.3f}")
+    (ROOT / "results" / "v_blur_sel.txt").write_text("\n".join(out) + "\n")
+
+
 if __name__ == "__main__":
-    {"table": build_table, "check": check}[sys.argv[1]]()
+    {"table": build_table, "check": check, "check_sel": check_sel}[sys.argv[1]]()

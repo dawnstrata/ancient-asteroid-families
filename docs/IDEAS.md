@@ -130,4 +130,10 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   gives sharp Vs and 5-10 disfavoured, but fits real families worse. Q1 via V statistics: not settled.
   Possible follow-up: model the real families' membership selection (HCM cut + interlopers) to calibrate tau0
   properly; a bigger ejection core for 200-300 km parents.
+  — DONE 2026-12-25 (PLAN §9i, `v_blur.py check_sel`): with interlopers + wing truncation + escape-speed core, all
+  tau0 (2-50 Myr) fit the old families (deviation 0.039-0.047): the profiles are a selection effect and do not pin
+  tau0. Rule picked 50 Myr -> C5 (+core): born big disfavoured in 6-9/14 in all variants (pre-registered verdict
+  "disfavoured given the ageing model"). Post hoc tau0 5: mixed; tau0 2: no discrimination. Q1 hinges on tau0.
+  Possible follow-up: constrain tau0 from measured YORP accelerations of km-sized NEAs (rough recalled values
+  suggest ~3-30 Myr in this model's units; needs care with the model's normalisation).
 - Write-up (RNAAS-length note or paper).  — TODO

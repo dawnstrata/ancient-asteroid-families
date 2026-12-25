@@ -1,0 +1,30 @@
+§9i: old-family V sharpness (median y over y <= 1) with membership selection in the mocks
+columns iIcC_tau0: I = interlopers on/off, C = big-parent ejection core on/off; primary = i1c1
+
+    family    N  N_int  vesc  data  i1c1_2  i1c1_5  i1c1_15  i1c1_50
+       Eos 5846   6285   123 0.365   0.325   0.342    0.348    0.345
+     Vesta  623    428   311 0.310   0.414   0.416    0.427    0.422
+     Flora  320   2153   127 0.283   0.307   0.307    0.309    0.310
+Euphrosyne 5700    118   179 0.347   0.341   0.400    0.429    0.420
+    Tirela 2977    749    59 0.308   0.357   0.366    0.378    0.382
+    Themis 3434    657   165 0.326   0.289   0.316    0.364    0.367
+   Eunomia 1616   1371   166 0.476   0.433   0.436    0.447    0.455
+    Hygiea 4487   1854   264 0.358   0.357   0.378    0.400    0.395
+   Koronis 1175     95    60 0.378   0.287   0.307    0.354    0.375
+      Witt   80    177    15 0.451   0.391   0.397    0.392    0.397
+    Alauda 1444   1732    59 0.339   0.330   0.328    0.334    0.333
+Welzenbach   66    136    15 0.353   0.432   0.440    0.445    0.445
+    Sylvia  861     86   182 0.497   0.346   0.351    0.419    0.410
+   Chloris  180     64    71 0.352   0.299   0.336    0.329    0.327
+ Ornamenta  206    107    60 0.369   0.341   0.359    0.363    0.383
+   Illyria   55    122    15 0.426   0.451   0.449    0.453    0.456
+  1999XT17   52     50    15 0.473   0.536   0.549    0.554    0.537
+    Pallas  150      3   302 0.335   0.348   0.394    0.389    0.400
+
+median |data - model| per setting:
+  interlopers on  core on : 2: 0.041, 5: 0.047, 15: 0.040, 50: 0.039   model medians 0.347, 0.372, 0.391, 0.396
+  interlopers on  core off: 2: 0.041, 5: 0.058, 15: 0.051, 50: 0.049   model medians 0.351, 0.389, 0.399, 0.408
+  interlopers off core on : 2: 0.040, 5: 0.060, 15: 0.089, 50: 0.076   model medians 0.351, 0.382, 0.436, 0.424
+  interlopers off core off: 2: 0.034, 5: 0.074, 15: 0.105, 50: 0.097   model medians 0.342, 0.417, 0.495, 0.491
+
+CHOSEN tau0 (primary setting) = 50 Myr; median deviation 0.039 -> model FITS (< 0.05); data median 0.355

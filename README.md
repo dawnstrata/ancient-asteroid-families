@@ -311,3 +311,13 @@ Prior work is reviewed in [`docs/LITERATURE.md`](docs/LITERATURE.md).
   six family variants and in 5 dark samples for the largest, widest-age variant. Diffusion changes little.
 - With slower YORP (15 or 50 Myr), Vs stay sharp and born big is disfavoured in 5–10 samples, but those models are
   further from the real old families. Conclusion: V statistics do not settle Q1.
+
+**Membership-selection model (pre-registered; supersedes the τ0 choice above)** ([`results/v_blur_sel.txt`](results/v_blur_sel.txt), [`results/c5_mock_belts_phys50_core.txt`](results/c5_mock_belts_phys50_core.txt))
+- Adding to the mock families what real family lists do (interlopers, cut-off wings, and an ejection core
+  scaled to the parent's escape speed) makes every model fit the 18 old families (median deviation 0.039–0.047
+  for τ0 = 2–50 Myr). The centrally concentrated look of real families is a selection effect.
+- But then the old families no longer pin τ0. The pre-registered rule picks 50 Myr by a hair. With it (plus the
+  core), born big is disfavoured in 6–9 of 14 samples in every variant: the pre-registered verdict is "born-big
+  belts disfavoured, given the ageing model".
+- Post-hoc robustness at the equally good τ0 = 5 and 2 Myr: mixed (0–5 samples) and none (0 samples). So the
+  Q1 answer is set by the YORP timescale of km-sized bodies, which these data cannot fix. Q1 remains open.

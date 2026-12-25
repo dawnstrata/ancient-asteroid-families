@@ -29,10 +29,11 @@ if BLUR:
 # --phys TAU0 [--diff]; output in results/c5_phys<TAU0>[_diff]/.
 PHYS = float(sys.argv[sys.argv.index("--phys") + 1]) if "--phys" in sys.argv else None
 DIFF = "--diff" in sys.argv
+CORE = "--core" in sys.argv   # PLAN §9i: big-parent ejection core, V_EJ = 118 m/s (100-km parent)
 TAG = ""
 if PHYS is not None:
     import v_blur as VB
-    TAG = f"_phys{int(PHYS)}{'_diff' if DIFF else ''}"
+    TAG = f"_phys{int(PHYS)}{'_diff' if DIFF else ''}{'_core' if CORE else ''}"
     OUT = ROOT / "results" / f"c5{TAG}"; OUT.mkdir(parents=True, exist_ok=True)
 elif BLUR:
     TAG = "_blur"
@@ -68,12 +69,12 @@ def run(job):
             acT = rng.uniform(a0, a1); gyr = rng.uniform(*ages)
             K = float(vs.C_to_K(gyr * 1e-4 * (2.5 / acT) ** 2, pV))
             if PHYS is not None:
-                ai, rr = VB.displace(rng, acT, Dp[idx], gyr, pV, PHYS, DIFF)
+                ai, rr = VB.displace(rng, acT, Dp[idx], gyr, pV, PHYS, DIFF, vej=118.0 if CORE else VB.VEJ)
                 for _ in range(1000):   # redraw members that land outside the region (as §9g)
                     bad = ~((ai > a0) & (ai < a1))
                     if not bad.any():
                         break
-                    ai[bad], rr[bad] = VB.displace(rng, acT, Dp[idx][bad], gyr, pV, PHYS, DIFF)
+                    ai[bad], rr[bad] = VB.displace(rng, acT, Dp[idx][bad], gyr, pV, PHYS, DIFF, vej=118.0 if CORE else VB.VEJ)
                 else:
                     ai[bad] = rng.uniform(a0, a1, bad.sum())
                 A[idx] = ai; R_[idx] = rr.astype(float)
