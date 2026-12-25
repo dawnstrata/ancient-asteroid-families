@@ -139,4 +139,4 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   — DONE 2026-12-25 (PLAN §9j): 12 Durech+2024 YORP detections -> tau0 median 8 Myr (68% 5-19; spread 1.8-87).
   C5 primary (per-fragment tau0 draws): MIXED (disfavoured 0,0,1,0,1,3); single 8 Myr: disfavoured 3-6 dark samples
   in all variants; P0 brackets 4 h mixed / 10 h none. Born big not excluded once YORP diversity is included. Q1 open.
-- Write-up (RNAAS-length note or paper).  — TODO
+- Write-up (RNAAS-length note or paper).  — FIRST FULL DRAFT 2026-12-25: paper/ancient_families_paper.tex (10 pp, PDF built). To do before submission: verify the dagger-marked references (Hanus 2011, Vokrouhlicky 2006) and et-al author lists; choose journal (PSJ/Icarus) and convert class; co-author/user read-through.

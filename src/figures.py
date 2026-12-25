@@ -149,6 +149,42 @@ def fig_q1():
     fig.savefig(OUT / "fig_q1_primordial.png"); plt.close(fig)
 
 
+def fig_vblur():
+    """Ageing model (PLAN 9h) and the C5 verdict against the YORP timescale tau0 (PLAN 9h-9j)."""
+    import re
+    z = np.load(OUT / "v_blur" / "table.npz"); th, X = z["theta"], np.abs(z["x"])
+    fig, ax = plt.subplots(1, 2, figsize=(10, 3.8), gridspec_kw=dict(width_ratios=[1, 1.15]))
+    q = np.quantile(X, [0.5, 0.9], axis=1)
+    ax[0].fill_between(th, 0, q[1], color=S1, alpha=0.15, lw=0)
+    ax[0].plot(th, q[0], color=S1, lw=2, label="median")
+    ax[0].plot(th, q[1], color=S1, lw=1, ls="--", label="90th percentile")
+    ax[0].axhline(0.785, color=GRAY, lw=0.8, ls=":"); ax[0].text(0.004, 0.80, "sharp injection model (median)", fontsize=7, color=INK2)
+    ax[0].set_xscale("log"); ax[0].set(xlim=(th[0], th[-1]), ylim=(0, 1.02), xlabel=r"YORP timescales elapsed, $\theta$ = age / $\tau_Y$",
+                                       ylabel=r"|$\Delta a$| / (K/D)")
+    ax[0].legend(frameon=False, fontsize=8, loc="lower left")
+    ax[0].set_title("(a) How far fragments sit toward the V edge", color=INK, fontsize=10, loc="left")
+    def cnt(tag):
+        return [int(x) for x in re.findall(r"disfavoured in (\d+)", (OUT / f"c5_mock_belts_{tag}.txt").read_text())]
+    a = ax[1]
+    a.axvspan(4.91, 18.86, color=S4, alpha=0.18, lw=0); a.axvline(8.0, color=S4, lw=1.5)
+    a.text(18.5, 0.2, "measured YORP:\nmedian 8 Myr,\n68% range", fontsize=7, color=INK2, va="bottom", ha="right")
+    single = [(2, "phys2_core"), (5, "phys5_core"), (8, "phys8_core"), (15, "phys15"), (50, "phys50_core")]
+    perfrag = [(4.8, "yorp10h_core"), (8.0, "yorp6h_core"), (12.0, "yorp4h_core")]
+    for k, (pts, col, mk, lab, dx) in enumerate([(single, S1, "o", "one $\\tau_0$ for all fragments", 0.94),
+                                                  (perfrag, S2, "s", "$\\tau_0$ drawn per fragment (12 measured)", 1.06)]):
+        for j, (t0, tag) in enumerate(pts):
+            c = cnt(tag); x = t0 * dx
+            a.plot([x, x], [min(c), max(c)], color=col, lw=2, solid_capstyle="round")
+            a.plot(x, np.median(c), marker=mk, color=col, ms=6, mec="white", mew=1, ls="none", label=lab if j == 0 else None)
+    a.axhline(3, color=GRAY, lw=0.8, ls="--"); a.text(55, 3.15, "3-sample verdict line", fontsize=7, color=INK2, ha="right")
+    a.set_xscale("log"); a.set(xlim=(1.5, 70), ylim=(-0.4, 12.5), xlabel=r"YORP timescale $\tau_0$ of a 1-km body at 2.5 au (Myr)",
+                               ylabel="samples (of 14) where born big\nis disfavoured")
+    a.set_xticks([2, 5, 10, 20, 50], ["2", "5", "10", "20", "50"]); a.xaxis.set_minor_formatter(plt.NullFormatter())
+    a.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0.0, 1.0))
+    a.set_title("(b) Born-big test against the YORP timescale (bars: 6 variants)", color=INK, fontsize=10, loc="left")
+    fig.savefig(OUT / "fig_vblur.png"); plt.close(fig)
+
+
 if __name__ == "__main__":
-    for f in (fig_recovery, fig_sensitivity, fig_candidates, fig_delbo_spin, fig_q1):
+    for f in ([fig_vblur] if "vblur" in sys.argv else (fig_recovery, fig_sensitivity, fig_candidates, fig_delbo_spin, fig_q1, fig_vblur)):
         f(); print("ok", f.__name__)

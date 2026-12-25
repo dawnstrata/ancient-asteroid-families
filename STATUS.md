@@ -1,4 +1,4 @@
-# STATUS — 2026-12-25 — tau0 from NEA YORP done; nothing running
+# STATUS — 2026-12-25 — paper draft written; nothing running
 
 Public repo: https://github.com/dawnstrata/ancient-asteroid-families (pushed).
 
@@ -36,3 +36,4 @@ feature (Themis halo), Q1 primordial-fraction limits (`src/q1_primordial.py`). S
 - 2026-12-25: V-blurring calibration (PLAN §9h) done: tau0 = 5 Myr chosen by old families (all models sharper than real families); C5 with physical Vs MIXED; Q1 via V statistics not settled. Next: write-up, membership-selection model for the calibration, or spin-step attribution.
 - 2026-12-25: §9i membership-selection model done: old families fit for all tau0 (selection effect), so tau0 unpinned; C5 verdict tau0-dependent (50 Myr: born big disfavoured; 5: mixed; 2: none). Q1 open. Next: write-up, or tau0 from measured NEA YORP.
 - 2026-12-25: §9j tau0 from measured YORP: 8 Myr (5-19); C5 primary (per-fragment tau0) MIXED -> born big not excluded; Q1 open. Next: write-up.
+- 2026-12-25: Paper draft written (paper/). Next: verify flagged refs, user read-through, choose journal.

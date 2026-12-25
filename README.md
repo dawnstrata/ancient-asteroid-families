@@ -11,6 +11,8 @@ Null results are reported as results.
    from small bodies? This is tested through the size distribution of bodies that belong to no family.
 2. **How many ancient families survive, and how old are they?** This bears on early depletion of the belt.
 
+**Write-up:** a full draft paper is in [`paper/ancient_families_paper.pdf`](paper/ancient_families_paper.pdf) (source [`paper/ancient_families_paper.tex`](paper/ancient_families_paper.tex)).
+
 **Status as of 2026-12-19:** the full scan, injections, vetting, limits, the Delbo tests, the 3.117 au
 follow-up and a first Q1 analysis are done. The running log is [`LOG.md`](LOG.md) and the plan is [`PLAN.md`](PLAN.md).
 

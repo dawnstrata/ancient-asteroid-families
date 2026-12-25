@@ -8,3 +8,8 @@ ledger/*.pid
 ledger/*.job
 data/gaia/chunks/
 results/v_blur/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
