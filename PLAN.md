@@ -334,6 +334,25 @@ continuum window, and positives (13) and (19) had too few DR1 points. Everything
   in the same direction (prograde more hydrated), absent in the control.
 - Reported: usable points per body and per release, points in the band.
 
+## 9f. Phase 7d — Gaia 0.7-µm version of H3 (pre-registered 2026-12-25, before the comparison was computed)
+Question: do large dark prograde rotators show more aqueous alteration than retrograde ones? (SPHEREx hint, §9d/§9e:
+D ≥ 100 km prograde 8/13 vs retrograde 1/10 "hydrated"; not replicable in SPHEREx.)
+- Measure: Gaia DR4 0.7-µm band depth `band07` (definition in `src/spherex_bigbodies.py`, unchanged). It tracked the
+  SPHEREx 3-µm depth (§9d test V, rho +0.36–0.45).
+- Spins: `delbo_spin.load_spins()` (combined DR3/Lowell/ATLAS/Gaia DR4), requiring every solution to agree in sign
+  and |β| ≥ 15°.
+- Sample: numbered, pV < 0.10, 2.1 < a < 3.3 au, with both band07 and a spin.
+- Already seen: band07 values of the 22 D ≥ 100 km bodies in the SPHEREx H3 tables (listed 2026-12-24). **Primary
+  sample = D ≥ 100 km excluding those 22** (`ledger/gaia_h3_seen.txt`); all D ≥ 100 km reported as secondary.
+- Primary statistic: difference in median band07, prograde − retrograde; p from 20,000 permutations of the spin
+  labels **within the four zones of §9d** (removes the zone confound: retrogrades sit mostly beyond 3.1 au).
+  Two-sided Mann-Whitney reported alongside.
+- Finding (prograde more altered) only if all hold: primary zone-stratified p < 0.05 with prograde higher; no
+  significant difference (p ≥ 0.05) in the dark D 50–100 km control; and no significant difference in the
+  negative control of bright bodies (pV > 0.15, D ≥ 50 km), where band07 should be ~0 for both senses.
+  Otherwise H3's "no difference" prediction stands for Gaia.
+- Exploratory (not tested): the same difference in D 20–50 and 10–20 km bins; band07 of positives 13, 19, 51.
+
 ## 10. Milestones and success criteria
 
 | M | Deliverable | Success criterion |

@@ -688,3 +688,5 @@ QR3 alone: 25 measurable; V rho +0.19 p 0.18 FAIL; negatives 0/2; positives none
 Pooled: 130 measurable; V rho +0.42 p 2.7e-7 PASS; negatives 1/13 (0.08) ok; 51 0.45±0.10 hydrated, 13 & 19 not
 measurable -> C FAIL. H3 pooled D>=100 8/13 vs 1/10 (Fisher 0.029), control none: by §9e not a finding (needs
 QR3-alone replication, which the data cannot provide). Yield label in the report now names the release(s).
+
+## 2026-12-25 — 7d Gaia-band07 H3 test pre-registered (PLAN §9f) before computing the comparison
