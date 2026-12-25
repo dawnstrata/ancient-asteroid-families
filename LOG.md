@@ -706,3 +706,4 @@ dark pristine(hi,lo), plus bright_outer_hi or bright_pristine_hi in some variant
 dark_outer_hi. Post hoc --blur (conc 1, lognormal K sigma 0.5): median T_BB ~ -4..+4, power 0/14 in every variant.
 Conclusion: Q1 via V statistics is limited by unknown V sharpness at 4 Gyr; not a born-small result.
 - 2026-12-25: Pre-registered V-blurring calibration (PLAN §9h): YORP-cycle ageing model, empirical check on 18 old families picks tau0, C5 rerun with physical Vs.
+- 2026-12-25: §9h done. Ageing table (results/v_blur/table.npz, regenerable, not committed). Old-family check: data median y 0.355; models tau0 5/15/50: 0.567/0.736/0.670 -> chosen tau0 = 5 (no model matches; all too sharp). C5 phys5: mixed (disc 5-8/14; disfavoured 1,1,1,0,0,5); phys5+diff similar (1,1,1,0,0,4); phys15: 5-8 disfavoured; phys50: 6-10. Verdict: mixed, tau0-dependent; the data-preferred end is the weak end. Note: first --diff launch failed (zsh did not split args), rerun separately.

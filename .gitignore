@@ -7,3 +7,4 @@ __pycache__/
 ledger/*.pid
 ledger/*.job
 data/gaia/chunks/
+results/v_blur/

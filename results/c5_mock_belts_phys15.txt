@@ -1,0 +1,59 @@
+Power = P(T_BB > 90th pct of T_BS); excl = P(T_BB <= T_real) (born big excluded at 90% if <= 0.10)
+
+            sample    N  T_real  p_BS_ge_real  pow_old_60  pow_old_120  pow_old_240  pow_wide_60  pow_wide_120  pow_wide_240
+  bright_inner_all 4190   14.74          0.00        0.85         0.90         0.98         0.90          1.00          1.00
+  bright_middle_hi 3405    7.30          0.00        1.00         1.00         1.00         1.00          0.98          1.00
+  bright_middle_lo 4042    7.95          0.00        1.00         1.00         1.00         1.00          1.00          1.00
+   bright_outer_hi 1325    6.03          0.00        1.00         1.00         1.00         0.95          0.98          1.00
+   bright_outer_lo 2188   14.27          0.00        0.98         1.00         1.00         0.92          0.98          1.00
+bright_pristine_hi  269    1.88          0.02        0.30         0.57         0.65         0.78          0.75          0.90
+bright_pristine_lo  893    5.04          0.00        0.05         0.12         0.12         0.38          0.35          0.65
+    dark_inner_all 1228    5.83          0.00        1.00         1.00         1.00         1.00          1.00          1.00
+    dark_middle_hi 1261    5.80          0.00        1.00         1.00         1.00         1.00          1.00          1.00
+    dark_middle_lo 2307    7.12          0.00        1.00         1.00         1.00         1.00          1.00          1.00
+     dark_outer_hi 4662   14.65          0.00        1.00         1.00         1.00         1.00          1.00          1.00
+     dark_outer_lo 4828   26.41          0.00        1.00         1.00         1.00         1.00          1.00          1.00
+  dark_pristine_hi  280    2.69          0.08        0.72         0.72         0.72         0.85          0.92          0.90
+  dark_pristine_lo  347    2.88          0.00        0.85         0.98         0.98         1.00          0.98          0.98
+
+P(T_BB <= T_real):
+            sample  pBB_le_real_old_60  pBB_le_real_old_120  pBB_le_real_old_240  pBB_le_real_wide_60  pBB_le_real_wide_120  pBB_le_real_wide_240
+  bright_inner_all                1.00                 1.00                 0.90                 1.00                  0.95                  0.90
+  bright_middle_hi                0.10                 0.05                 0.00                 0.15                  0.15                  0.05
+  bright_middle_lo                0.35                 0.28                 0.08                 0.22                  0.25                  0.05
+   bright_outer_hi                0.10                 0.05                 0.00                 0.38                  0.12                  0.00
+   bright_outer_lo                0.98                 0.68                 0.28                 0.98                  0.65                  0.28
+bright_pristine_hi                0.75                 0.50                 0.40                 0.30                  0.28                  0.15
+bright_pristine_lo                0.98                 1.00                 0.98                 0.90                  0.85                  0.70
+    dark_inner_all                0.00                 0.00                 0.00                 0.00                  0.00                  0.00
+    dark_middle_hi                0.00                 0.00                 0.00                 0.00                  0.02                  0.00
+    dark_middle_lo                0.00                 0.00                 0.00                 0.00                  0.00                  0.00
+     dark_outer_hi                0.00                 0.00                 0.00                 0.10                  0.02                  0.08
+     dark_outer_lo                0.65                 0.50                 0.15                 1.00                  0.92                  0.72
+  dark_pristine_hi                0.57                 0.57                 0.55                 0.32                  0.20                  0.12
+  dark_pristine_lo                0.28                 0.08                 0.10                 0.08                  0.05                  0.02
+
+median T_BB:
+            sample  T_real  medT_old_60  medT_old_120  medT_old_240  medT_wide_60  medT_wide_120  medT_wide_240
+  bright_inner_all   14.74          4.8           5.9           9.0           5.4            7.6           11.1
+  bright_middle_hi    7.30         11.8          12.6          17.4          11.0           14.6           17.4
+  bright_middle_lo    7.95          9.2          10.1          13.7           9.5           11.2           19.1
+   bright_outer_hi    6.03          8.6          12.4          20.1           7.0           10.8           17.9
+   bright_outer_lo   14.27          7.0          13.0          19.8           6.5           12.7           17.6
+bright_pristine_hi    1.88          0.2           1.9           3.2           2.9            3.7            5.1
+bright_pristine_lo    5.04         -1.5          -1.8          -0.6           1.6            1.0            3.2
+    dark_inner_all    5.83         25.4          26.5          28.7          28.8           33.1           36.5
+    dark_middle_hi    5.80         18.9          20.3          24.3          15.4           17.6           22.2
+    dark_middle_lo    7.12         23.8          25.2          27.8          19.6           22.9           25.9
+     dark_outer_hi   14.65         36.9          41.5          42.5          20.5           24.2           27.0
+     dark_outer_lo   26.41         22.8          26.4          33.0          11.1           14.7           21.1
+  dark_pristine_hi    2.69          2.2           2.4           2.5           3.3            4.9            5.6
+  dark_pristine_lo    2.88          5.3           8.2           8.7           7.3            9.1           10.9
+
+VERDICT per variant (discriminating = power >= 0.8; disfavoured = discriminating AND P(T_BB <= T_real) <= 0.10):
+  BB-old_60: discriminating in 11/14 samples; born big disfavoured in 6: bright_middle_hi, bright_outer_hi, dark_inner_all, dark_middle_hi, dark_middle_lo, dark_outer_hi
+  BB-old_120: discriminating in 11/14 samples; born big disfavoured in 7: bright_middle_hi, bright_outer_hi, dark_inner_all, dark_middle_hi, dark_middle_lo, dark_outer_hi, dark_pristine_lo
+  BB-old_240: discriminating in 11/14 samples; born big disfavoured in 8: bright_middle_hi, bright_middle_lo, bright_outer_hi, dark_inner_all, dark_middle_hi, dark_middle_lo, dark_outer_hi, dark_pristine_lo
+  BB-wide_60: discriminating in 12/14 samples; born big disfavoured in 5: dark_inner_all, dark_middle_hi, dark_middle_lo, dark_outer_hi, dark_pristine_lo
+  BB-wide_120: discriminating in 12/14 samples; born big disfavoured in 5: dark_inner_all, dark_middle_hi, dark_middle_lo, dark_outer_hi, dark_pristine_lo
+  BB-wide_240: discriminating in 13/14 samples; born big disfavoured in 8: bright_middle_hi, bright_middle_lo, bright_outer_hi, dark_inner_all, dark_middle_hi, dark_middle_lo, dark_outer_hi, dark_pristine_lo

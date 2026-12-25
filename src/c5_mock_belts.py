@@ -25,6 +25,17 @@ BLUR = "--blur" in sys.argv
 CONC, KSIG = (1.0, 0.5) if BLUR else (0.35, 0.0)
 if BLUR:
     OUT = ROOT / "results" / "c5_blur"; OUT.mkdir(parents=True, exist_ok=True)
+# PLAN §9h (pre-registered 2026-12-25): physical Vs from the YORP-cycle ageing model (src/v_blur.py).
+# --phys TAU0 [--diff]; output in results/c5_phys<TAU0>[_diff]/.
+PHYS = float(sys.argv[sys.argv.index("--phys") + 1]) if "--phys" in sys.argv else None
+DIFF = "--diff" in sys.argv
+TAG = ""
+if PHYS is not None:
+    import v_blur as VB
+    TAG = f"_phys{int(PHYS)}{'_diff' if DIFF else ''}"
+    OUT = ROOT / "results" / f"c5{TAG}"; OUT.mkdir(parents=True, exist_ok=True)
+elif BLUR:
+    TAG = "_blur"
 
 
 def run(job):
@@ -56,6 +67,17 @@ def run(job):
             idx = np.where(fam == j)[0]
             acT = rng.uniform(a0, a1); gyr = rng.uniform(*ages)
             K = float(vs.C_to_K(gyr * 1e-4 * (2.5 / acT) ** 2, pV))
+            if PHYS is not None:
+                ai, rr = VB.displace(rng, acT, Dp[idx], gyr, pV, PHYS, DIFF)
+                for _ in range(1000):   # redraw members that land outside the region (as §9g)
+                    bad = ~((ai > a0) & (ai < a1))
+                    if not bad.any():
+                        break
+                    ai[bad], rr[bad] = VB.displace(rng, acT, Dp[idx][bad], gyr, pV, PHYS, DIFF)
+                else:
+                    ai[bad] = rng.uniform(a0, a1, bad.sum())
+                A[idx] = ai; R_[idx] = rr.astype(float)
+                continue
             for i in idx:
                 for _ in range(1000):   # redraw members that land outside the region
                     x = rng.uniform(0, 1) ** CONC; Ki = K * (np.exp(rng.normal(0, KSIG)) if KSIG else 1.0); ai = acT + rng.choice([-1, 1]) * Ki / Dp[i] * x
@@ -94,7 +116,7 @@ def report():
             row[f"pow_{key}"] = float(np.mean(Tbb > q90)); row[f"pBB_le_real_{key}"] = float(np.mean(Tbb <= Tr))
             row[f"medT_{key}"] = round(float(np.median(Tbb)), 1)
         rows.append(row)
-    T = pd.DataFrame(rows); T.to_csv(ROOT / "results" / f"c5_mock_belts{'_blur' if BLUR else ''}.csv", index=False)
+    T = pd.DataFrame(rows); T.to_csv(ROOT / "results" / f"c5_mock_belts{TAG}.csv", index=False)
     keys = [k for k in T.columns if k.startswith("pow_")]
     P("Power = P(T_BB > 90th pct of T_BS); excl = P(T_BB <= T_real) (born big excluded at 90% if <= 0.10)\n")
     P(T[["sample", "N", "T_real", "p_BS_ge_real"] + keys].round(2).to_string(index=False))
@@ -107,14 +129,14 @@ def report():
         v = k[4:]; disc = T[k] >= 0.8; excl = T[f"pBB_le_real_{v}"] <= 0.10
         P(f"  BB-{v}: discriminating in {int(disc.sum())}/{len(T)} samples; born big disfavoured in "
           f"{int((disc & excl).sum())}: {', '.join(T['sample'][disc & excl]) or 'none'}")
-    (ROOT / "results" / f"c5_mock_belts{'_blur' if BLUR else ''}.txt").write_text("\n".join(out) + "\n")
+    (ROOT / "results" / f"c5_mock_belts{TAG}.txt").write_text("\n".join(out) + "\n")
 
 
 if __name__ == "__main__":
     if "--report" in sys.argv:
         report(); sys.exit()
     jobs = [(c, r, s) for c in ("dark", "bright") for r in R.SLABS for s in R.SLABS[r]]
-    np_ = [x for x in sys.argv[1:] if x.isdigit()]
+    np_ = [x for i, x in enumerate(sys.argv[1:], 1) if x.isdigit() and sys.argv[i - 1] != "--phys"]
     with Pool(int(np_[0]) if np_ else 6) as pool:
         for r in pool.imap_unordered(run, jobs):
             print(time.strftime("%F %T"), *r, flush=True)

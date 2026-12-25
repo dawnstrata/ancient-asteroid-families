@@ -123,4 +123,11 @@ Core lesson so far: spin sense is far more powerful than the Yarkovsky V-shape, 
   scatter) born-big belts are indistinguishable from born small (0/14 samples discriminate). So V-shape statistics
   settle Q1 only if ancient Vs stay sharp; that is the open physical question (Delbo's family suggests some do).
   Possible follow-up: calibrate V blurring with N-body+YORP ageing of a synthetic family to 4 Gyr.
+  — DONE 2026-12-25 (PLAN §9h, `src/v_blur.py`): 1-D Yarkovsky + YORP-cycle ageing (not full N-body); the
+  pre-registered old-family check picked tau0 = 5 Myr, the most blurred grid value (real old families are even more
+  centrally concentrated than any model: 0.36 vs 0.57-0.74, partly membership bias). C5 with it: MIXED (5-8/14
+  discriminate; born big disfavoured in 0-1 samples except BB-wide-240, 5 dark samples). Slower YORP (15/50 Myr)
+  gives sharp Vs and 5-10 disfavoured, but fits real families worse. Q1 via V statistics: not settled.
+  Possible follow-up: model the real families' membership selection (HCM cut + interlopers) to calibrate tau0
+  properly; a bigger ejection core for 200-300 km parents.
 - Write-up (RNAAS-length note or paper).  — TODO

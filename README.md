@@ -300,3 +300,14 @@ Prior work is reviewed in [`docs/LITERATURE.md`](docs/LITERATURE.md).
 - If their Vs are blurred (members spread through the V, scatter in the Yarkovsky width), born-big belts look like
   born-small ones in every sample. The V-shape method alone therefore cannot answer Q1 until the sharpness of
   4-Gyr-old Vs is known.
+
+**V-blurring calibration (pre-registered; Q1 stays open)** ([`src/v_blur.py`](src/v_blur.py), [`results/v_blur_check.txt`](results/v_blur_check.txt), [`results/c5_mock_belts_phys5.txt`](results/c5_mock_belts_phys5.txt))
+- Synthetic families were aged with a 1-D Yarkovsky drift + YORP spin-cycle Monte Carlo (not a full N-body run).
+  The YORP timescale τ0 was chosen from a grid (5/15/50 Myr for a 1-km body) by matching the V profiles of 18 real
+  families older than 1 Gyr.
+- Real old families are more centrally concentrated than any model (median edge statistic 0.36 vs 0.57–0.74;
+  membership truncation and interlopers bias this), so the most-blurred model (τ0 = 5 Myr) was chosen.
+- With it, C5 is mixed: 5–8 of 14 samples discriminate; born big is disfavoured in 0–1 samples for five of the
+  six family variants and in 5 dark samples for the largest, widest-age variant. Diffusion changes little.
+- With slower YORP (15 or 50 Myr), Vs stay sharp and born big is disfavoured in 5–10 samples, but those models are
+  further from the real old families. Conclusion: V statistics do not settle Q1.
